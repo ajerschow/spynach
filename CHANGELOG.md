@@ -4,6 +4,10 @@ Releases are tagged `vX.Y.Z` on GitHub; the version is `spynach.__version__`.
 
 ## Unreleased
 
+## 0.9.0 - 2026-12-06
+
+Spynach and EasySpyn 0.9.0 (EasySpyn is unchanged and carries the repository's version). SpynDynamica is unchanged and stays at 0.1.1.
+
 - Continuous pumping and the RASER (beta; no Spinach counterpart; `spynach.pumping`, guide `docs/raser.md`): `pumping(spin_system, targets, rates, mode=...)` builds a continuous supply of spin order as a term to add to the relaxation superoperator, a source on the unit state with one rate per target state (Zeeman order, singlet order, any `sphten-liouv` state). Three forms: `"state"` (first order towards the target, only the pumped component is driven), `"turnover"` (replacement of the sample at one rate, equal to `damp` relaxation thermalised to the target) and `"source"` (the bare source). `unit_state` is a port of Spinach's function of that name; the state that is propagated must carry it. Passed to `radiation_damping` and integrated by `iserstep`, a pumped line gives the train of bursts and the steady oscillation of a RASER (`m_z = -R2 / rate` above the threshold), which the tests check against an independent integration of the pumped Bloch-Maxwell equations, for one line and for an isochromat ensemble. The guide also has two lines sharing the coil, a pumped singlet in a weakly coupled pair (emission from two-spin order; Redfield relaxation needs `rlx_keep="secular"` for the singlet lifetime) and the chirp added by the distant dipolar field. No existing function is changed. Playground example `ex-raser`. Done in coordination with [Thomas Theis](https://chemistry.ucdavis.edu/people/thomas-theis) and his [research group](https://ttheis.faculty.ucdavis.edu/) (UC Davis).
 
 ## 0.8.0 - 2026-11-24
