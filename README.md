@@ -347,6 +347,9 @@ container.
 - [Moritz Zaiss](https://github.com/mzaiss) (MRsources): the in-browser playground
   (`try.html`, `worker.js`, Spynach in Pyodide) and the orientation
   `progress` callback of `powder` and `singlerot` (pull request #1).
+- [Thomas Theis](https://chemistry.ucdavis.edu/people/thomas-theis) and his [research group](https://ttheis.faculty.ucdavis.edu/) (UC Davis): the RASER
+  implementation (`spynach.pumping`, `docs/raser.md`, the `try.html#ex-raser` example) was done in coordination
+  with them.
 - The port was a collaboration between Claude (Anthropic) and
   [Alexej Jerschow](https://wp.nyu.edu/jerschow/), who also contributed
   several new scripts and functions (for example the port of the

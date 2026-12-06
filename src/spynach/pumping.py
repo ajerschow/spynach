@@ -24,7 +24,8 @@ carry the unit state, ``unit_state(spin_system) + ...``: without it the pump mul
 :func:`spynach.radiation_damping` this gives a RASER, see ``docs/raser.md``. Spinach has ``unit_state.m``; the
 pump has no Spinach counterpart.
 
-Author: Alexej Jerschow.
+Author: Alexej Jerschow. The RASER implementation was done in coordination with Thomas Theis and his research
+group (UC Davis).
 
 Spinach authors, by original file (headers of Spinach 2.13; see docs/spinach-credits.md):
   unit_state.m: Ilya Kuprov, Dmitry Savostyanov

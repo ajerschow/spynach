@@ -17,7 +17,9 @@ counterpart; `unit_state` is a port. The companion notebook is
 ([interactive figures on nbviewer](https://nbviewer.org/github/ajerschow/spynach/blob/main/docs/notebooks/raser.ipynb)).
 
 `pumping` and the examples of this guide are new and in beta: the
-interface may still change.
+interface may still change. The RASER implementation was done in
+coordination with [Thomas Theis](https://chemistry.ucdavis.edu/people/thomas-theis) and his
+[research group](https://ttheis.faculty.ucdavis.edu/) at UC Davis.
 
 ## Contents
 
