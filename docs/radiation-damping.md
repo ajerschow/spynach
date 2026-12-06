@@ -12,7 +12,8 @@ the spin-system treatment, `radiation_damping`, which puts the same
 feedback into the Liouvillian of a coupled, relaxing spin system or an
 ensemble of isochromats. Spinach has no radiation damping; the integrator
 is a port, the rest is new. The [distant dipolar field](distant-dipolar-field.md)
-is the other state-dependent generator built for `iserstep`. The companion notebook is
+is the other state-dependent generator built for `iserstep`, and
+[RASER](raser.md) adds a continuous supply of inversion to this one. The companion notebook is
 [`notebooks/radiation-damping.ipynb`](notebooks/radiation-damping.ipynb)
 ([interactive figures on nbviewer](https://nbviewer.org/github/ajerschow/spynach/blob/main/docs/notebooks/radiation-damping.ipynb)).
 

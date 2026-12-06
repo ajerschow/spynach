@@ -85,6 +85,8 @@ Functions of Spynach with no Spinach counterpart at all are listed with a dash. 
 | `spynach.propagation.krylov` | `kernel/krylov.m` | port | Ilya Kuprov |
 | `spynach.propagation.propagator` | `kernel/propagator.m` | port | Ilya Kuprov, Luke Edwards |
 | `spynach.propagation.step` | `kernel/step.m` | port | Ilya Kuprov, Luke Edwards, Anupama Acharya, Callum Musselwhite |
+| `spynach.pumping.pumping` | — | new | — |
+| `spynach.pumping.unit_state` | `kernel/states/unit_state.m` | port | Ilya Kuprov, Dmitry Savostyanov |
 | `spynach.reduction.binpack` | `kernel/utilities/binpack.m` | port | Ilya Kuprov |
 | `spynach.reduction.path_trace` | `kernel/utilities/path_trace.m` | port | Ilya Kuprov, Matthew Krzystyniak |
 | `spynach.reduction.reduce` | `kernel/reduce.m` | port | Ilya Kuprov, Matthew Krzystyniak, Luke Edwards |
@@ -172,6 +174,7 @@ Functions of Spynach with no Spinach counterpart at all are listed with a dash. 
 | `kernel/state.m` | Dmitry Savostyanov, Luke Edwards, Ilya Kuprov |
 | `kernel/states/equilibrium.m` | Luke Edwards, Ilya Kuprov |
 | `kernel/states/stateinfo.m` | Ilya Kuprov, Konstantin Pervushin |
+| `kernel/states/unit_state.m` | Ilya Kuprov, Dmitry Savostyanov |
 | `kernel/step.m` | Ilya Kuprov, Luke Edwards, Anupama Acharya, Callum Musselwhite |
 | `kernel/thermalize.m` | Ilya Kuprov, Filip Vestergaard Jensen |
 | `kernel/trajan.m` | Gareth Charnock, Ilya Kuprov, Luke Edwards |

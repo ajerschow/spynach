@@ -14,6 +14,7 @@ from spynach.pathways import relaxation_pathways
 from spynach.probe import line_weights, radiation_damping, rd_phase, rd_rate
 from spynach.processing import apodisation
 from spynach.propagation import evolution, iserstep, krylov, propagator, step
+from spynach.pumping import pumping, unit_state
 from spynach.reduction import path_trace, reduce, zte
 from spynach.relaxation import equilibrium, relaxation, thermalize
 from spynach.sequences import acquire, cosy, hsqc, noesy
@@ -58,6 +59,7 @@ __all__ = [
     "path_trace",
     "powder",
     "propagator",
+    "pumping",
     "radiation_damping",
     "rd_phase",
     "rd_rate",
@@ -70,5 +72,6 @@ __all__ = [
     "step",
     "thermalize",
     "trajan",
+    "unit_state",
     "zte",
 ]

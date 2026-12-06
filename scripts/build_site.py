@@ -62,6 +62,7 @@ GROUPS = {
         "relaxation-pathways",
         "radiation-damping",
         "distant-dipolar-field",
+        "raser",
         "beyond-the-port",
     ],
     "spindynamica": [

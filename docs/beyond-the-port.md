@@ -20,6 +20,7 @@ notebook is [`notebooks/beyond-the-port.ipynb`](notebooks/beyond-the-port.ipynb)
 8. [Relaxation pathways by mechanism](#relaxation-pathways-by-mechanism)
 9. [Radiation damping](#radiation-damping)
 11. [The distant dipolar field](#the-distant-dipolar-field)
+12. [RASER: continuous pumping (beta)](#raser-continuous-pumping-beta)
 
 ## Coherence transfer pathway selection: `ctps`
 
@@ -360,6 +361,48 @@ build-up against the Bessel closed form at several angles, the multiple
 spin echoes, the concentration weights and the lattice against a grid of
 positions; three playground examples run it in the browser
 ([`try.html#ex-ddf-crazed`](https://ajerschow.github.io/spynach/try.html#ex-ddf-crazed)).
+
+## RASER: continuous pumping (beta)
+
+Radiation damping turns an inverted magnetisation into one burst. With a
+continuous supply of inversion the sample keeps emitting: a RASER.
+`spynach.pumping` builds that supply as a term of the relaxation
+superoperator, a source on the unit state with a rate for each target
+state (Zeeman order, singlet order, any state), and `radiation_damping`
+takes the result as its `L0`. The starting state carries the unit state,
+`spynach.unit_state` (a port of Spinach's `unit_state`). One proton pumped
+towards inversion at 0.4 s⁻¹ settles where the gain equals the loss,
+`m_z = -R2 / rate`:
+
+```python
+raser_inter = {
+    "relaxation": ["t1_t2"],
+    "r1_rates": [0.05],
+    "r2_rates": [2.0],
+    "rlx_keep": "diagonal",
+    "equilibrium": "zero",
+}
+pumped_proton = spynach.basis(
+    spynach.create({"isotopes": ["1H"], "magnet": 1.0}, raser_inter),
+    {"formalism": "sphten-liouv", "approximation": "none"},
+)
+down = -spynach.state(pumped_proton, "Lz", "1H")
+raser = spynach.radiation_damping(
+    pumped_proton, 1j * (spynach.relaxation(pumped_proton) + spynach.pumping(pumped_proton, down, 0.4)), "1H", rate=60.0
+)
+rho = spynach.unit_state(pumped_proton) + 1e-3 * spynach.state(pumped_proton, "Lx", "1H")
+for n in range(7500):
+    rho = iserstep(pumped_proton, raser, n * 4e-3, "RKMK4", rho, 4e-3)
+print(f"m_z after 30 s: {raser.magnetisation(rho)[2]:.4f}, -R2 / rate = {-2.0 / 60.0:.4f}")
+```
+
+The guide [RASER: continuous pumping with radiation damping (beta)](raser.md) has
+the three forms of the pump, the burst train and its steady state against
+the pumped Bloch-Maxwell equations, the threshold, two lines sharing the
+coil, a pumped singlet in a weakly coupled pair (which rases through
+two-spin order) and the chirp that the distant dipolar field adds. The
+pumped line runs in the browser playground
+([`try.html#ex-raser`](https://ajerschow.github.io/spynach/try.html#ex-raser)).
 
 ## Pulse programs, gradients, phase cycling (beta)
 

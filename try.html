@@ -557,6 +557,54 @@ t = np.arange(1, nsteps + 1) * dt
 show_spectrum([traces[:, 0], traces[:, 1], traces[:, 2]], t * 1e3, invert=False, names=["M_x", "M_y", "M_z"], title="Magnetisation under radiation damping / equilibrium", xlabel="time / ms", ylabel="M / M_eq")
 </script>
 
+<script type="text/plain" class="example" id="ex-raser" data-group="Nonlinear (spynach)" data-title="RASER: a pumped line under radiation damping (beta)">
+import numpy as np
+import spynach
+from spynach.propagation import iserstep
+
+# --- Relaxation and pump ---
+r1 = 0.05  # GUI: R1 | 1/s | Longitudinal relaxation rate; it competes with the pump and damps the burst train | 0..5
+r2 = 2.0  # GUI: R2 | 1/s | Transverse relaxation rate; it sets the threshold and the inversion that is left in the steady state | 0.1..100
+k = 0.4  # GUI: Pump rate | 1/s | Rate at which the pump drives the line towards full inversion of the reference state; 0 leaves one burst | 0..10
+
+# --- Probe ---
+rate = 60.0  # GUI: Damping rate | 1/s | Radiation damping rate 1/T_rd for the reference magnetisation; the line rases when rate * k / (k + R1) exceeds R2 | 0..300
+seed = 1e-3  # GUI: Seed | - | Transverse magnetisation that starts the emission, in units of the reference; it stands in for noise and moves only the first burst | 1e-8..0.1
+duration = 15.0  # GUI: Duration | s | Length of the run | 1..40
+
+spin_system = spynach.create({"isotopes": ["1H"], "magnet": 1.0}, {"relaxation": ["t1_t2"], "r1_rates": [r1], "r2_rates": [r2], "rlx_keep": "diagonal", "equilibrium": "zero"})
+spin_system = spynach.assume(spynach.basis(spin_system, {"formalism": "sphten-liouv", "approximation": "none"}), "nmr")
+Lz, Lx = spynach.state(spin_system, "Lz", "1H"), spynach.state(spin_system, "Lx", "1H")
+
+# The pump is a term of the relaxation superoperator that acts on the unit state:
+# d<Lz>/dt = k (target - <Lz>), with the inverted reference state as target
+L0 = 1j * (spynach.relaxation(spin_system) + spynach.pumping(spin_system, -Lz, k))
+rd = spynach.radiation_damping(spin_system, L0, "1H", rate)
+
+# The starting state carries the unit state (the pump acts on it) and the seed
+rho = spynach.unit_state(spin_system) + seed * Lx
+dt = 4e-3
+nsteps = int(round(duration / dt))
+traces = np.zeros((nsteps, 3))
+for n in range(nsteps):
+    rho = iserstep(spin_system, rd, n * dt, "RKMK4", rho, dt)
+    traces[n] = rd.magnetisation(rho)
+m_perp, m_z = np.hypot(traces[:, 0], traces[:, 1]), traces[:, 2]
+
+pumped = -k / (k + r1) if k + r1 > 0 else 0.0
+print(f"pumped level of m_z without the coil: {pumped:+.3f}; gain there {-rate * pumped:.1f} s^-1, loss R2 = {r2:g} s^-1")
+if -rate * pumped > r2:
+    mz_steady = -r2 / rate
+    mperp_steady = np.sqrt((k * (mz_steady + 1) + r1 * mz_steady) / rate)
+    print(f"above threshold: steady state m_z = {mz_steady:+.4f}, m_perp = {mperp_steady:.4f}")
+else:
+    print("below threshold: the seed decays and m_z stays at the pumped level")
+peaks = np.flatnonzero((m_perp[1:-1] > m_perp[:-2]) & (m_perp[1:-1] >= m_perp[2:]) & (m_perp[1:-1] > 10 * seed)) + 1
+print(f"{peaks.size} bursts; at the end m_z = {m_z[-1]:+.4f}, m_perp = {m_perp[-1]:.4f}")
+t = np.arange(1, nsteps + 1) * dt
+show_spectrum([m_perp, m_z], t, invert=False, names=["m_perp", "m_z"], title=f"Pumped line: R1 = {r1:g}, R2 = {r2:g}, pump {k:g}, 1/T_rd = {rate:g} s⁻¹", xlabel="time / s", ylabel="M / reference")
+</script>
+
 <script type="text/plain" class="example" id="ex-ddf-shift" data-group="Nonlinear (spynach)" data-title="Distant dipolar field: the demagnetising shift (beta)">
 import numpy as np
 import spynach

@@ -339,6 +339,7 @@ numbers change:
 | `operator(spin_system,{'Lz','L+'},{1,2})` | `spynach.operator(spin_system, ["Lz", "L+"], [0, 1])` | product Lz(1) L+(2) |
 | `operator(spin_system,'Lx','all')` | `spynach.operator(spin_system, "Lx", "all")` | also `'nuclei'`, `'electrons'` |
 | `state(spin_system,'L+','13C')` | `spynach.state(spin_system, "L+", "13C")` | density matrix |
+| `unit_state(spin_system)` | `spynach.unit_state(spin_system)` | the unit state: a vector with 1 on the first basis state in `sphten-liouv`, the unit matrix in `zeeman-hilb` |
 
 In Spinach a cell array of spin numbers, `{1,2}`, selects the product form.
 In Spynach the type of the *first* argument does: a string gives a sum, a
@@ -570,7 +571,8 @@ that run a phase-cycled or gradient-selected sequence as one branch per
 surviving pathway (`spynach.program`), radiation
 damping of spin systems and isochromat ensembles (`radiation_damping`, on
 top of the ported `iserstep`), the distant dipolar field on the
-Fourier-mode lattice (`dipolar_field`, [guide](distant-dipolar-field.md)), the relaxation pathway analysis, the
+Fourier-mode lattice (`dipolar_field`, [guide](distant-dipolar-field.md)), continuous pumping of chosen states
+and with it the RASER (`pumping`, beta, [guide](raser.md)), the relaxation pathway analysis, the
 interactive figures and `figure_png`, `compare` and the parity page, and
 the executable documentation.
 

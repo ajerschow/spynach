@@ -30,6 +30,7 @@ const SOURCE = [
   "src/spynach/processing.py",
   "src/spynach/program.py",
   "src/spynach/propagation.py",
+  "src/spynach/pumping.py",
   "src/spynach/reduction.py",
   "src/spynach/relaxation.py",
   "src/spynach/sequences.py",
