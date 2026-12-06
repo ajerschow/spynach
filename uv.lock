@@ -671,7 +671,7 @@ wheels = [
 
 [[package]]
 name = "easyspyn"
-version = "0.8.0"
+version = "0.9.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numba", marker = "platform_python_implementation == 'CPython'" },
@@ -680,9 +680,9 @@ dependencies = [
     { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/3d/9d/2b558c1e41a16c6d96d65ecebf0ad7cc4517c94812b1e074f21ea861e7f9/easyspyn-0.8.0.tar.gz", hash = "sha256:28ae3ec4038aae7b5b11bbb5c09932d9a0935e5c96f26aa624a3dd78a6d8c42a", size = 168434, upload-time = "2026-11-24T10:26:16.287Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/2b/e1/dfed58a00d8ba340a8dfcc5984713da1ecabc8a64d7092773e015acbea98/easyspyn-0.9.0.tar.gz", hash = "sha256:b5050de45501e04e3abf27ab162492dd8a47ce79a70c98512a588f6d7956c81c", size = 168449, upload-time = "2026-12-06T15:47:18.036Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e0/7e/f27aff4c52f8901e9be449dbd8a3788b1c99969073aa5e30548979e9f156/easyspyn-0.8.0-py3-none-any.whl", hash = "sha256:47d9327d224588f6a067d3b31f7ded46484335e48b239c706bc833b89af88ddc", size = 178432, upload-time = "2026-11-24T10:26:15.014Z" },
+    { url = "https://files.pythonhosted.org/packages/af/60/7e2a362187942a2dadf0be46ebcc14e2d7d9463b9408be56a8e6c66f1a5f/easyspyn-0.9.0-py3-none-any.whl", hash = "sha256:4c2a220b85894dc425bb779525239550634095fa1b97d0645d434ec81b629669", size = 178433, upload-time = "2026-12-06T15:47:16.719Z" },
 ]
 
 [[package]]
@@ -2857,7 +2857,7 @@ wheels = [
 
 [[package]]
 name = "spynach"
-version = "0.8.0"
+version = "0.9.0"
 source = { editable = "." }
 dependencies = [
     { name = "h5py" },
@@ -2905,7 +2905,7 @@ test = [
 
 [package.metadata]
 requires-dist = [
-    { name = "easyspyn", marker = "extra == 'epr'", specifier = "==0.8.0" },
+    { name = "easyspyn", marker = "extra == 'epr'", specifier = "==0.9.0" },
     { name = "h5py", specifier = ">=3.10" },
     { name = "ipykernel", marker = "extra == 'docs'", specifier = ">=6" },
     { name = "jupyterlab", marker = "extra == 'docs'", specifier = ">=4" },
