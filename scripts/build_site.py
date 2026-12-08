@@ -70,6 +70,7 @@ GROUPS = {
         "spyndynamica-simulations",
         "spyndynamica-symmetry",
         "spyndynamica-adiabatic",
+        "spyndynamica-relaxation",
         "coming-from-spindynamica",
     ],
 }

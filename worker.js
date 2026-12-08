@@ -94,6 +94,7 @@ const SOURCE = [
   "src/spyndynamica/interactions.py",
   "src/spyndynamica/liouville.py",
   "src/spyndynamica/operators.py",
+  "src/spyndynamica/relaxation.py",
   "src/spyndynamica/rotations.py",
   "src/spyndynamica/signals.py",
   "src/spyndynamica/states.py",

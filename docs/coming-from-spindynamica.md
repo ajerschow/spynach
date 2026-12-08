@@ -4,8 +4,9 @@ SpynDynamica (`import spyndynamica`) is a Python port in progress of
 [SpinDynamica](https://www.spindynamica.soton.ac.uk) 3.10.2, Malcolm Levitt's Mathematica package. This page
 lists the SpinDynamica names with their counterparts, what is the same, what differs, and what is not ported.
 The guides are [Symbolic spin operators](spyndynamica.md), [Simulations](spyndynamica-simulations.md),
-[Algebras, symmetry and pictures](spyndynamica-symmetry.md) and
-[Trajectories, level diagrams and adiabatic events](spyndynamica-adiabatic.md).
+[Algebras, symmetry and pictures](spyndynamica-symmetry.md),
+[Trajectories, level diagrams and adiabatic events](spyndynamica-adiabatic.md) and
+[Redfield relaxation in closed form](spyndynamica-relaxation.md), which has no SpinDynamica counterpart.
 
 The examples on this page use two spins-1/2:
 
@@ -207,6 +208,11 @@ operators, the sense of every rotation, the zyz Euler convention and the index o
   `TransformationAmplitudeBounds` reads and does not use.
 - Large systems are handled by block diagonalisation of sparse Hamiltonians, chosen automatically.
 - The phenomenological relaxation model is for spins-1/2.
+- Relaxation theory is an extension: SpinDynamica has the phenomenological model only. `Relaxation` gives the
+  elements of the Redfield superoperator as formulas, for interactions declared with `dipolar`, `csa`,
+  `quadrupolar`, `zfs`, `spin_rotation`, `scalar`, `random_field`, `g_anisotropy`, `hyperfine`, `curie` or the
+  general `interaction` ([Redfield relaxation in closed form](spyndynamica-relaxation.md)). It is not checked
+  against SpinDynamica, but against published expressions and against Spynach's numerical Redfield theory.
 - `signal_1d` returns the number of points asked for. SpinDynamica drops the last point of an even request.
 - Peak frequencies are exact. SpinDynamica by default moves every peak to the nearest point of its frequency
   grid (`DigitalFrequencyResolution`), which changes a short signal visibly.

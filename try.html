@@ -1389,6 +1389,71 @@ relax(2 * I(1, "z") @ I(2, "z"))
 relax(s.dot(1, 2))
 </script>
 
+<script type="text/plain" class="example" id="ex-sd-redfield" data-group="Symbolic NMR (SpynDynamica)" data-title="Cells: Redfield rates in closed form">
+# %% Declare the spins, their Larmor frequencies and the interactions that fluctuate
+import sympy as sp
+from spyndynamica import Relaxation, SpinSystem, csa, dipolar
+
+w_H, w_C = sp.symbols("omega_H omega_C", real=True)
+b, delta, theta = sp.symbols("b delta theta", real=True)
+
+s = SpinSystem({"H": sp.Rational(1, 2), "C": sp.Rational(1, 2)})
+rx = Relaxation(s, zeeman={"H": w_H, "C": w_C})
+# The dipolar coupling along z of the molecule, and an axial shielding tensor of the carbon
+# whose axis makes the angle theta with the bond; the field is in omega_C.
+rx.add(dipolar("H", "C", b), csa("C", delta=delta, axis=(theta, 0), field=w_C))
+rx.interactions
+
+# %% R1 of the carbon: dipolar and shielding anisotropy, J is the spectral density
+Cz, Hz = s.I("C", "z"), s.I("H", "z")
+rx.rate(Cz)
+
+# %% The cross-relaxation rate (the NOE): a rate between two different operators
+rx.rate(Cz, Hz)
+
+# %% Cross-correlation of the two mechanisms: longitudinal magnetisation into two-spin order
+rx.rate(Cz, 2 * Cz @ Hz)
+
+# %% What each interaction and each pair of interactions contributes
+rx.by_interaction(Cz)
+
+# %% Switch the shielding anisotropy off, and on again
+rx.off("CSA(C)")
+dipolar_only = rx.rate(Cz)
+rx.on("CSA(C)")
+dipolar_only
+
+# %% Transverse relaxation, and the rates between several orders as one matrix
+table = rx.table({"Cz": Cz, "Hz": Hz, "2CzHz": 2 * Cz @ Hz})
+(rx.rate(s.I("C", "+")), table.matrix)
+
+# %% Two like spins: singlet order is not relaxed by the dipolar coupling inside the pair
+from spyndynamica import antisymmetric_part, frobenius_norm, symbolic_tensor, symmetric_part
+
+w = sp.Symbol("omega_0", real=True)
+pair = SpinSystem(2)
+like = Relaxation(pair, zeeman={1: w, 2: w}, extreme_narrowing=True)
+sigma_1, sigma_2 = symbolic_tensor("sigma", 1), symbolic_tensor("sigma", 2)
+like.add(dipolar(1, 2, b), csa(1, sigma_1, field=w), csa(2, sigma_2, field=w))
+singlet = pair.dot(1, 2)
+like.only("DD(1,2)")
+like.rate(singlet)
+
+# %% General shielding tensors relax it: tau_1 with the antisymmetric parts, tau_2 with the symmetric ones
+like.only("CSA(1)", "CSA(2)")
+rate = like.rate(singlet)
+rate
+
+# %% The same rate as squared norms of the difference of the two tensors
+tau_1, tau_2 = sp.symbols("tau_1 tau_2", positive=True)
+difference = sigma_1 - sigma_2
+norms = sp.Rational(2, 9) * w**2 * (
+    tau_1 * frobenius_norm(antisymmetric_part(difference)) ** 2
+    + tau_2 * frobenius_norm(symmetric_part(difference)) ** 2
+)
+sp.expand(rate - norms) == 0
+</script>
+
 <script type="text/plain" class="example" id="ex-sd-dqf" data-group="Symbolic NMR (SpynDynamica)" data-title="Cells: an amplitude against a flip angle">
 # %% Excitation of double-quantum coherence: 90° - tau - beta
 import numpy as np

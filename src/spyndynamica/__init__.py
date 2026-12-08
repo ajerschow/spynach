@@ -3,8 +3,10 @@
 The symbolic core (spin systems, operators as sums of product and spherical tensor operators with symbolic
 coefficients, rotations, bases, kets, exact matrices), Liouville space (operator bases, superoperators) and
 the numeric engine for sequences of time-independent events, signals with their Fourier transform, and the
-isotope data; chemical exchange, operator algebras, permutation symmetry and three-dimensional pictures. See
+isotope data; chemical exchange, operator algebras, permutation symmetry and three-dimensional pictures; and,
+beyond SpinDynamica, Redfield relaxation in closed form (``spyndynamica.relaxation``). See
 ``docs/spyndynamica.md``, ``docs/spyndynamica-simulations.md``, ``docs/spyndynamica-symmetry.md``,
+``docs/spyndynamica-adiabatic.md``, ``docs/spyndynamica-relaxation.md``,
 ``docs/coming-from-spindynamica.md`` and ``porting/spyndynamica/PLAN.md``. The package imports NumPy, SciPy and
 SymPy only, and nothing of spynach.
 
@@ -105,6 +107,29 @@ from spyndynamica.liouville import (
     zeeman_ket_bra_basis,
 )
 from spyndynamica.operators import Operator, commutator
+from spyndynamica.relaxation import (
+    Interaction,
+    RateTable,
+    Relaxation,
+    antisymmetric_part,
+    csa,
+    curie,
+    dipolar,
+    frequency_components,
+    frobenius_norm,
+    g_anisotropy,
+    hyperfine,
+    interaction,
+    isotropic_part,
+    quadrupolar,
+    random_field,
+    rotational_diffusion,
+    scalar,
+    spin_rotation,
+    symbolic_tensor,
+    symmetric_part,
+    zfs,
+)
 from spyndynamica.rotations import (
     axes_to_euler,
     axis_system,
@@ -172,6 +197,27 @@ from spyndynamica.tensors import cartesian_to_spherical, spherical_to_cartesian,
 __version__ = "0.1.1"
 
 __all__ = [
+    "Interaction",
+    "RateTable",
+    "Relaxation",
+    "antisymmetric_part",
+    "csa",
+    "curie",
+    "dipolar",
+    "frequency_components",
+    "frobenius_norm",
+    "g_anisotropy",
+    "hyperfine",
+    "interaction",
+    "isotropic_part",
+    "quadrupolar",
+    "random_field",
+    "rotational_diffusion",
+    "scalar",
+    "spin_rotation",
+    "symbolic_tensor",
+    "symmetric_part",
+    "zfs",
     "bond_angle",
     "distance",
     "solid_angle",

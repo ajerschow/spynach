@@ -215,6 +215,13 @@ how the difference was established. The cases that record the SpinDynamica behav
   and for a list of matrices.
 - **Report to the author:** yes (one character in `General/Miscellaneous.m`).
 
+## Extensions beyond SpinDynamica
+
+- `spyndynamica.relaxation` (Redfield relaxation in closed form) has no SpinDynamica counterpart and no
+  fixture. Its conventions are its own and are stated in `docs/spyndynamica-relaxation.md`: rates are positive
+  for decay, the spectral density is `J(ω) = τ/(1 + ω²τ²)` without a numerical factor, and the tensor operators
+  are those of `SpinSystem.T`.
+
 ## Limits found while generating the reference data
 
 - `QM/ExtendedLiouville.m` (site-dependent operators, kinetic exchange) is in the SpinDynamica folder but

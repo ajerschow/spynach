@@ -11,6 +11,7 @@ GUIDES = (
     "spyndynamica-simulations.md",
     "spyndynamica-symmetry.md",
     "spyndynamica-adiabatic.md",
+    "spyndynamica-relaxation.md",
     "coming-from-spindynamica.md",
 )
 

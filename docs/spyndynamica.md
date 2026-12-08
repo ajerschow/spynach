@@ -11,7 +11,8 @@ relaxation, signals and spectra, time-dependent Hamiltonians, powder averages, c
 [Simulations with SpynDynamica](spyndynamica-simulations.md); operator algebras, permutation symmetry and
 three-dimensional pictures are in [Algebras, symmetry and pictures](spyndynamica-symmetry.md); trajectories
 as functions of time, level diagrams and adiabatic events are in
-[Trajectories, level diagrams and adiabatic events](spyndynamica-adiabatic.md). The table of
+[Trajectories, level diagrams and adiabatic events](spyndynamica-adiabatic.md); relaxation rates as formulas
+for declared interactions are in [Redfield relaxation in closed form](spyndynamica-relaxation.md). The table of
 SpinDynamica names and the list of differences are in [Coming from SpinDynamica](coming-from-spindynamica.md).
 The [browser playground](https://ajerschow.github.io/spynach/try.html#ex-sd-cosy) runs product-operator
 calculations in notebook-style cells with nothing installed: [COSY](https://ajerschow.github.io/spynach/try.html#ex-sd-cosy),
@@ -163,7 +164,8 @@ print(relax(s.dot(1, 2)))
 ```
 
 The first rate is the auto-relaxation rate, proportional to `J0 + 3 J1 + 6 J2`, the second the
-cross-relaxation rate, proportional to `6 J2 − J0`.
+cross-relaxation rate, proportional to `6 J2 − J0`. [Redfield relaxation in closed form](spyndynamica-relaxation.md)
+does this for any set of interactions, with their cross-correlation, in one call.
 
 **An average Hamiltonian.** The pulses of WAHUHA turn the z axis of the toggling frame into y and into x for
 equal times. The dipolar coupling averages to zero, and the chemical shift is scaled by `1/√3`

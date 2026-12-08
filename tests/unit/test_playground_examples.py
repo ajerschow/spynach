@@ -115,5 +115,5 @@ def test_examples_are_grouped_and_unique():
         "Nonlinear (spynach)",
         "Symbolic NMR (SpynDynamica)",
     }
-    assert sum(e[1].endswith("(SpynDynamica)") for e in ALL) == 9
+    assert sum(e[1].endswith("(SpynDynamica)") for e in ALL) == 10
     assert sum(e[1].startswith("EPR") for e in ALL) == 12

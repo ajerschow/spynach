@@ -22,3 +22,6 @@ coherence-pathway-selection-publications/
 easyspin-publications/
 # built distributions
 dist/
+
+# Study material for spyndynamica.relaxation (paper and notebooks of other authors, not redistributed)
+relaxation-engine-background-materials-examples/
