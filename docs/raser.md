@@ -27,11 +27,12 @@ coordination with [Thomas Theis](https://chemistry.ucdavis.edu/people/thomas-the
 2. [A pump in Liouville space: `pumping` and `unit_state`](#a-pump-in-liouville-space-pumping-and-unit_state)
 3. [One line: a train of bursts](#one-line-a-train-of-bursts)
 4. [Threshold](#threshold)
-5. [Two lines sharing the coil](#two-lines-sharing-the-coil)
-6. [A pumped singlet](#a-pumped-singlet)
-7. [With the distant dipolar field](#with-the-distant-dipolar-field)
-8. [Limits](#limits)
-9. [In the browser](#in-the-browser)
+5. [Two forms of the pump, and where a run starts](#two-forms-of-the-pump-and-where-a-run-starts)
+6. [Two lines sharing the coil](#two-lines-sharing-the-coil)
+7. [A pumped singlet](#a-pumped-singlet)
+8. [With the distant dipolar field](#with-the-distant-dipolar-field)
+9. [Limits](#limits)
+10. [In the browser](#in-the-browser)
 
 ## The pumped Bloch-Maxwell model
 
@@ -251,6 +252,101 @@ for r2_trial in (30.0, 60.0):
 
 Above threshold `m_z` sits at `-R2 / rate`; below it the seed decays and
 `m_z` stays at the pumped level.
+
+## Two forms of the pump, and where a run starts
+
+The pump of the model, `k (m_p - m_z)`, is a relaxation towards the level
+`m_p`. It is two things at once: a supply `k m_p`, and a loss `k m_z` that
+adds to R1. A pump is also often written as a supply alone, a constant
+number of polarised spins per second; that is `mode="source"`. The two
+agree while `m_z` is far below `m_p`, and differ in what more pumping
+does:
+
+| | `"state"`: `k (m_p - m_z)` | `"source"`: a supply `s` |
+|---|---|---|
+| `m_z` without the coil | `k m_p / (k + R1)`: saturates at `m_p` | `s / R1`: grows with `s` without limit |
+| `m_z` above threshold | `-R2 / rate` | `-R2 / rate` |
+| `m_perp**2` above threshold | `(k (m_z - m_p) + R1 m_z) / rate` | `(s + R1 m_z) / rate` (inverted supply) |
+| the ringing dies out at | `(k + R1) / 2` | `R1 / 2` |
+
+The level `m_p` is the polarisation of the source, what the pump can
+deliver: that of the spins a SABRE catalyst releases (a few percent),
+of the alkali vapour in optical pumping, of a fully polarised supply.
+It is not the start of a run. Without a thermal level the model has no
+absolute scale: only `rate * m_p` enters, and all magnetisations scale
+with `m_p`. The level is a quantity of its own only when magnetisations
+are absolute polarisations, as they are next to the thermal one.
+
+So with a pump of the first form a larger `k` makes the burst train
+settle sooner, and `m_z` cannot pass `m_p`; with a supply the settling
+is set by R1 alone. Above threshold more pumping never raises the
+inversion in either form: it is clamped, and the extra supply leaves as
+transverse magnetisation. The line of this guide with both pumps at the
+same supply (`s = k |m_p|`), followed for 200 s:
+
+```python
+def settling(t, m_perp, steady):
+    """The rate at which the swings of m_perp about its steady value die out, from their maxima."""
+    swing = np.abs(m_perp - steady)
+    tops = np.flatnonzero((swing[1:-1] > swing[:-2]) & (swing[1:-1] > swing[2:])) + 1
+    tops = tops[(swing[tops] < 0.1 * steady) & (swing[tops] > 1e-3 * steady)]
+    return -np.polyfit(t[tops], np.log(swing[tops]), 1)[0]
+
+
+start = spynach.unit_state(spin_system) + 1e-4 * Lx
+steps = 50000
+t_long = np.arange(1, steps + 1) * 4e-3
+for mode, expected in (("state", (k + r1) / 2), ("source", r1 / 2)):
+    pump = spynach.pumping(spin_system, -Lz, k, mode=mode)
+    rd_mode = spynach.radiation_damping(spin_system, 1j * (spynach.relaxation(spin_system) + pump), "1H", rate)
+    m_mode = np.array([rd_mode.magnetisation(rho) for rho in evolve(spin_system, rd_mode, start, 4e-3, steps)])
+    perp = np.hypot(m_mode[:, 0], m_mode[:, 1])
+    supply = k * (mz_steady + 1) if mode == "state" else k
+    steady = np.sqrt((supply + r1 * mz_steady) / rate)
+    level = -k / (k + r1) if mode == "state" else -k / r1
+    print(
+        f"{mode}: m_z without the coil {level:+.2f}; steady m_perp {steady:.4f}, after 200 s {perp[-1]:.4f}; "
+        f"the swings die out at {settling(t_long, perp, steady):.3f} s^-1 (expected {expected:.3f})"
+    )
+```
+
+The supply has no ceiling: its level without the coil, `-8` here, is
+beyond what the sample can hold, where `m = 2` is full polarisation (the
+reference state, the unit state plus `Lz`, is half polarised). Use it
+only far below that.
+
+**Where a run starts.** Above threshold one line has a single steady
+state, and every start reaches it; the start changes the way there. An
+unpolarised sample (`m_z = 0`, as above) is a pump that is switched on:
+the first burst waits for the inversion to be built. A sample at the
+pumped level is one polarised beforehand, away from the coil: one large
+burst, then the ringing. A start at `m_z = -R2 / rate` with the steady
+`m_perp` stays where it is. The transverse part of the start is the
+seed, or a small flip angle `θ` away from the inverted direction
+(`m_z = -M cos θ`, `m_perp = M sin θ`): it only moves the first burst.
+Without a pump the start is all there is, and gives one burst.
+
+**Thermal polarisation.** The examples relax towards zero. A relaxation
+superoperator built with `"equilibrium": "IME"` (see
+[Relaxation](relaxation.md)) relaxes towards the thermal state instead,
+and `equilibrium(spin_system)` is that state; R1 then pulls `m_z` to
+the small positive thermal value, against the pump. Next to a
+hyperpolarised line this changes nothing visible (the thermal
+polarisation of protons at 1 T and room temperature is `3.4e-6`); it
+matters when the thermal magnetisation itself is near the threshold, as
+for an inverted thermal sample in a high field.
+
+**Rate equations of inversion and amplitude.** RASER models are often
+written for the inversion `d` (a number of spins) and the amplitudes
+`a` of the modes, with a coupling `beta` per spin (see for instance
+the supplementary material of
+[doi:10.1126/sciadv.abp8483](https://doi.org/10.1126/sciadv.abp8483)):
+`d' = Gamma (d0 - d) - d / T1 - 4 beta a**2`, `a' = -a / T2 + beta d a`.
+That is the model of this guide with a pump of the first form. With the
+pumped inversion `d0` as the reference magnetisation, `k = Gamma`,
+`R1 = 1 / T1`, `R2 = 1 / T2`, `rate = beta d0` and `m_perp = 2 a / d0`;
+the threshold inversion is `1 / (beta T2)`, and the initial inversion
+is a parameter of its own next to `d0`, as the start is here.
 
 ## Two lines sharing the coil
 
@@ -516,6 +612,11 @@ and a mode lattice cannot be combined.
 ## In the browser
 
 The playground runs the pumped line of this guide with the relaxation
-rates, the pump rate, the damping rate and the seed in its parameter
-form ([`try.html#ex-raser`](https://ajerschow.github.io/spynach/try.html#ex-raser)),
+rates, the pump rate and the source polarisation it drives towards, the start
+(a polarisation, the thermal one, or the thermal one inverted), a
+switch for relaxation towards thermal equilibrium at a field and a
+temperature, the damping rate and the seed in its parameter form. Its
+levels are polarisations (1 is the fully polarised sample), and its
+summary gives the start, the pump level and the threshold as multiples
+of the thermal polarisation ([`try.html#ex-raser`](https://ajerschow.github.io/spynach/try.html#ex-raser)),
 and shows the burst train next to the threshold and steady-state values.

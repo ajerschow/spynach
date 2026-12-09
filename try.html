@@ -565,44 +565,67 @@ from spynach.propagation import iserstep
 # --- Relaxation and pump ---
 r1 = 0.05  # GUI: R1 | 1/s | Longitudinal relaxation rate; it competes with the pump and damps the burst train | 0..5
 r2 = 2.0  # GUI: R2 | 1/s | Transverse relaxation rate; it sets the threshold and the inversion that is left in the steady state | 0.1..100
-k = 0.4  # GUI: Pump rate | 1/s | Rate at which the pump drives the line towards full inversion of the reference state; 0 leaves one burst | 0..10
+k = 0.4  # GUI: Pump rate | 1/s | How fast the pump drives the line towards the source polarisation. The pump is a relaxation towards that level: it supplies k times the level and also damps at k; 0 is no pump, and leaves one burst | 0..10
+target = 1.0  # GUI: Source polarisation | - | Polarisation the pump can deliver, the level it drives the line towards (inverted): a few percent for SABRE, 1 for a fully polarised source. Without the coil the line reaches k / (k + R1) of it. It is not the start of the run: with the pump on, every start ends in the same steady state | 0.01..1
+
+# --- Start ---
+start = "polarisation"  # GUI: Start from | - | The z polarisation at the start: the level given below, the thermal polarisation at the field and temperature, or the thermal polarisation after a 180 degree pulse | polarisation, thermal, thermal inverted
+p0 = 0.0  # GUI: Initial polarisation | - | Polarisation along z at the start, used when the start is "polarisation"; negative is inverted, -1 fully. It sets only the way to the steady state; with a pump rate of 0 it is all there is. The printed summary gives it as a multiple of the thermal polarisation | -1..1
+seed = 1e-3  # GUI: Seed | - | Transverse polarisation that starts the emission; it stands in for noise or a small flip angle and moves only the first burst | 1e-8..0.1
+
+# --- Thermal equilibrium ---
+thermal = False  # GUI: Thermal equilibrium | - | Ticked: R1 relaxes towards the thermal polarisation at the field and temperature. Unticked: towards zero, which is the same next to a hyperpolarised line
+field = 1.0  # GUI: Field | T | Magnetic field; with the temperature it sets the thermal polarisation | 0.01..25
+temperature = 298.0  # GUI: Temperature | K | Temperature of the spins | 0.01..400
 
 # --- Probe ---
-rate = 60.0  # GUI: Damping rate | 1/s | Radiation damping rate 1/T_rd for the reference magnetisation; the line rases when rate * k / (k + R1) exceeds R2 | 0..300
-seed = 1e-3  # GUI: Seed | - | Transverse magnetisation that starts the emission, in units of the reference; it stands in for noise and moves only the first burst | 1e-8..0.1
+rate = 60.0  # GUI: Damping rate | 1/s | Radiation damping rate 1/T_rd of the fully polarised sample; the line rases when rate times the pumped polarisation exceeds R2 | 0..300
 duration = 15.0  # GUI: Duration | s | Length of the run | 1..40
 
-spin_system = spynach.create({"isotopes": ["1H"], "magnet": 1.0}, {"relaxation": ["t1_t2"], "r1_rates": [r1], "r2_rates": [r2], "rlx_keep": "diagonal", "equilibrium": "zero"})
+inter = {"relaxation": ["t1_t2"], "r1_rates": [r1], "r2_rates": [r2], "rlx_keep": "diagonal", "temperature": temperature}
+spin_system = spynach.create({"isotopes": ["1H"], "magnet": field}, {**inter, "equilibrium": "IME" if thermal else "zero"})
 spin_system = spynach.assume(spynach.basis(spin_system, {"formalism": "sphten-liouv", "approximation": "none"}), "nmr")
-Lz, Lx = spynach.state(spin_system, "Lz", "1H"), spynach.state(spin_system, "Lx", "1H")
+# Levels are polarisations: the unit state plus `full` is the fully polarised sample, minus `full` the inverted one
+full, Lx = 2 * spynach.state(spin_system, "Lz", "1H"), 2 * spynach.state(spin_system, "Lx", "1H")
 
 # The pump is a term of the relaxation superoperator that acts on the unit state:
-# d<Lz>/dt = k (target - <Lz>), with the inverted reference state as target
-L0 = 1j * (spynach.relaxation(spin_system) + spynach.pumping(spin_system, -Lz, k))
-rd = spynach.radiation_damping(spin_system, L0, "1H", rate)
+# d<Lz>/dt = k (level - <Lz>), with the source polarisation `target`, inverted, as level
+L0 = 1j * (spynach.relaxation(spin_system) + spynach.pumping(spin_system, -target * full, k))
+rd = spynach.radiation_damping(spin_system, L0, "1H", rate / 2)  # its rate is for the state unit + Lz, half polarised
+polarisation = lambda state: np.array(rd.magnetisation(state)) / 2
 
-# The starting state carries the unit state (the pump acts on it) and the seed
-rho = spynach.unit_state(spin_system) + seed * Lx
+# The thermal polarisation, and the start; the starting state carries the unit state (the pump acts on it)
+p_thermal = polarisation(spynach.equilibrium(spin_system))[2]
+p_start = {"polarisation": p0, "thermal": p_thermal, "thermal inverted": -p_thermal}[start]
+rho = spynach.unit_state(spin_system) + p_start * full + seed * Lx
 dt = 4e-3
 nsteps = int(round(duration / dt))
 traces = np.zeros((nsteps, 3))
 for n in range(nsteps):
     rho = iserstep(spin_system, rd, n * dt, "RKMK4", rho, dt)
-    traces[n] = rd.magnetisation(rho)
-m_perp, m_z = np.hypot(traces[:, 0], traces[:, 1]), traces[:, 2]
+    traces[n] = polarisation(rho)
+p_perp, p_z = np.hypot(traces[:, 0], traces[:, 1]), traces[:, 2]
 
-pumped = -k / (k + r1) if k + r1 > 0 else 0.0
-print(f"pumped level of m_z without the coil: {pumped:+.3f}; gain there {-rate * pumped:.1f} s^-1, loss R2 = {r2:g} s^-1")
+times = lambda level: f"{abs(level) / p_thermal:.3g} times thermal"
+print(f"thermal polarisation at {field:g} T, {temperature:g} K: {p_thermal:.3e}" + ("" if thermal else " (R1 relaxes towards zero)"))
+threshold = f"threshold {r2 / rate:.3g} ({times(r2 / rate)})" if rate > 0 else "no threshold without damping"
+print(f"start {p_start:+.3g} ({times(p_start)}), source polarisation {target:g} ({times(target)}), {threshold}")
+rest = p_thermal if thermal else 0.0
+pumped = (-k * target + r1 * rest) / (k + r1) if k + r1 > 0 else p_start
+print(f"pumped level of p_z without the coil: {pumped:+.3f}; gain there {-rate * pumped:.1f} s^-1, loss R2 = {r2:g} s^-1")
 if -rate * pumped > r2:
-    mz_steady = -r2 / rate
-    mperp_steady = np.sqrt((k * (mz_steady + 1) + r1 * mz_steady) / rate)
-    print(f"above threshold: steady state m_z = {mz_steady:+.4f}, m_perp = {mperp_steady:.4f}")
+    pz_steady = -r2 / rate
+    pperp_steady = np.sqrt((k * (pz_steady + target) + r1 * (pz_steady - rest)) / rate)
+    print(f"above threshold: steady state p_z = {pz_steady:+.4f}, p_perp = {pperp_steady:.4f}")
+    swing = 2 * (rate * pperp_steady) ** 2 - ((k + r1) / 2) ** 2
+    ringing = f"rings with period {2 * np.pi / np.sqrt(swing):.2f} s" if swing > 0 else "without ringing"
+    print(f"it is approached at {(k + r1) / 2:.3g} s^-1, {ringing}")
 else:
-    print("below threshold: the seed decays and m_z stays at the pumped level")
-peaks = np.flatnonzero((m_perp[1:-1] > m_perp[:-2]) & (m_perp[1:-1] >= m_perp[2:]) & (m_perp[1:-1] > 10 * seed)) + 1
-print(f"{peaks.size} bursts; at the end m_z = {m_z[-1]:+.4f}, m_perp = {m_perp[-1]:.4f}")
+    print("the pump does not reach the threshold: p_z goes to the pumped level (a start beyond the threshold still gives a burst)")
+peaks = np.flatnonzero((p_perp[1:-1] > p_perp[:-2]) & (p_perp[1:-1] >= p_perp[2:]) & (p_perp[1:-1] > 10 * seed)) + 1
+print(f"{peaks.size} bursts; at the end p_z = {p_z[-1]:+.4f}, p_perp = {p_perp[-1]:.4f}")
 t = np.arange(1, nsteps + 1) * dt
-show_spectrum([m_perp, m_z], t, invert=False, names=["m_perp", "m_z"], title=f"Pumped line: R1 = {r1:g}, R2 = {r2:g}, pump {k:g}, 1/T_rd = {rate:g} s⁻¹", xlabel="time / s", ylabel="M / reference")
+show_spectrum([p_perp, p_z], t, invert=False, names=["p_perp", "p_z"], title=f"Pumped line: R1 = {r1:g}, R2 = {r2:g}, pump {k:g} towards {target:g}, 1/T_rd = {rate:g} s⁻¹", xlabel="time / s", ylabel="polarisation")
 </script>
 
 <script type="text/plain" class="example" id="ex-ddf-shift" data-group="Nonlinear (spynach)" data-title="Distant dipolar field: the demagnetising shift (beta)">
