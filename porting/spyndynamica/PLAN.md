@@ -171,7 +171,9 @@ All of these are covered by a fixture and an independent test.
      after Kuprov, Wagner-Rundell and Hore, J. Magn. Reson. 184 (2007) 196, on the exact operator algebra
      (`docs/spyndynamica-relaxation.md`, `tests/spyndynamica/test_relaxation.py`). It has no fixtures: it is
      checked against published expressions, four stored rate matrices of the paper's engine
-     (`tests/spyndynamica/relaxation_reference.json`) and Spynach's numerical Redfield superoperator.
+     (`tests/spyndynamica/relaxation_reference.json`), Spynach's numerical Redfield superoperator, and the
+     matrices of Rela2x (Hilla and Vaara, J. Magn. Reson. 372 (2025) 107828; `rela2x_reference.py` writes
+     `relaxation_rela2x.json`), from which the thermal option and the equations of motion were taken up.
 
    Two more divergences were found: D13 (the COMPUTE method is normalised differently from the other
    methods) and D14 (embedded frequency coordinates of two-dimensional data).

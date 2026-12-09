@@ -489,3 +489,104 @@ def test_three_protons_agree_with_the_numerical_redfield_superoperator_of_spynac
         ours = float(rx.rate(case[0], case[1]))
         assert ours == pytest.approx(numeric(case[2], case[3]), rel=2e-4, abs=1e-9), case[:2]
     assert abs(float(rx.rate(z[0], three))) > 1e-3  # the cross-correlated rate is not a trivial zero
+
+
+# ------------------------------------------------------------------ thermal relaxation, equations of motion
+def test_thermal_relaxation_keeps_the_gibbs_state():
+    beta = sp.Symbol("beta", positive=True)
+    w_i, w_s = sp.symbols("omega_I omega_S", positive=True)
+    s = sd.SpinSystem(2)
+    rx = Relaxation(s, zeeman={1: w_i, 2: w_s}, thermal=True).add(sd.dipolar(1, 2, b), sd.random_field(1, a))
+
+    def gibbs(spin, w):  # exp(−β ω Iz) of one spin-1/2
+        return sp.cosh(beta * w / 2) * s.unity() - 2 * sp.sinh(beta * w / 2) * s.I(spin, "z")
+
+    state = gibbs(1, w_i) @ gibbs(2, w_s)
+    for observable in (s.I(1, "z"), s.I(2, "z"), 2 * s.I(1, "z") @ s.I(2, "z"), s.unity()):
+        element = rx.element(observable, state, normalize=False, secular=True)
+        assert sp.simplify(sp.expand(element.rewrite(sp.exp))) == 0
+    # the semiclassical superoperator does not keep it, and relaxes the unit operator nowhere
+    assert sp.simplify(rx.element(s.I(1, "z"), state, normalize=False, thermal=False)) != 0
+    assert rx.element(s.I(1, "z"), s.unity(), thermal=False) == 0
+
+
+def test_thermal_rates_obey_detailed_balance_and_reduce_to_the_semiclassical_ones():
+    beta = sp.Symbol("beta", positive=True)
+    s = sd.SpinSystem(1)
+    rx = Relaxation(s, zeeman={1: w}, thermal=True).add(sd.random_field(1, a))
+    up, down = s.unity() / 2 + s.I(1, "z"), s.unity() / 2 - s.I(1, "z")
+    # with H = ω Iz the state m = −1/2 is the lower one: the rate into it is larger by exp(β ω)
+    into_lower = rx.element(down, up, normalize=False)
+    into_upper = rx.element(up, down, normalize=False)
+    assert sp.simplify(into_lower / into_upper - sp.exp(beta * w)) == 0
+    plain = Relaxation(s, zeeman={1: w}).add(sd.random_field(1, a))
+    for operator in (s.I(1, "z"), s.I(1, "+")):
+        assert sp.simplify(rx.rate(operator).subs(beta, 0) - plain.rate(operator)) == 0
+    assert (
+        sp.simplify(
+            rx.rate(s.I(1, "z"), thermal=sp.Rational(1, 3)) - rx.rate(s.I(1, "z")).subs(beta, sp.Rational(1, 3))
+        )
+        == 0
+    )
+    with pytest.raises(ValueError, match="dfs"):
+        rx.rate(s.I(1, "z"), dfs=True)
+
+
+def test_thermal_superoperator_agrees_with_the_elements():
+    s = sd.SpinSystem(2)
+    rx = Relaxation(s, zeeman={1: w, 2: 3 * w}, thermal=True).add(sd.dipolar(1, 2, b))
+    superoperator = rx.superoperator()
+    for a, source in ((s.I(1, "z"), s.I(2, "z")), (s.I(1, "z"), s.unity()), (s.I(1, "+"), s.I(1, "+"))):
+        direct = rx.element(a, source, normalize=False)
+        assert sp.simplify(sp.expand(a.bracket(superoperator(source)) - direct)) == 0
+
+
+def test_equations_of_motion_are_the_solomon_equations():
+    s = sd.SpinSystem({"I": sp.Rational(1, 2), "S": sp.Rational(1, 2)})
+    w_i, w_s = sp.symbols("omega_I omega_S", positive=True)
+    rx = Relaxation(s, zeeman={"I": w_i, "S": w_s}).add(sd.dipolar("I", "S", b))
+    equations = rx.equations({"Iz": s.I("I", "z"), "Sz": s.I("S", "z")})
+    t = sp.Symbol("t", real=True)
+    iz, sz = sp.Function("Iz")(t), sp.Function("Sz")(t)
+    rho, sigma = rx.R1("I"), rx.cross_relaxation("I", "S")
+    assert equations[0].lhs == sp.Derivative(iz, t)
+    assert sp.simplify(equations[0].rhs - (-rho * iz - sigma * sz)) == 0
+    assert sp.simplify(equations[1].rhs.coeff(iz) + sigma) == 0
+    # operators of different norm: the coefficient is the growth of <A> per unit of <B>
+    pair = rx.equations([s.I("I", "z"), 2 * s.I("I", "z") @ s.I("S", "z"), 4 * s.I("S", "z")])
+    assert sp.simplify(pair[0].rhs.coeff(sp.Function(str(4 * s.I("S", "z")))(t)) + sigma / 4) == 0
+    with pytest.raises(ValueError, match="orthogonal"):
+        rx.equations([s.I("I", "z"), s.I("I", "z") + s.I("S", "z")])
+
+
+def test_slow_motion_limit():
+    tau = sp.Symbol("tau_c", positive=True)
+    density = sd.rotational_diffusion(tau, slow_motion=True)
+    assert density(2, 0) == tau
+    assert sp.simplify(density(2, w) - 1 / (w**2 * tau)) == 0
+    assert sp.simplify(density(1, w) - 1 / (3 * w**2 * tau)) == 0
+    full = sd.rotational_diffusion(tau)(2, w)
+    assert sp.limit(full / density(2, w), tau, sp.oo) == 1
+
+
+def test_tensors_placed_by_numbers_are_fast():
+    # trigonometric functions of numbers were simplified for minutes before
+    r = sp.Rational
+    s = sd.SpinSystem({"H": r(1, 2), "N": 1})
+    rx = Relaxation(s, zeeman={"H": w, "N": 2 * w})
+    start = time.perf_counter()
+    rx.add(
+        sd.dipolar("H", "N", r(7, 5), axis=(r(3, 10), r(1, 5))),
+        sd.csa("N", delta=r(9, 10), eta=r(2, 5), euler=(r(1, 2), r(7, 10), r(1, 3)), field=w),
+        sd.quadrupolar("N", r(23, 10), r(3, 10), euler=(r(1, 5), r(2, 5), r(3, 5))),
+    )
+    rate = rx.R1("N")
+    assert time.perf_counter() - start < 30
+    assert not rate.atoms(sp.Dummy)
+    axial = Relaxation(s, zeeman={"H": w, "N": 2 * w}).add(sd.quadrupolar("N", r(23, 10), r(3, 10)))
+    rx.only("Q(N)")
+    # the orientation of a single tensor does not change its rate
+    difference = sp.expand(rx.R1("N") - axial.R1("N"))
+    densities = [f for f in difference.atoms(sp.Function) if f.func.__name__ == "J"]
+    assert len(densities) == 2
+    assert all(abs(sp.N(difference.coeff(f).subs(w, 1))) < 1e-12 for f in densities)

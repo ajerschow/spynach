@@ -128,6 +128,28 @@ def _axial(strength: Any, axis: Any) -> sp.Matrix:
     return sp.sympify(strength) * (3 * e * e.T - sp.eye(3))
 
 
+def _compact(expr: sp.Expr) -> sp.Expr:
+    """A product of tensor components in a short form: trigonometric functions of symbolic angles are
+    simplified. Those of numbers are left alone (simplifying them takes minutes and gains nothing)."""
+    trig = [f for f in expr.atoms(sp.sin, sp.cos) if f.free_symbols]
+    if trig and sp.count_ops(expr) < _TRIG_LIMIT:
+        return sp.simplify(sp.trigsimp(expr))
+    return expr
+
+
+def _by_symbols(expr: sp.Expr, symbols: Sequence[sp.Symbol]) -> list[tuple[sp.Expr, sp.Expr]]:
+    """``[(monomial in the symbols, coefficient without them)]`` of an expanded expression."""
+    gathered: dict[sp.Expr, sp.Expr] = {}
+    for term in sp.Add.make_args(expr):
+        coefficient, monomial = term.as_independent(*symbols, as_Add=False)
+        gathered[monomial] = gathered.get(monomial, sp.S.Zero) + coefficient
+    return list(gathered.items())
+
+
+_TRIG_LIMIT = 2000
+_FACTOR_LIMIT = 200
+
+
 # ====================================================================================== interactions
 class Interaction:
     """One fluctuating interaction: spin operators and spatial components per rank, and the motion that
@@ -179,10 +201,7 @@ class Interaction:
         else:
             a, b = self.spatial[rank], other.spatial[rank]
             total = sum(a.get(k, 0) * sp.conjugate(b.get(k, 0)) for k in range(-rank, rank + 1))
-        total = sp.expand(total)
-        if total.has(sp.sin, sp.cos):
-            total = sp.simplify(sp.trigsimp(total))
-        return total
+        return _compact(sp.expand(total))
 
 
 def interaction(
@@ -421,16 +440,22 @@ def scalar(first: Any, second: Any, a: Any = None, *, name: str | None = None, m
 
 
 # ====================================================================================== spectral densities
-def rotational_diffusion(tau_c: Any) -> Callable[[int, Any], sp.Expr]:
+def rotational_diffusion(tau_c: Any, *, slow_motion: bool = False) -> Callable[[int, Any], sp.Expr]:
     """The spectral densities of isotropic rotational diffusion, ``J_l(ω) = τ_l/(1 + ω² τ_l²)`` with
-    ``τ_l = 6 τ_c/(l(l + 1))``: ``τ_c`` is the correlation time of rank 2 and rank 1 has three times that."""
+    ``τ_l = 6 τ_c/(l(l + 1))``: ``τ_c`` is the correlation time of rank 2 and rank 1 has three times that.
+
+    ``slow_motion=True`` gives the limit ``ω τ >> 1``: ``τ_l`` at zero frequency and ``1/(ω² τ_l)`` elsewhere.
+    (The limit ``ω τ << 1`` is ``extreme_narrowing=True`` of :class:`Relaxation`.)"""
     tau_c = sp.sympify(tau_c)
 
     def density(rank: int, omega: Any) -> sp.Expr:
         if rank == 0:
             raise ValueError("rotation does not modulate a rank-0 interaction; give its spectral density.")
         tau = 6 * tau_c / (rank * (rank + 1))
-        return tau / (1 + sp.sympify(omega) ** 2 * tau**2)
+        omega = sp.sympify(omega)
+        if slow_motion:
+            return tau if omega == 0 else 1 / (omega**2 * tau)
+        return tau / (1 + omega**2 * tau**2)
 
     return density
 
@@ -585,6 +610,13 @@ class Relaxation:
     from motions to such functions. ``extreme_narrowing=True`` writes one correlation time per rank,
     ``tau_2``, ``tau_1``. ``dfs=True`` keeps ``J(ω)`` and ``J(−ω)`` apart (complex spectral densities,
     ``J(ω) = ∫ g(τ) exp(−iωτ) dτ`` from 0 to ∞), which keeps the dynamic frequency shifts.
+
+    ``thermal=True`` gives the relaxation superoperator of a lattice at a finite temperature, which takes
+    the spins to thermal equilibrium: every double commutator becomes a Lindblad dissipator and its spectral
+    density is weighted by ``exp(β ω/2)`` for a transition that gives the energy ``ω`` to the lattice
+    (C. Bengs, M. H. Levitt, J. Magn. Reson. 310 (2020) 106645). ``β`` is the symbol ``beta`` for ``ħ/(k_B T)``,
+    or the value of ``thermal`` when that is not ``True``; the frequencies of ``zeeman`` are then those of the
+    Hamiltonian ``Σ ω_i I_iz`` with their sign (``ω = −γ B0``).
     """
 
     def __init__(
@@ -596,18 +628,21 @@ class Relaxation:
         J: Any = None,  # noqa: N803 - the name of the spectral density
         extreme_narrowing: bool = False,
         dfs: bool = False,
+        thermal: Any = False,
     ):
         self.system = system
         self.frame = _Frame(system, zeeman, couplings)
         self.J = J
         self.extreme_narrowing = extreme_narrowing
         self.dfs = dfs
+        self.thermal = thermal
         self._interactions: dict[str, Interaction] = {}
         self._active: dict[str, bool] = {}
         self._cross = True
         self._tensors: dict[str, dict[int, dict[int, Operator]]] = {}
         self._inner: dict[tuple[str, int, int], dict[sp.Expr, Operator]] = {}
         self._strengths: dict[tuple[str, str, int], sp.Expr] = {}
+        self._constants: dict[sp.Dummy, sp.Expr] = {}
 
     def __repr__(self) -> str:
         state = ", ".join(f"{name}{'' if on else ' (off)'}" for name, on in self._active.items())
@@ -682,8 +717,26 @@ class Relaxation:
     def _strength(self, first: str, second: str, rank: int) -> sp.Expr:
         key = (first, second, rank)
         if key not in self._strengths:
-            self._strengths[key] = self._interactions[first].strength(self._interactions[second], rank)
+            self._strengths[key] = self._stand_in(self._interactions[first].strength(self._interactions[second], rank))
         return self._strengths[key]
+
+    def _stand_in(self, strength: sp.Expr) -> sp.Expr:
+        """A strength with its long constants (trigonometric functions of numbers, from a tensor placed by
+        Euler angles given as numbers) replaced by stand-ins, which :meth:`_restore` puts back."""
+        if not any(not f.free_symbols for f in strength.atoms(sp.sin, sp.cos)):
+            return strength
+        symbols = sorted(strength.free_symbols, key=sp.default_sort_key)
+        total = sp.S.Zero
+        for monomial, coefficient in _by_symbols(sp.expand(strength), symbols):
+            if coefficient.atoms(sp.sin, sp.cos):
+                stand_in = sp.Dummy("c", real=True)
+                self._constants[stand_in] = coefficient
+                coefficient = stand_in
+            total += coefficient * monomial
+        return total
+
+    def _restore(self, expr: sp.Expr) -> sp.Expr:
+        return expr.xreplace(self._constants) if self._constants else expr
 
     def _density(self, motion: str, rank: int, omega: sp.Expr, options: Mapping[str, Any]) -> sp.Expr:
         dfs = options.get("dfs", self.dfs)
@@ -697,6 +750,14 @@ class Relaxation:
         if given is not None:
             return sp.sympify(given(rank, omega))
         return sp.Function(_density_name(motion, rank), real=not dfs)(omega)
+
+    def _beta(self, options: Mapping[str, Any]) -> sp.Expr | None:
+        thermal = options.get("thermal", self.thermal)
+        if thermal is False or thermal is None:
+            return None
+        if options.get("dfs", self.dfs):
+            raise ValueError("thermal relaxation is not combined with dfs=True.")
+        return sp.Symbol("beta", positive=True) if thermal is True else sp.sympify(thermal)
 
     def _negative(self, omega: sp.Expr) -> bool:
         """Whether to write ``J(−ω)`` for the even ``J(ω)``: the first Larmor frequency in it counts positive."""
@@ -719,8 +780,11 @@ class Relaxation:
 
     def _contributions(self, a: Operator, b: Operator, options: Mapping[str, Any]) -> dict[tuple[str, str], sp.Expr]:
         """``(a|R|b)`` by pair of interactions (not normalised)."""
-        outer: dict[tuple[str, int, int], Operator] = {}
-        inner: dict[tuple[str, int, int], list[tuple[sp.Expr, Operator]]] = {}
+        beta = self._beta(options)
+        if beta is not None:
+            return self._thermal_contributions(a, b, beta, options)
+        outer: dict[tuple[str, int, int], Operator] = self._remembered(options, "outer", a, dict)
+        inner: dict[tuple[str, int, int], list[tuple[sp.Expr, Operator]]] = self._remembered(options, "inner", b, dict)
         out: dict[tuple[str, str], sp.Expr] = {}
         for first, second in self._pairs():
             motion = self._interactions[first].motion
@@ -753,6 +817,58 @@ class Relaxation:
                 out[(first, second)] = total
         return out
 
+    def _thermal_contributions(
+        self, a: Operator, b: Operator, beta: sp.Expr, options: Mapping[str, Any]
+    ) -> dict[tuple[str, str], sp.Expr]:
+        """``(a|R|b)`` by pair of interactions with Lindblad dissipators ``T ρ B − (B T ρ + ρ B T)/2`` in place
+        of the double commutators ``−[T, [B, ρ]]/2``, for ``B = (T†)_ω`` weighted by ``exp(β ω/2)``."""
+        # (a| T b B) − (a| P b)/2 − (a| b P)/2 with P = B T is (X|b) for X = T† a B† − (P† a + a P†)/2,
+        # which depends on a alone
+        left: dict[tuple, list[tuple[sp.Expr, Operator]]] = self._remembered(options, "left", a, dict)
+        half = _HALF
+        out: dict[tuple[str, str], sp.Expr] = {}
+        for first, second in self._pairs():
+            motion = self._interactions[first].motion
+            total = sp.S.Zero
+            for rank in self._interactions[first].ranks:
+                if rank not in self._interactions[second].spatial:
+                    continue
+                strength = self._strength(first, second, rank)
+                if strength == 0:
+                    continue
+                partial = sp.S.Zero
+                for m in range(rank, -rank - 1, -1):
+                    key = (first, second, rank, m)
+                    if key not in left:
+                        raised = self._tensors[first][rank][m].dagger()
+                        left[key] = []
+                        for omega, part in self._inner_components(second, rank, m).items():
+                            lowered = part.dagger()
+                            product = raised @ lowered
+                            combined = (raised @ a) @ lowered - half * (product @ a) - half * (a @ product)
+                            left[key].append((omega, combined))
+                    for omega, combined in left[key]:
+                        value = combined.bracket(b)
+                        if value != 0:
+                            weight = sp.exp(beta * omega / 2)
+                            partial += -2 * self._density(motion, rank, omega, options) * weight * value
+                total -= strength / (2 * rank + 1) * partial
+            if total != 0:
+                out[(first, second)] = total
+        return out
+
+    @staticmethod
+    def _remembered(options: Mapping[str, Any], kind: str, operator: Operator, make: Callable[[], Any]) -> Any:
+        """What a matrix build keeps per operator (its commutators, its frequency parts), so that a row and a
+        column are worked out once. The operator is stored with the value: its ``id`` cannot be reused."""
+        cache = options.get("_cache")
+        if cache is None:
+            return make()
+        key = (kind, id(operator))
+        if key not in cache:
+            cache[key] = (operator, make())
+        return cache[key][1]
+
     def _normalization(self, a: Operator, b: Operator, normalize: Any) -> sp.Expr:
         if normalize is True:
             return sp.sqrt(a.bracket(a) * b.bracket(b))
@@ -762,10 +878,13 @@ class Relaxation:
             return sp.S.One
         raise ValueError("normalize is True, 'source' or False.")
 
-    def _secular_pairs(self, a: Operator, b: Operator, secular: bool) -> list[tuple[Operator, Operator]]:
+    def _secular_pairs(
+        self, a: Operator, b: Operator, secular: bool, options: Mapping[str, Any]
+    ) -> list[tuple[Operator, Operator]]:
         if not secular:
             return [(a, b)]
-        parts_a, parts_b = self.frame.components(a), self.frame.components(b)
+        parts_a = self._remembered(options, "parts", a, lambda: self.frame.components(a))
+        parts_b = self._remembered(options, "parts", b, lambda: self.frame.components(b))
         return [(parts_a[w], parts_b[w]) for w in parts_a if w in parts_b]
 
     def _tidy(self, expr: sp.Expr) -> sp.Expr:
@@ -777,10 +896,12 @@ class Relaxation:
             (f for f in expr.atoms(sp.Function) if f.func.__name__.startswith("J")), key=sp.default_sort_key
         )
         if not densities:
-            return sp.factor(expr)
+            # explicit spectral densities: a long rational function is not worth factorising
+            short = sp.count_ops(expr) < _FACTOR_LIMIT and not (expr.free_symbols & self._constants.keys())
+            return self._restore(sp.factor(expr) if short else sp.factor_terms(expr))
         stand_ins = {f: sp.Dummy(f"J{i}") for i, f in enumerate(densities)}
         collected = sp.collect(expr.xreplace(stand_ins), list(stand_ins.values()), sp.factor)
-        return sp.factor_terms(collected).xreplace({d: f for f, d in stand_ins.items()})
+        return self._restore(sp.factor_terms(collected).xreplace({d: f for f, d in stand_ins.items()}))
 
     # ------------------------------------------------------------------ read-out
     def element(
@@ -799,16 +920,21 @@ class Relaxation:
         nothing. ``secular=True`` keeps only the parts of ``a`` and ``b`` of the same frequency. ``J``,
         ``extreme_narrowing`` and ``dfs`` override the settings of the object for this call.
         """
+        return self._tidy(self._element(a, b, normalize, secular, options))
+
+    def _element(self, a: Operator, b: Operator | None, normalize: Any, secular: bool, options: Mapping[str, Any]):
         b = a if b is None else b
         total = sp.S.Zero
-        for left, right in self._secular_pairs(a, b, secular):
+        for left, right in self._secular_pairs(a, b, secular, options):
             total += sum(self._contributions(left, right, options).values(), sp.S.Zero)
-        return self._tidy(total / self._normalization(a, b, normalize))
+        return total / self._normalization(a, b, normalize)
 
-    def rate(self, a: Operator, b: Operator | None = None, **options: Any) -> sp.Expr:
+    def rate(
+        self, a: Operator, b: Operator | None = None, *, normalize: Any = True, secular: bool = False, **options: Any
+    ) -> sp.Expr:
         """The rate ``−(a|R|b)``: the decay rate of ``a`` (one argument), or the cross-relaxation rate from
         ``b`` to ``a``, with the sign of the Solomon equations. The options are those of :meth:`element`."""
-        return self._tidy(-self.element(a, b, **options))
+        return self._tidy(-self._element(a, b, normalize, secular, options))
 
     def by_interaction(
         self, a: Operator, b: Operator | None = None, *, normalize: Any = True, **options: Any
@@ -841,6 +967,7 @@ class Relaxation:
         """The matrix of ``R`` (``dρ/dt = R ρ``) between the operators of a basis or of a list."""
         operators = list(basis.operators) if isinstance(basis, OperatorBasis) else list(basis)
         n = len(operators)
+        options["_cache"] = {}
         return sp.Matrix(n, n, lambda i, j: self.element(operators[i], operators[j], **options))
 
     def table(self, operators: Sequence[Operator] | Mapping[str, Operator], **options: Any) -> RateTable:
@@ -853,13 +980,47 @@ class Relaxation:
             names = [str(op) for op in ops]
             latex = [_operator_latex(op) for op in ops]
         n = len(ops)
+        options["_cache"] = {}
         matrix = sp.Matrix(n, n, lambda i, j: self.rate(ops[i], ops[j], **options))
         return RateTable(names, latex, matrix)
 
+    def equations(
+        self, operators: Sequence[Operator] | Mapping[str, Operator], *, secular: bool = False, **options: Any
+    ) -> list[sp.Eq]:
+        """The equations of motion ``d⟨A⟩/dt = Σ (A|R|B)/(B|B) ⟨B⟩`` of the expectation values of a list of
+        operators, or of a mapping from names to operators, as SymPy equations in functions of ``t``.
+
+        The operators have to be orthogonal to each other. The equations are those of relaxation alone, and
+        they are complete only when relaxation takes none of the operators out of the list. For an operator
+        that is not Hermitian, ``⟨B⟩`` stands for ``(B|ρ) = Tr(B† ρ)``. Without ``thermal`` the expectation
+        values are deviations from equilibrium.
+        """
+        if isinstance(operators, Mapping):
+            names, ops = list(operators), list(operators.values())
+        else:
+            ops = list(operators)
+            names = [str(op) for op in ops]
+        for i, first in enumerate(ops):
+            for second in ops[:i]:
+                if first.bracket(second) != 0:
+                    raise ValueError("the operators of the equations of motion have to be orthogonal.")
+        t = sp.Symbol("t", real=True)
+        values = [sp.Function(name)(t) for name in names]
+        options["_cache"] = {}
+        out = []
+        for i, a in enumerate(ops):
+            rhs = sp.S.Zero
+            for j, b in enumerate(ops):
+                element = self._element(a, b, False, secular, options) / b.bracket(b)
+                rhs += self._tidy(element) * values[j]
+            out.append(sp.Eq(sp.Derivative(values[i], t), rhs))
+        return out
+
     def superoperator(self, **options: Any):
         """``R`` as a :class:`~spyndynamica.Superoperator`, to add to a Liouvillian."""
-        from spyndynamica.liouville import Superoperator, double_commutation
+        from spyndynamica.liouville import Superoperator, double_commutation, lindbladian
 
+        beta = self._beta(options)
         out = Superoperator(self.system)
         for first, second in self._pairs():
             motion = self._interactions[first].motion
@@ -871,6 +1032,10 @@ class Relaxation:
                     continue
                 for m in range(rank, -rank - 1, -1):
                     for omega, part in self._inner_components(second, rank, m).items():
-                        factor = strength / (2 * rank + 1) * self._density(motion, rank, omega, options)
-                        out = out - double_commutation(self._tensors[first][rank][m], part) * factor
+                        factor = self._restore(strength) / (2 * rank + 1) * self._density(motion, rank, omega, options)
+                        if beta is None:
+                            out = out - double_commutation(self._tensors[first][rank][m], part) * factor
+                        else:
+                            weight = 2 * factor * sp.exp(beta * omega / 2)
+                            out = out + lindbladian(self._tensors[first][rank][m], part) * weight
         return out

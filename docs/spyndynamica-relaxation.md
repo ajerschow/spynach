@@ -27,8 +27,9 @@ doi:10.1002/mrc.4642). For numerical relaxation superoperators of larger spin sy
 10. [Electrons and paramagnetic relaxation](#electrons-and-paramagnetic-relaxation)
 11. [Spectral densities, motions and numbers](#spectral-densities-motions-and-numbers)
 12. [Couplings in the static Hamiltonian and frequency shifts](#couplings-in-the-static-hamiltonian-and-frequency-shifts)
-13. [Your own interaction](#your-own-interaction)
-14. [Checks and limits](#checks-and-limits)
+13. [Equations of motion and thermal equilibrium](#equations-of-motion-and-thermal-equilibrium)
+14. [Your own interaction](#your-own-interaction)
+15. [Checks and limits](#checks-and-limits)
 
 ## The method
 
@@ -348,7 +349,9 @@ their interactions then have no cross-correlation.
 The spectral densities stay symbolic unless `J` gives them: `J` and `J_1` for rank 2 and rank 1 of the
 rotation, `J_<motion>` for a named motion. `J` is a function of the rank and the frequency, or a mapping from
 motions to such functions; `rotational_diffusion(tau_c)` is `τ_l/(1 + ω² τ_l²)` with
-`τ_l = 6 τ_c/(l(l + 1))`. It can be set for the object or for one call, like `extreme_narrowing`:
+`τ_l = 6 τ_c/(l(l + 1))`, and `rotational_diffusion(tau_c, slow_motion=True)` its limit `1/(ω² τ_l)` for slow
+tumbling (`extreme_narrowing=True` is the other limit). It can be set for the object or for one call, like
+`extreme_narrowing`:
 
 ```python
 tau_c = sp.Symbol("tau_c", positive=True)
@@ -403,6 +406,42 @@ print(plain.rate(Cp, Hp), "|", plain.rate(Cp, Hp, secular=True))
 print(Relaxation(s, dfs=True).add(sd.dipolar("H", "C", b)).R2("C"))
 ```
 
+## Equations of motion and thermal equilibrium
+
+`equations` writes the rates as differential equations for the expectation values of a list of operators, or
+of named operators. The coefficient of `⟨B⟩` in `d⟨A⟩/dt` is `(A|R|B)/(B|B)`, so the operators may have
+different norms but have to be orthogonal, and the equations are complete when relaxation does not lead out
+of the list. For the two longitudinal magnetisations of a dipolar pair they are the Solomon equations
+(`sp.latex` turns them into LaTeX):
+
+```python
+solomon = Relaxation(s).add(sd.dipolar("H", "C", b))
+for equation in solomon.equations({"Hz": s.I("H", "z"), "Cz": s.I("C", "z")}):
+    print(equation)
+```
+
+These equations relax every expectation value to zero: the double commutators describe a lattice at infinite
+temperature, and the expectation values are to be read as deviations from equilibrium. `thermal=True` gives
+the relaxation superoperator of a lattice at a finite temperature instead (C. Bengs, M. H. Levitt, J. Magn.
+Reson. 310 (2020) 106645): every double commutator becomes a Lindblad dissipator, and a transition that gives
+the energy `ω` to the lattice is weighted by `exp(β ω/2)`, with `β = ħ/(k_B T)` as the symbol `beta` (or the
+value given as `thermal`). The unit operator then feeds the magnetisation, and the state `exp(−β H0)` is
+stationary, exactly and not only to first order in `β`:
+
+```python
+inverse_temperature = sp.Symbol("beta", positive=True)
+bath = Relaxation(one, zeeman={"C": w0}, thermal=True).add(sd.random_field("C", C))
+Cz, unit = one.I("C", "z"), one.unity()
+for equation in bath.equations({"unit": unit, "Cz": Cz}):
+    print(equation)
+gibbs = sp.cosh(inverse_temperature * w0 / 2) * unit - 2 * sp.sinh(inverse_temperature * w0 / 2) * Cz
+print(sp.simplify(bath.element(Cz, gibbs, normalize=False).rewrite(sp.exp)))
+```
+
+The frequencies of `zeeman` are then those of the Hamiltonian `Σ ω_i I_iz` with their sign (`ω = −γ B0`):
+for a positive `ω` the state `m = −1/2` is the lower one and the equilibrium `⟨Iz⟩` is negative. `thermal` is
+an option of every read-out and of `superoperator`, and it is not combined with `dfs`.
+
 ## Your own interaction
 
 All builders return an `Interaction`. `interaction(name, spin, spatial, motion=...)` makes one from its parts:
@@ -426,9 +465,20 @@ in SpinDynamica by M. H. Levitt; and against Spynach's numerical Redfield supero
 with cross-correlation. The full 16 × 16 matrix of a pair of spins takes about a second, a single rate a few
 hundredths.
 
+A second, independent program serves as a reference (`tests/spyndynamica/test_relaxation_rela2x.py`):
+[Rela2x](https://github.com/hillaper/Rela2x) by P. Hilla and J. Vaara (J. Magn. Reson. 372 (2025) 107828,
+MIT licence), which derives the relaxation superoperator from matrices in Liouville space. Its matrices for
+two like protons, for 1H-14N with dipolar coupling, a general shielding tensor and quadrupolar coupling
+(36 × 36, secular and non-secular, tensors given directly and by Euler angles, semiclassical and thermal) and
+for 1H-13C-14N with six interactions agree with the ones of this module to 12 digits. Its thermal theory
+agrees for the opposite sign of `β`: it relaxes a spin with a positive frequency symbol towards positive
+`⟨Sz⟩`, which is the Hamiltonian `−ω Sz`, while this module takes `Σ ω_i I_iz` throughout. Rela2x also offers
+a Liouvillian with coherent interactions, pictures of the relaxation matrix and filters of its basis; here
+those are the general tools of SpynDynamica (`liouvillian`, the operator bases).
+
 Limits: the motion is isotropic rotational diffusion unless you supply the spectral densities; the static
 Hamiltonian is diagonal in the Zeeman basis (Zeeman terms and `Iz Sz` couplings, no strong coupling); the
 validity of Redfield theory (interaction strength times correlation time well below one; zero-field splitting
 small against the electron Zeeman frequency for the frame used) is yours to check; and `R` relaxes towards
-zero, not towards thermal equilibrium (`sd.thermalize` adds that). The electron is not in the isotope table,
+zero unless `thermal` is set. The electron is not in the isotope table,
 which is SpinDynamica's: its Larmor frequency and coupling constants are given as symbols or numbers.
