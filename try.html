@@ -1427,6 +1427,22 @@ dipolar_only
 table = rx.table({"Cz": Cz, "Hz": Hz, "2CzHz": 2 * Cz @ Hz})
 (rx.rate(s.I("C", "+")), table.matrix)
 
+# %% The Solomon equations: equations of motion of the two longitudinal magnetisations
+rx.off("CSA(C)")
+solomon = rx.equations({"Hz": Hz, "Cz": Cz})
+rx.on("CSA(C)")
+solomon
+
+# %% A lattice at a finite temperature: the unit operator feeds the magnetisation, exp(-beta H0) is stationary
+from spyndynamica import random_field
+
+beta, c = sp.symbols("beta c", positive=True)
+one = SpinSystem({"C": sp.Rational(1, 2)})
+bath = Relaxation(one, zeeman={"C": w_C}, thermal=True).add(random_field("C", c))
+unit, z = one.unity(), one.I("C", "z")
+gibbs = sp.cosh(beta * w_C / 2) * unit - 2 * sp.sinh(beta * w_C / 2) * z
+(bath.equations({"unit": unit, "Cz": z}), sp.simplify(bath.element(z, gibbs, normalize=False).rewrite(sp.exp)))
+
 # %% Two like spins: singlet order is not relaxed by the dipolar coupling inside the pair
 from spyndynamica import antisymmetric_part, frobenius_norm, symbolic_tensor, symmetric_part
 
