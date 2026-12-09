@@ -29,7 +29,8 @@ doi:10.1002/mrc.4642). For numerical relaxation superoperators of larger spin sy
 12. [Couplings in the static Hamiltonian and frequency shifts](#couplings-in-the-static-hamiltonian-and-frequency-shifts)
 13. [Equations of motion and thermal equilibrium](#equations-of-motion-and-thermal-equilibrium)
 14. [Your own interaction](#your-own-interaction)
-15. [Checks and limits](#checks-and-limits)
+15. [A form in the browser](#a-form-in-the-browser)
+16. [Checks and limits](#checks-and-limits)
 
 ## The method
 
@@ -454,6 +455,54 @@ field = sd.interaction("B(C)", lambda system: {1: {m: system.T("C", 1, m) for m 
 print(field.hamiltonian(one), "|", Relaxation(one).add(field).R1("C"))
 print(sd.dipolar("H", "C", b, axis=(sp.pi / 2, 0)).hamiltonian(s))
 ```
+
+## A form in the browser
+
+The page [relax.html](https://ajerschow.github.io/spynach/relax.html) of the site sets up the same calculation
+in a form: the spins with their quantum numbers and Larmor frequencies, the interactions that fluctuate (dipolar
+coupling, shielding anisotropy, quadrupolar coupling, random field, scalar coupling, spin rotation; each can be
+unticked), and one or two operators (a product of spin operators, a total spin operator, the scalar product of
+two spins, or an expression that is typed in). The form writes a script, which is the interface; the form is
+only a way to write it. For a proton-carbon pair with the dipolar coupling and the shielding anisotropy of the
+carbon, and the operator `Cz`, it is
+
+```python
+# %% The spin system
+import sympy as sp
+from spyndynamica import Relaxation, SpinSystem, csa, dipolar
+
+b, delta = sp.symbols("b delta", real=True)
+s = SpinSystem({"H": sp.Rational(1, 2), "C": sp.Rational(1, 2)})
+s
+
+# %% The interactions that fluctuate; a Larmor frequency that is not given is the symbol omega_<label>
+rx = Relaxation(s)
+rx.add(dipolar("H", "C", b), csa("C", delta=delta))
+rx.interactions
+
+# %% The operator
+A = s.I("C", "z")
+A
+
+# %% The relaxation rate of A; J is the spectral density
+rx.rate(A)
+```
+
+**Run** executes the script in the browser, cell by cell, and shows the value of each cell with the rate last.
+The script can be edited before it is run; the form then stops writing it until it is asked to write it again.
+A strength left empty is a symbol, and a field takes a number or an expression of numbers and names, each name
+a real symbol. The address of the page holds the setup, so it can be bookmarked and passed on.
+
+Three buttons take the script elsewhere. **Open in playground** opens it in the [playground](https://ajerschow.github.io/spynach/try.html),
+where the cells run one by one and more can be added. **Download notebook** saves a Jupyter notebook with one
+cell per cell of the script, for a calculation that is long (many spins, tensors with general orientations):
+it runs in a local Jupyter, or in Colab through File > Upload notebook. **Open in Colab** copies the script and
+opens the notebook `docs/colab/redfield-form.ipynb` in Colab, with a cell to paste it into; Colab does not take
+a notebook from another page directly. The first cell of both notebooks uses SpynDynamica as installed when it
+has the relaxation module, and takes the source from the repository otherwise.
+
+The form computes one rate. Rate matrices, equations of motion, the thermal option, numbers and the other
+interactions of this guide are written into the script by hand.
 
 ## Checks and limits
 

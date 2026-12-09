@@ -196,7 +196,7 @@ figure.plot figcaption.chord-info { min-height: 4.2em; line-height: 1.45; overfl
 <!-- /site:nav -->
 <header class="head">
   <h1>Try it</h1>
-  <p>Spynach, EasySpyn, ctps and SpynDynamica running in Pyodide. Pick an NMR, EPR, pathway or symbolic example, edit it, run it. Every calculation goes to a web worker, so the page stays responsive.</p>
+  <p>Spynach, EasySpyn, ctps and SpynDynamica running in Pyodide. Pick an NMR, EPR, pathway or symbolic example, edit it, run it. Every calculation goes to a web worker, so the page stays responsive. Redfield relaxation rates can also be set up in a <a href="relax.html">form</a>.</p>
 </header>
 <div id="status" data-phase="loading">Starting…</div>
 <p class="banner" id="file-warn" hidden>This page needs a web server rooted at the repository, not a file:// address, so the worker and the page scripts can load. Run <code>python3 -m http.server</code> in the repository folder and open <code>http://localhost:8000/try.html</code>.</p>
@@ -2537,7 +2537,8 @@ let paramTimer = null;
 let liveTimer = null;
 
 function currentExample() {
-  return document.getElementById(exampleSel.dataset.current || exampleSel.value);
+  // No example is current for a script handed over by the Redfield form: the first one stands in
+  return document.getElementById(exampleSel.dataset.current || exampleSel.value) || examples[0];
 }
 
 // The preference is "params" (the default) or "code"; an example without parameters always shows its code and has no toggle
@@ -3499,6 +3500,16 @@ function renderInto(container, plots) {
   }
 }
 
+// A script handed over by the Redfield form (relax.html) opens as try.html#handoff, in place of an example
+function handedOver() {
+  if (location.hash !== "#handoff") return null;
+  try {
+    const code = localStorage.getItem("playground-handoff");
+    localStorage.removeItem("playground-handoff");
+    return code;
+  } catch (e) { return null; }
+}
+const handed = handedOver();
 const first = exampleFromHash() || examples[0].id;
 exampleSel.value = first;
 exampleSel.dataset.current = first;
@@ -3511,6 +3522,17 @@ try {
   if (["code", "cells"].includes(cellsStored)) cellPref = cellsStored;
 } catch (e) { /* not remembered */ }
 loadExample(first);
+if (handed) {
+  const option = document.createElement("option");
+  option.value = "";
+  option.textContent = "Script from the Redfield form";
+  exampleSel.prepend(option);
+  exampleSel.value = "";
+  exampleSel.dataset.current = "";
+  editor.value = handed;
+  defaults = new Map();
+  renderParams();
+}
 bootWorker();
 window.addEventListener("hashchange", () => {
   const id = exampleFromHash();

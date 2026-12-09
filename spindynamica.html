@@ -53,6 +53,7 @@
     <a class="btn primary" href="https://github.com/ajerschow/spynach/blob/main/docs/spyndynamica.md">Start with the first guide</a>
     <a class="btn" href="https://github.com/ajerschow/spynach/blob/main/docs/coming-from-spindynamica.md">Coming from SpinDynamica</a>
     <a class="btn" href="try.html#ex-sd-cosy">Run product operators through COSY in the browser</a>
+    <a class="btn" href="relax.html">Redfield relaxation rates from a form</a>
   </div>
   <p class="quick-line">Install: <code>pip install spyndynamica</code> (PyPI). No install needed: <a href="try.html#ex-sd-cosy">run an example in the browser</a>, or open the <a href="https://colab.research.google.com/github/ajerschow/spynach/blob/main/docs/colab/spyndynamica-quick-start.ipynb">Colab notebook</a>.</p>
 </div>
@@ -112,7 +113,7 @@ H = Omega * I(1, "z") + 2 * sp.pi * J * (I(1, "z") @ I(2, "z"))
 rho = I(1, "z").rotate(sp.pi / 2, "x", spins=[1]).evolve(H, t)
 print(rho)
 print(rho.amplitude(2 * I(1, "x") @ I(2, "z")))   # sin(pi*J*t)*cos(Omega*t)</code></pre>
-    <p>In the <a href="try.html">browser playground</a> the symbolic examples run cell by cell with typeset results: <a href="try.html#ex-sd-cosy">product operators through COSY</a>, <a href="try.html#ex-sd-singlet">the singlet-triplet basis</a>, <a href="try.html#ex-sd-relaxation">dipolar relaxation from double commutators</a>, <a href="try.html#ex-sd-dqf">an amplitude against a flip angle</a>, <a href="try.html#ex-sd-bounds">bounds on a transfer</a> and <a href="try.html#ex-sd-wahuha">the average Hamiltonian of WAHUHA</a>. Three numeric ones have a form of parameters: <a href="try.html#ex-sd-inept">INEPT</a>, <a href="try.html#ex-sd-ab">an AB spectrum</a> and <a href="try.html#ex-sd-exchange">chemical exchange</a>.</p>
+    <p>In the <a href="try.html">browser playground</a> the symbolic examples run cell by cell with typeset results: <a href="try.html#ex-sd-cosy">product operators through COSY</a>, <a href="try.html#ex-sd-singlet">the singlet-triplet basis</a>, <a href="try.html#ex-sd-relaxation">dipolar relaxation from double commutators</a>, <a href="try.html#ex-sd-dqf">an amplitude against a flip angle</a>, <a href="try.html#ex-sd-bounds">bounds on a transfer</a>, <a href="try.html#ex-sd-wahuha">the average Hamiltonian of WAHUHA</a> and <a href="try.html#ex-sd-redfield">Redfield rates in closed form</a>. For those rates there is also a <a href="relax.html">form</a>: spins, interactions and two operators in, the script and the rate out. Three numeric ones have a form of parameters: <a href="try.html#ex-sd-inept">INEPT</a>, <a href="try.html#ex-sd-ab">an AB spectrum</a> and <a href="try.html#ex-sd-exchange">chemical exchange</a>.</p>
   </div>
 </section>
 

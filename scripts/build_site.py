@@ -31,7 +31,16 @@ GITHUB = "https://github.com/ajerschow/spynach"
 NBVIEWER = "https://nbviewer.org/github/ajerschow/spynach/blob/main/docs/notebooks"
 
 SITE = "https://ajerschow.github.io/spynach/"
-PAGES = ("index.html", "spinach.html", "easyspin.html", "spindynamica.html", "extras.html", "docs.html", "try.html")
+PAGES = (
+    "index.html",
+    "spinach.html",
+    "easyspin.html",
+    "spindynamica.html",
+    "extras.html",
+    "docs.html",
+    "try.html",
+    "relax.html",  # the Redfield form: reached from try.html and spindynamica.html, not from the menu
+)
 # The three packages, as the first item of every page's navigation.
 BRAND = "Spynach &middot; EasySpyn &middot; SpynDynamica"
 NAV = (

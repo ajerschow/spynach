@@ -17,7 +17,8 @@ runs Spynach, `easyspyn` and `ctps` in the browser through Pyodide
 
 **Nothing to install:** run it in the browser at
 [ajerschow.github.io/spynach/try.html](https://ajerschow.github.io/spynach/try.html)
-(Pyodide; NMR, EPR and pathway examples you can edit), or open a notebook in the cloud:
+(Pyodide; NMR, EPR and pathway examples you can edit; Redfield relaxation rates from a form at
+[relax.html](https://ajerschow.github.io/spynach/relax.html)), or open a notebook in the cloud:
 [![Open in Colab: EPR](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ajerschow/spynach/blob/main/docs/colab/easyspyn-quick-start.ipynb)
 [![Open in Colab: NMR](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ajerschow/spynach/blob/main/docs/colab/quick-start.ipynb)
 [![Open in Colab: SpynDynamica](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ajerschow/spynach/blob/main/docs/colab/spyndynamica-quick-start.ipynb)

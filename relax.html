@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Redfield relaxation rates: a form</title>
+<meta name="description" content="Set up a spin system, choose the interactions that fluctuate and two operators, and get the Redfield relaxation rate between them as a formula. The form writes a SpynDynamica script that runs in the browser, in a notebook or in Colab.">
+<!-- site:head -->
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spynach">
+<meta property="og:title" content="Redfield relaxation rates: a form">
+<meta property="og:description" content="Set up a spin system, choose the interactions that fluctuate and two operators, and get the Redfield relaxation rate between them as a formula. The form writes a SpynDynamica script that runs in the browser, in a notebook or in Colab.">
+<meta property="og:url" content="https://ajerschow.github.io/spynach/relax.html">
+<meta property="og:image" content="https://ajerschow.github.io/spynach/assets/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spynach: spin dynamics in Python, with a halftone spiral of coloured dots">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Redfield relaxation rates: a form">
+<meta name="twitter:description" content="Set up a spin system, choose the interactions that fluctuate and two operators, and get the Redfield relaxation rate between them as a formula. The form writes a SpynDynamica script that runs in the browser, in a notebook or in Colab.">
+<meta name="twitter:image" content="https://ajerschow.github.io/spynach/assets/social-card.png">
+<!-- /site:head -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script>
+<style>
+/* The form's own rules; the tokens, type and navigation come from assets/site.css. */
+body { line-height: 1.5; font-size: 1rem; }
+button, select, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.wrap { max-width: 88rem; padding: 0 16px 2rem; }
+nav.top { padding-block: 0.85rem; }
+.head { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; align-items: baseline; padding: 0.85rem 0 0.2rem; }
+.head h1 { margin: 0; font-size: 1.7rem; font-weight: 650; letter-spacing: -0.03em; }
+.head p { margin: 0; color: var(--muted); flex: 1 1 16rem; max-width: none; }
+#status { font-family: var(--mono); font-size: 0.78rem; color: var(--accent-ink); min-height: 1.4em; margin: 0 0 0.55rem; }
+.banner { margin: 0.7rem 0; padding: 0.6rem 0.75rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--muted); font-size: 0.92rem; max-width: none; }
+.app { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+@media (max-width: 60rem) { .app { grid-template-columns: minmax(0, 1fr); } }
+.pane { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem 0.9rem; min-width: 0; }
+.pane + .pane { margin-top: 14px; }
+.pane h2 { font-size: 1.05rem; margin: 0 0 0.55rem; }
+.pane h2 .step { font-family: var(--mono); color: var(--accent-ink); margin-right: 0.45rem; }
+.pane h3 { font-size: 0.95rem; margin: 0.7rem 0 0.35rem; }
+.note { color: var(--muted); font-size: 0.85rem; margin: 0.45rem 0 0; max-width: none; }
+.rows { display: grid; gap: 0.4rem; }
+.row { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+.row label { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.85rem; color: var(--muted); }
+.row input[type="text"], .row select, .pick select { background: var(--bg); border: 1px solid var(--line); border-radius: 5px; padding: 0.3rem 0.45rem; font-family: var(--mono); font-size: 0.85rem; min-width: 0; }
+.row input.label { width: 4.5rem; }
+.row input.expr { width: 9.5rem; }
+.row input.wide { flex: 1 1 14rem; }
+.pick { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.6rem; font-size: 0.9rem; color: var(--muted); }
+.btn { border: 1px solid var(--accent); background: transparent; color: var(--accent-ink); border-radius: 6px; padding: 0.4rem 0.8rem; font-weight: 550; }
+.btn.primary { background: var(--accent); color: var(--bg); }
+.btn.small { padding: 0.2rem 0.55rem; font-size: 0.85rem; font-weight: 500; }
+.btn.plain { border-color: var(--line); color: var(--muted); }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin-bottom: 0.6rem; }
+.toolbar .gap { flex: 1; }
+#script { width: 100%; min-height: 19rem; resize: vertical; background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: 0.7rem 0.8rem; font-family: var(--mono); font-size: 0.82rem; line-height: 1.5; tab-size: 4; white-space: pre; }
+#problems { margin: 0; padding-left: 1.1rem; color: #a33b32; font-size: 0.9rem; }
+#problems:empty { display: none; }
+#edited { color: var(--accent-ink); }
+.out { border-top: 1px solid var(--line); padding: 0.55rem 0; overflow-x: auto; }
+.out:first-child { border-top: 0; }
+.out .title { font-size: 0.8rem; color: var(--muted); margin: 0 0 0.25rem; max-width: none; }
+.out.last { border-top: 2px solid var(--accent); }
+.out.last .title { color: var(--accent-ink); font-weight: 600; }
+.out pre { font-size: 0.8rem; white-space: pre-wrap; }
+.out pre.err { color: #a33b32; }
+.out .katex-display { margin: 0.2rem 0; text-align: left; }
+.out .katex-display > .katex { text-align: left; }
+#results:empty::before { content: "Run the script: the rate lands here, as a formula."; color: var(--muted); font-size: 0.9rem; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) #problems, :root:not([data-theme="light"]) .out pre.err { color: #f0a8a2; }
+}
+:root[data-theme="dark"] #problems, :root[data-theme="dark"] .out pre.err { color: #f0a8a2; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<!-- site:nav -->
+<nav class="top" aria-label="Site">
+  <a class="brand" href="index.html">Spynach &middot; EasySpyn &middot; SpynDynamica</a>
+  <a href="spinach.html">Spinach port</a>
+  <a href="easyspin.html">EasySpin port</a>
+  <a href="spindynamica.html">SpinDynamica port</a>
+  <a href="extras.html">Extras</a>
+  <a href="docs.html">Documentation</a>
+  <a href="try.html">Try it</a>
+  <a href="https://github.com/ajerschow/spynach">GitHub</a>
+</nav>
+<!-- /site:nav -->
+<header class="head">
+  <h1>Redfield rates</h1>
+  <p>Declare the spins, choose the interactions that fluctuate and two operators: the form writes a <a href="spindynamica.html">SpynDynamica</a> script for the relaxation rate between them, and the script runs here, in the <a href="try.html#ex-sd-redfield">playground</a>, or as a notebook. The method is in the guide <a href="https://github.com/ajerschow/spynach/blob/main/docs/spyndynamica-relaxation.md">Redfield relaxation in closed form</a>.</p>
+</header>
+<div id="status" data-phase="loading">Starting…</div>
+<p class="banner" id="file-warn" hidden>This page needs a web server rooted at the repository, not a file:// address, so the worker and the page scripts can load. Run <code>python3 -m http.server</code> in the repository folder and open <code>http://localhost:8000/relax.html</code>.</p>
+<script>if (location.protocol === "file:") document.querySelector("#file-warn").hidden = false;</script>
+<div class="app">
+  <div>
+    <section class="pane" aria-label="Spin system">
+      <div class="pick"><label for="preset">Start from</label><select id="preset"></select></div>
+      <h2><span class="step">1</span>Spin system</h2>
+      <div class="rows" id="spins"></div>
+      <p class="row" style="margin-top:0.5rem"><button class="btn small" id="add-spin" type="button">Add a spin</button></p>
+      <p class="note">A Larmor frequency left empty is the symbol &omega; with the label of the spin. Spins given the same frequency are like spins: their flip-flop terms are then secular.</p>
+    </section>
+    <section class="pane" aria-label="Interactions">
+      <h2><span class="step">2</span>Interactions that fluctuate</h2>
+      <div class="rows" id="interactions"></div>
+      <p class="row" style="margin-top:0.5rem">
+        <button class="btn small" id="add-interaction" type="button">Add an interaction</button>
+        <label><input type="checkbox" id="cross"> cross-correlation between different interactions</label>
+      </p>
+      <p class="note">An unticked interaction is left out of the script. A strength left empty is a symbol; a strength can be a number or an expression such as <code>2*pi*f</code> or <code>b/2</code>, in rad/s.</p>
+    </section>
+    <section class="pane" aria-label="Operators">
+      <h2><span class="step">3</span>Operators</h2>
+      <h3>A</h3>
+      <div class="rows" id="operator-a"></div>
+      <p class="row" style="margin-top:0.7rem"><label><input type="checkbox" id="has-b"> rate to A from a different operator B (cross-relaxation, cross-correlation)</label></p>
+      <div id="b-block" hidden>
+        <h3>B</h3>
+        <div class="rows" id="operator-b"></div>
+      </div>
+      <p class="note">With A alone the result is the relaxation rate of A. Operators are normalised, so a factor in front of them does not change a rate.</p>
+    </section>
+    <ul id="problems" aria-live="polite"></ul>
+  </div>
+  <div>
+    <section class="pane" aria-label="Script">
+      <h2><span class="step">4</span>Script</h2>
+      <div class="toolbar">
+        <button class="btn primary" id="run" type="button" disabled>Run</button>
+        <button class="btn" id="stop" type="button" disabled>Stop</button>
+        <span class="gap"></span>
+        <button class="btn small plain" id="copy" type="button">Copy</button>
+        <button class="btn small plain" id="to-playground" type="button" title="Open the script in the playground, cell by cell">Open in playground</button>
+        <button class="btn small plain" id="download" type="button" title="A Jupyter notebook of the script, for a local Jupyter or for File &gt; Upload notebook in Colab">Download notebook</button>
+        <button class="btn small plain" id="to-colab" type="button" title="Copies the script and opens a Colab notebook to paste it into">Open in Colab</button>
+      </div>
+      <textarea id="script" spellcheck="false" wrap="off" aria-label="Python script"></textarea>
+      <p class="note" id="edited" hidden>The script was edited by hand, so the form no longer writes it. <button class="btn small" id="regenerate" type="button">Write it again from the form</button></p>
+      <p class="note" id="said" aria-live="polite"></p>
+      <p class="note">Ctrl+Enter runs. A calculation that takes long in the browser (many spins, many interactions) is better run as a notebook: <b>Download notebook</b> gives the complete one; <b>Open in Colab</b> copies the script and opens a notebook in which to paste it, since Colab cannot take a notebook from this page directly.</p>
+    </section>
+    <section class="pane" aria-label="Result">
+      <h2>Result</h2>
+      <div id="results" aria-live="polite"></div>
+    </section>
+  </div>
+</div>
+</div>
+<script type="module">
+import { splitCells } from "./assets/playground-cells.js";
+import {
+  COMPONENTS, KINDS, PRESETS, SPINS, available, decodeState, describe, encodeState, generate, interactionName,
+  notebook, notebookName, validate,
+} from "./assets/relaxation-form.js";
+
+const SITE = "https://ajerschow.github.io/spynach/relax.html";
+const COLAB = "https://colab.research.google.com/github/ajerschow/spynach/blob/main/docs/colab/redfield-form.ipynb";
+const $ = (selector) => document.querySelector(selector);
+const statusEl = $("#status"), runBtn = $("#run"), stopBtn = $("#stop"), scriptEl = $("#script");
+const resultsEl = $("#results"), problemsEl = $("#problems"), editedEl = $("#edited"), saidEl = $("#said");
+
+let state = decodeState(location.hash) || structuredClone(PRESETS[0].state);
+let generated = "";     // the script as the form last wrote it; the textarea differs once it is edited by hand
+
+// ------------------------------------------------------------------------------------------- small builders
+function el(tag, props = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(props)) {
+    if (key === "class") node.className = value;
+    else if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
+    else if (value !== false && value !== null && value !== undefined) node[key] = value;
+  }
+  node.append(...children);
+  return node;
+}
+
+function select(options, value, onchange, title) {
+  const node = el("select", { onchange: (event) => onchange(event.target.value), title });
+  for (const option of options) {
+    const [key, text, disabled] = Array.isArray(option) ? option : [option, option, false];
+    node.append(el("option", { value: key, textContent: text, disabled: Boolean(disabled) }));
+  }
+  node.value = value;
+  return node;
+}
+
+/** A text field: typing updates the script. A field other rows depend on (a label) redraws the form when it is
+ *  left, and not while it is typed in, so the field keeps the cursor. */
+function text(value, cls, placeholder, set, title, redraw = false) {
+  return el("input", {
+    type: "text", className: cls, value: value || "", placeholder, title, spellcheck: false, autocomplete: "off",
+    oninput: (event) => { set(event.target.value); refresh(); },
+    onchange: () => { if (redraw) draw(); },
+  });
+}
+
+const remove = (title, onclick) => el("button", { class: "btn small plain", type: "button", textContent: "Remove", title, onclick });
+const labels = () => state.spins.map((spin) => spin.label);
+const pairKey = (spins) => spins.join("\u0000");
+
+// ------------------------------------------------------------------------------------------- the three blocks
+function renameSpin(from, to) {
+  for (const item of state.interactions) item.spins = item.spins.map((label) => (label === from ? to : label));
+  for (const operator of [state.a, state.b]) {
+    if (!operator) continue;
+    if (operator.kind === "product" && from in operator.parts) {
+      operator.parts = Object.fromEntries(Object.entries(operator.parts).map(([label, c]) => [label === from ? to : label, c]));
+    }
+    if (operator.kind === "singlet") operator.spins = operator.spins.map((label) => (label === from ? to : label));
+  }
+}
+
+function dropSpin(label) {
+  state.interactions = state.interactions.filter((item) => !item.spins.includes(label));
+  for (const which of ["a", "b"]) {
+    const operator = state[which];
+    if (operator && operator.kind === "product") delete operator.parts[label];
+    if (operator && operator.kind === "singlet" && operator.spins.includes(label)) state[which] = freshOperator("product");
+  }
+}
+
+function drawSpins() {
+  $("#spins").replaceChildren(...state.spins.map((spin, i) => {
+    let known = spin.label;   // the label the interactions and operators use for this spin
+    return el("div", { class: "row" },
+      el("label", {}, "label", text(spin.label, "label", "", (value) => {
+        spin.label = value.trim();
+        const others = labels().filter((_, j) => j !== i);
+        if (spin.label && !others.includes(spin.label) && !others.includes(known)) {
+          renameSpin(known, spin.label);
+          known = spin.label;
+        }
+      }, "One to eight letters or digits", true)),
+      el("label", {}, "spin", select(SPINS, spin.spin, (value) => { spin.spin = value; draw(); })),
+      el("label", {}, "Larmor frequency", text(spin.zeeman, "expr", "omega_" + spin.label, (value) => { spin.zeeman = value; })),
+      state.spins.length > 1 ? remove("Remove this spin and what refers to it", () => { state.spins.splice(i, 1); dropSpin(known); draw(); }) : "",
+    );
+  }));
+}
+
+function freeLabel() {
+  const taken = labels();
+  for (const candidate of ["H", "C", "N", "F", "P", "X", "Y", "Z"]) if (!taken.includes(candidate)) return candidate;
+  let n = 1;
+  while (taken.includes("S" + n)) n += 1;
+  return "S" + n;
+}
+
+function drawInteractions() {
+  const allowed = available(state);
+  const kindOptions = Object.entries(KINDS).map(([kind, spec]) => [kind, spec.title, allowed[kind].length === 0]);
+  $("#interactions").replaceChildren(...state.interactions.map((item, i) => {
+    const spec = KINDS[item.kind];
+    const choices = allowed[item.kind].map((spins) => [pairKey(spins), spins.join(" – ")]);
+    const current = allowed[item.kind].find((spins) => [...spins].sort().join() === [...item.spins].sort().join());
+    const fallback = spec.fallback ? spec.fallback(...item.spins) : { dipolar: "b_", quadrupolar: "C_", scalar: "a_", spin_rotation: "C_" }[item.kind] + item.spins.join("");
+    return el("div", { class: "row" },
+      el("label", { title: "In the script when ticked" }, el("input", { type: "checkbox", checked: item.on, onchange: (event) => { item.on = event.target.checked; draw(); } }), interactionName(item)),
+      select(kindOptions, item.kind, (kind) => { item.kind = kind; item.spins = [...allowed[kind][0]]; if (!KINDS[kind].eta) item.eta = ""; draw(); }),
+      select(choices, current ? pairKey(current) : "", (key) => { item.spins = key.split("\u0000"); draw(); }, "The spin, or the pair of spins"),
+      el("label", {}, spec.strength, text(item.strength, "expr", fallback, (value) => { item.strength = value; }, spec.hint)),
+      spec.eta ? el("label", {}, "eta", text(item.eta, "label", "0", (value) => { item.eta = value; }, "Asymmetry of the tensor")) : "",
+      remove("Remove this interaction", () => { state.interactions.splice(i, 1); draw(); }),
+    );
+  }));
+  $("#cross").checked = state.cross !== false;
+}
+
+function addInteraction() {
+  const allowed = available(state);
+  const taken = (kind, spins) => state.interactions.some((item) => item.kind === kind && [...item.spins].sort().join() === [...spins].sort().join());
+  for (const kind of Object.keys(KINDS)) {
+    const free = allowed[kind].find((spins) => !taken(kind, spins));
+    if (free) {
+      state.interactions.push({ kind, spins: [...free], strength: "", eta: "", on: true });
+      return;
+    }
+  }
+}
+
+const OPERATOR_KINDS = [
+  ["product", "Product of spin operators"],
+  ["total", "Total spin operator"],
+  ["singlet", "Scalar product of two spins (singlet order)"],
+  ["custom", "Typed"],
+];
+
+function freshOperator(kind) {
+  const all = labels();
+  if (kind === "product") return { kind, parts: { [all[0]]: "z" } };
+  if (kind === "total") return { kind, comp: "z" };
+  if (kind === "singlet") return { kind, spins: all.slice(0, 2) };
+  return { kind, text: `s.I("${all[0]}", "z")` };
+}
+
+function drawOperator(target, which) {
+  const operator = state[which];
+  const all = labels();
+  const components = [["", "–"], ...COMPONENTS.map((c) => [c, c === "-" ? "−" : c])];
+  const kinds = OPERATOR_KINDS.map(([kind, title]) => [kind, title, kind === "singlet" && all.length < 2]);
+  const rows = [el("div", { class: "row" }, select(kinds, operator.kind, (kind) => { state[which] = freshOperator(kind); draw(); }))];
+  if (operator.kind === "product") {
+    rows.push(el("div", { class: "row" }, ...all.map((label) =>
+      el("label", {}, label, select(components, operator.parts[label] || "", (value) => {
+        if (value) operator.parts[label] = value; else delete operator.parts[label];
+        draw();
+      }, "Component of spin " + label + "; – leaves the spin out")))));
+  } else if (operator.kind === "total") {
+    rows.push(el("div", { class: "row" }, el("label", {}, "component", select(components.slice(1), operator.comp, (value) => { operator.comp = value; draw(); }))));
+  } else if (operator.kind === "singlet") {
+    rows.push(el("div", { class: "row" }, ...[0, 1].map((k) =>
+      select(all, operator.spins[k], (value) => { operator.spins[k] = value; draw(); }))));
+  } else {
+    rows.push(el("div", { class: "row" }, text(operator.text, "wide", 's.I("H", "z") @ s.I("C", "z")', (value) => { operator.text = value; },
+      "Written with s.I(label, component), s.T(label, rank, order), s.dot(a, b), s.unity(), numbers and + - * / @")));
+  }
+  target.replaceChildren(...rows);
+}
+
+// ------------------------------------------------------------------------------------------- form to script
+/** The problems, the script and the address, from the state as it stands; the form itself is not redrawn. */
+function refresh() {
+  const problems = validate(state);
+  problemsEl.replaceChildren(...problems.map((problem) => el("li", { textContent: problem })));
+  if (problems.length) return;
+  const script = generate(state);
+  const byHand = scriptEl.value !== generated && generated !== "";
+  generated = script;
+  if (byHand) editedEl.hidden = false;
+  else scriptEl.value = script;
+  try { history.replaceState(null, "", "#" + encodeState(state)); } catch (e) { /* the address stays */ }
+}
+
+function draw() {
+  drawSpins();
+  drawInteractions();
+  drawOperator($("#operator-a"), "a");
+  $("#has-b").checked = Boolean(state.b);
+  $("#b-block").hidden = !state.b;
+  if (state.b) drawOperator($("#operator-b"), "b");
+  refresh();
+}
+
+function rewrite() {
+  scriptEl.value = generated;
+  editedEl.hidden = true;
+}
+
+$("#preset").append(el("option", { value: "", textContent: "an example…" }), ...PRESETS.map((preset, i) => el("option", { value: String(i), textContent: preset.title })));
+$("#preset").addEventListener("change", (event) => {
+  if (event.target.value === "") return;
+  state = structuredClone(PRESETS[Number(event.target.value)].state);
+  event.target.value = "";
+  draw();
+  rewrite();
+});
+$("#add-spin").addEventListener("click", () => { state.spins.push({ label: freeLabel(), spin: "1/2", zeeman: "" }); draw(); });
+$("#add-interaction").addEventListener("click", () => { addInteraction(); draw(); });
+$("#cross").addEventListener("change", (event) => { state.cross = event.target.checked; draw(); });
+$("#has-b").addEventListener("change", (event) => { state.b = event.target.checked ? freshOperator("product") : null; draw(); });
+$("#regenerate").addEventListener("click", rewrite);
+scriptEl.addEventListener("input", () => { editedEl.hidden = scriptEl.value === generated; });
+
+// ------------------------------------------------------------------------------------------- running
+// The worker of the playground, unchanged: the script goes to it cell by cell, and the value of the last line of
+// a cell comes back as text and, for an operator or a SymPy expression, as LaTeX.
+let worker = null, runId = 0, queue = [], running = null, startedAt = 0, versionNote = "";
+
+function setPhase(phase, message) {
+  statusEl.dataset.phase = phase;
+  statusEl.textContent = message;
+  runBtn.disabled = phase === "loading" || phase === "running" || phase === "fatal";
+  stopBtn.disabled = phase !== "running";
+}
+
+function bootWorker() {
+  if (worker) worker.terminate();
+  setPhase("loading", "Loading Pyodide…");
+  worker = new Worker("worker.js?v=4", { type: "module" });
+  worker.onmessage = onWorker;
+  worker.onerror = (event) => setPhase("fatal", event.message || "The worker failed to start");
+}
+
+function outputOf(cell) {
+  if (!cell.node) {
+    cell.node = el("div", { class: "out" }, el("p", { class: "title", textContent: cell.title || "Script" }));
+    resultsEl.append(cell.node);
+  }
+  return cell.node;
+}
+
+function say(cell, message, cls) {
+  let pre = outputOf(cell).querySelector("pre.text" + (cls ? "." + cls : ":not(.err)"));
+  if (!pre) {
+    pre = el("pre", { class: "text" + (cls ? " " + cls : "") });
+    outputOf(cell).append(pre);
+  }
+  pre.textContent += message;
+}
+
+function showValue(cell, raw) {
+  if (!raw) return;
+  let value;
+  try { value = JSON.parse(raw); } catch (e) { return; }
+  if (!value || !value.text) return;
+  const box = el("div", { class: "value" });
+  if (value.latex && window.katex) {
+    try {
+      window.katex.render(value.latex, box, { displayMode: true, throwOnError: true });
+      outputOf(cell).append(box);
+      return;
+    } catch (e) { /* shown as text */ }
+  }
+  outputOf(cell).append(el("pre", { class: "result", textContent: value.text }));
+}
+
+function next() {
+  running = queue.shift() || null;
+  if (!running) {
+    setPhase("done", "Finished in " + ((performance.now() - startedAt) / 1000).toFixed(1) + " s · " + versionNote);
+    return;
+  }
+  runId += 1;
+  outputOf(running);
+  if (queue.length === 0) running.node.classList.add("last");
+  setPhase("running", "Running: " + (running.title || "the script") + "…");
+  worker.postMessage({ type: "run", id: runId, code: running.code, cell: true, reset: running.first, context: scriptEl.value });
+}
+
+function onWorker(event) {
+  const msg = event.data;
+  if (msg.type === "status") {
+    if (statusEl.dataset.phase === "loading") setPhase("loading", msg.text);
+    return;
+  }
+  if (msg.type === "ready") {
+    versionNote = "Python " + msg.python;
+    setPhase("ready", "Ready · " + versionNote);
+    return;
+  }
+  if (msg.type === "stdout" || msg.type === "stderr") {
+    if (running) say(running, msg.text, msg.type === "stderr" ? "err" : "");
+    return;
+  }
+  if (msg.type === "fatal") {
+    setPhase("fatal", msg.message || "Pyodide failed to start");
+    return;
+  }
+  if (msg.id !== runId || !running) return;
+  if (msg.type === "result" && !msg.error) {
+    showValue(running, msg.value);
+    next();
+    return;
+  }
+  if (msg.type === "result" || msg.type === "error") {
+    say(running, msg.error || msg.message || "The script failed", "err");
+    queue = [];
+    running = null;
+    setPhase("error", "The script failed");
+  }
+}
+
+function run() {
+  if (runBtn.disabled || !scriptEl.value.trim()) return;
+  if (scriptEl.value === generated && validate(state).length) {
+    said("The script is the one of the last complete form: see the list under the form for what is missing.");
+    return;
+  }
+  said("");
+  resultsEl.replaceChildren();
+  queue = splitCells(scriptEl.value).filter((cell) => cell.code).map((cell, i) => ({ ...cell, first: i === 0, node: null }));
+  startedAt = performance.now();
+  next();
+}
+
+function stop() {
+  if (running) say(running, "Stopped.\n", "err");
+  runId += 1;
+  queue = [];
+  running = null;
+  bootWorker();
+}
+
+runBtn.addEventListener("click", run);
+stopBtn.addEventListener("click", stop);
+document.addEventListener("keydown", (event) => {
+  if ((event.ctrlKey || event.metaKey) && event.key === "Enter") { event.preventDefault(); run(); }
+});
+
+// ------------------------------------------------------------------------------------------- taking it away
+function said(message) {
+  saidEl.textContent = message;
+}
+
+async function copy() {
+  try {
+    await navigator.clipboard.writeText(scriptEl.value);
+    return true;
+  } catch (e) {
+    scriptEl.select();
+    return document.execCommand && document.execCommand("copy");
+  }
+}
+
+$("#copy").addEventListener("click", async () => said((await copy()) ? "Script copied." : "The browser did not allow copying; select the script and copy it."));
+
+$("#to-playground").addEventListener("click", () => {
+  try {
+    localStorage.setItem("playground-handoff", scriptEl.value);
+    window.open("try.html#handoff", "_blank");
+  } catch (e) {
+    said("The browser did not allow handing the script over; copy it and paste it into the playground.");
+  }
+});
+
+$("#download").addEventListener("click", () => {
+  const fromForm = scriptEl.value === generated && validate(state).length === 0;
+  const book = notebook(scriptEl.value, fromForm ? { description: describe(state), link: SITE + "#" + encodeState(state) } : {});
+  const url = URL.createObjectURL(new Blob([book], { type: "application/x-ipynb+json" }));
+  const link = el("a", { href: url, download: notebookName(state) });
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  said("Notebook saved as " + notebookName(state) + ": open it in Jupyter, or in Colab with File > Upload notebook.");
+});
+
+$("#to-colab").addEventListener("click", async () => {
+  const copied = await copy();
+  window.open(COLAB, "_blank", "noopener");
+  said(copied ? "Script copied: paste it into the second cell of the Colab notebook." : "Copy the script and paste it into the second cell of the Colab notebook.");
+});
+
+draw();
+rewrite();
+if (location.protocol !== "file:") bootWorker();
+</script>
+</body>
+</html>
