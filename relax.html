@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Redfield relaxation rates: a form</title>
-<meta name="description" content="Set up a spin system, choose the interactions that fluctuate and two operators, and get the Redfield relaxation rate between them as a formula. The form writes a SpynDynamica script that runs in the browser, in a notebook or in Colab.">
+<meta name="description" content="Set up a spin system, choose the interactions that fluctuate and the operators, and get the Redfield relaxation rate, the rate matrix or the equations of motion as formulas. The form writes a SpynDynamica script that runs in the browser, in a notebook or in Colab.">
 <!-- site:head -->
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Spynach">
 <meta property="og:title" content="Redfield relaxation rates: a form">
-<meta property="og:description" content="Set up a spin system, choose the interactions that fluctuate and two operators, and get the Redfield relaxation rate between them as a formula. The form writes a SpynDynamica script that runs in the browser, in a notebook or in Colab.">
+<meta property="og:description" content="Set up a spin system, choose the interactions that fluctuate and the operators, and get the Redfield relaxation rate, the rate matrix or the equations of motion as formulas. The form writes a SpynDynamica script that runs in the browser, in a notebook or in Colab.">
 <meta property="og:url" content="https://ajerschow.github.io/spynach/relax.html">
 <meta property="og:image" content="https://ajerschow.github.io/spynach/assets/social-card.png">
 <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="Spynach: spin dynamics in Python, with a halftone spiral of coloured dots">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Redfield relaxation rates: a form">
-<meta name="twitter:description" content="Set up a spin system, choose the interactions that fluctuate and two operators, and get the Redfield relaxation rate between them as a formula. The form writes a SpynDynamica script that runs in the browser, in a notebook or in Colab.">
+<meta name="twitter:description" content="Set up a spin system, choose the interactions that fluctuate and the operators, and get the Redfield relaxation rate, the rate matrix or the equations of motion as formulas. The form writes a SpynDynamica script that runs in the browser, in a notebook or in Colab.">
 <meta name="twitter:image" content="https://ajerschow.github.io/spynach/assets/social-card.png">
 <!-- /site:head -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,6 +46,7 @@ nav.top { padding-block: 0.85rem; }
 .banner { margin: 0.7rem 0; padding: 0.6rem 0.75rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--muted); font-size: 0.92rem; max-width: none; }
 .app { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
 @media (max-width: 60rem) { .app { grid-template-columns: minmax(0, 1fr); } }
+section.pane { display: block; }
 .pane { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem 0.9rem; min-width: 0; }
 .pane + .pane { margin-top: 14px; }
 .pane h2 { font-size: 1.05rem; margin: 0 0 0.55rem; }
@@ -59,6 +60,8 @@ nav.top { padding-block: 0.85rem; }
 .row input.label { width: 4.5rem; }
 .row input.expr { width: 9.5rem; }
 .row input.wide { flex: 1 1 14rem; }
+.entry { border-top: 1px solid var(--line); padding: 0.5rem 0; display: grid; gap: 0.4rem; }
+.entry:first-child { border-top: 0; padding-top: 0; }
 .pick { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.6rem; font-size: 0.9rem; color: var(--muted); }
 .btn { border: 1px solid var(--accent); background: transparent; color: var(--accent-ink); border-radius: 6px; padding: 0.4rem 0.8rem; font-weight: 550; }
 .btn.primary { background: var(--accent); color: var(--bg); }
@@ -68,6 +71,12 @@ nav.top { padding-block: 0.85rem; }
 .toolbar { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin-bottom: 0.6rem; }
 .toolbar .gap { flex: 1; }
 #script { width: 100%; min-height: 19rem; resize: vertical; background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: 0.7rem 0.8rem; font-family: var(--mono); font-size: 0.82rem; line-height: 1.5; tab-size: 4; white-space: pre; }
+.btn.info { width: 2rem; height: 2rem; padding: 0; border-radius: 50%; font-family: var(--mono); font-style: italic; font-weight: 600; line-height: 1; }
+dialog#help-dialog { background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; width: min(38rem, calc(100vw - 32px)); max-height: 85vh; overflow: auto; padding: 1rem 1.2rem 1.1rem; }
+dialog#help-dialog::backdrop { background: rgba(10, 12, 14, 0.55); }
+dialog#help-dialog h2 { font-size: 1.15rem; margin: 0 0 0.6rem; }
+dialog#help-dialog ul { margin: 0 0 1rem; padding-left: 1.1rem; display: grid; gap: 0.55rem; font-size: 0.92rem; line-height: 1.5; }
+dialog#help-dialog form { margin: 0; text-align: right; }
 #problems { margin: 0; padding-left: 1.1rem; color: #a33b32; font-size: 0.9rem; }
 #problems:empty { display: none; }
 #edited { color: var(--accent-ink); }
@@ -80,7 +89,7 @@ nav.top { padding-block: 0.85rem; }
 .out pre.err { color: #a33b32; }
 .out .katex-display { margin: 0.2rem 0; text-align: left; }
 .out .katex-display > .katex { text-align: left; }
-#results:empty::before { content: "Run the script: the rate lands here, as a formula."; color: var(--muted); font-size: 0.9rem; }
+#results:empty::before { content: "Run the script: the result lands here, as formulas."; color: var(--muted); font-size: 0.9rem; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) #problems, :root:not([data-theme="light"]) .out pre.err { color: #f0a8a2; }
 }
@@ -103,7 +112,7 @@ nav.top { padding-block: 0.85rem; }
 <!-- /site:nav -->
 <header class="head">
   <h1>Redfield rates</h1>
-  <p>Declare the spins, choose the interactions that fluctuate and two operators: the form writes a <a href="spindynamica.html">SpynDynamica</a> script for the relaxation rate between them, and the script runs here, in the <a href="try.html#ex-sd-redfield">playground</a>, or as a notebook. The method is in the guide <a href="https://github.com/ajerschow/spynach/blob/main/docs/spyndynamica-relaxation.md">Redfield relaxation in closed form</a>.</p>
+  <p>Declare the spins, choose the interactions that fluctuate and the operators: the form writes a <a href="spindynamica.html">SpynDynamica</a> script for the relaxation rate between two of them, or for the rate matrix or the equations of motion of several, and the script runs here, in the <a href="try.html#ex-sd-redfield">playground</a>, or as a notebook. The method is in the guide <a href="https://github.com/ajerschow/spynach/blob/main/docs/spyndynamica-relaxation.md">Redfield relaxation in closed form</a>.</p>
 </header>
 <div id="status" data-phase="loading">Starting…</div>
 <p class="banner" id="file-warn" hidden>This page needs a web server rooted at the repository, not a file:// address, so the worker and the page scripts can load. Run <code>python3 -m http.server</code> in the repository folder and open <code>http://localhost:8000/relax.html</code>.</p>
@@ -128,14 +137,32 @@ nav.top { padding-block: 0.85rem; }
     </section>
     <section class="pane" aria-label="Operators">
       <h2><span class="step">3</span>Operators</h2>
-      <h3>A</h3>
+      <div class="pick"><label for="result">Compute</label><select id="result">
+        <option value="rate">what relaxation makes of one operator: the rates from it</option>
+        <option value="connected">the closed set of operators around one, and the rates between them</option>
+        <option value="table">the rates between several operators, as table and matrix</option>
+        <option value="equations">the equations of motion of several operators</option>
+      </select></div>
+      <div id="rate-block">
+      <h3>A, the operator relaxation starts from</h3>
       <div class="rows" id="operator-a"></div>
-      <p class="row" style="margin-top:0.7rem"><label><input type="checkbox" id="has-b"> rate to A from a different operator B (cross-relaxation, cross-correlation)</label></p>
+      <div class="pick" id="target-row" style="margin-top:0.7rem"><label for="target">To</label><select id="target">
+        <option value="basis">every operator A leads to, with the rates</option>
+        <option value="self">A itself: its relaxation rate</option>
+        <option value="operator">a chosen operator B (cross-relaxation, cross-correlation)</option>
+      </select></div>
       <div id="b-block" hidden>
-        <h3>B</h3>
+        <h3>B, the target operator</h3>
         <div class="rows" id="operator-b"></div>
       </div>
-      <p class="note">With A alone the result is the relaxation rate of A. Operators are normalised, so a factor in front of them does not change a rate.</p>
+      <div class="pick" id="basis-row" hidden><label for="basis">Basis</label><select id="basis"></select></div>
+      <p class="note" id="rate-note"></p>
+      </div>
+      <div id="list-block" hidden>
+        <div id="operator-list"></div>
+        <p class="row" style="margin-top:0.6rem"><button class="btn small" id="add-operator" type="button">Add an operator</button></p>
+        <p class="note" id="list-note"></p>
+      </div>
     </section>
     <ul id="problems" aria-live="polite"></ul>
   </div>
@@ -143,6 +170,7 @@ nav.top { padding-block: 0.85rem; }
     <section class="pane" aria-label="Script">
       <h2><span class="step">4</span>Script</h2>
       <div class="toolbar">
+        <button class="btn info" id="help" type="button" aria-label="Help" title="Help" aria-haspopup="dialog">i</button>
         <button class="btn primary" id="run" type="button" disabled>Run</button>
         <button class="btn" id="stop" type="button" disabled>Stop</button>
         <span class="gap"></span>
@@ -154,7 +182,6 @@ nav.top { padding-block: 0.85rem; }
       <textarea id="script" spellcheck="false" wrap="off" aria-label="Python script"></textarea>
       <p class="note" id="edited" hidden>The script was edited by hand, so the form no longer writes it. <button class="btn small" id="regenerate" type="button">Write it again from the form</button></p>
       <p class="note" id="said" aria-live="polite"></p>
-      <p class="note">Ctrl+Enter runs. A calculation that takes long in the browser (many spins, many interactions) is better run as a notebook: <b>Download notebook</b> gives the complete one; <b>Open in Colab</b> copies the script and opens a notebook in which to paste it, since Colab cannot take a notebook from this page directly.</p>
     </section>
     <section class="pane" aria-label="Result">
       <h2>Result</h2>
@@ -163,11 +190,25 @@ nav.top { padding-block: 0.85rem; }
   </div>
 </div>
 </div>
+<dialog id="help-dialog" aria-labelledby="help-title">
+  <h2 id="help-title">Using the form</h2>
+  <ul>
+    <li><b>Script.</b> The form writes the script, and the script is what runs. It can be edited before it is run; the form then stops writing it until <b>Write it again from the form</b> is pressed.</li>
+    <li><b>Running.</b> <b>Run</b> or Ctrl+Enter executes the script in the browser, cell by cell (a cell starts at a line <code># %% title</code>), and shows the value of the last line of each cell, the result last. <b>Stop</b> ends a run.</li>
+    <li><b>Fields.</b> A strength or a Larmor frequency left empty is a symbol. A field takes a number or an expression of numbers and names, such as <code>2*pi*f</code> or <code>b/2</code>, in rad/s; every name is a real symbol.</li>
+    <li><b>Connected operators.</b> The search for the operators that relaxation connects with A computes many rates. For two spins it takes seconds; for three or more it takes long in the browser, and the notebook is the better place.</li>
+    <li><b>Address.</b> The address of the page holds the setup, so it can be bookmarked and passed on.</li>
+    <li><b>Open in playground.</b> Opens the script in the playground, where the cells run one by one and more can be added.</li>
+    <li><b>Download notebook.</b> A calculation that takes long in the browser (many spins, many interactions) is better run as a notebook. This gives the complete one, for a local Jupyter or for File &gt; Upload notebook in Colab.</li>
+    <li><b>Open in Colab.</b> Copies the script and opens a Colab notebook with a cell to paste it into; Colab cannot take a notebook from this page directly.</li>
+  </ul>
+  <form method="dialog"><button class="btn primary" id="help-close">Close</button></form>
+</dialog>
 <script type="module">
 import { splitCells } from "./assets/playground-cells.js";
 import {
-  COMPONENTS, KINDS, PRESETS, SPINS, available, decodeState, describe, encodeState, generate, interactionName,
-  notebook, notebookName, validate,
+  COMPONENTS, KINDS, PRESETS, SPINS, available, decodeState, describe, encodeState, generate,
+  BASES, basisOf, interactionName, notebook, notebookName, operatorNames, targetOf, validate,
 } from "./assets/relaxation-form.js";
 
 const SITE = "https://ajerschow.github.io/spynach/relax.html";
@@ -218,7 +259,8 @@ const pairKey = (spins) => spins.join("\u0000");
 // ------------------------------------------------------------------------------------------- the three blocks
 function renameSpin(from, to) {
   for (const item of state.interactions) item.spins = item.spins.map((label) => (label === from ? to : label));
-  for (const operator of [state.a, state.b]) {
+  for (const holder of holders()) {
+    const operator = holder.get();
     if (!operator) continue;
     if (operator.kind === "product" && from in operator.parts) {
       operator.parts = Object.fromEntries(Object.entries(operator.parts).map(([label, c]) => [label === from ? to : label, c]));
@@ -229,11 +271,18 @@ function renameSpin(from, to) {
 
 function dropSpin(label) {
   state.interactions = state.interactions.filter((item) => !item.spins.includes(label));
-  for (const which of ["a", "b"]) {
-    const operator = state[which];
+  for (const holder of holders()) {
+    const operator = holder.get();
     if (operator && operator.kind === "product") delete operator.parts[label];
-    if (operator && operator.kind === "singlet" && operator.spins.includes(label)) state[which] = freshOperator("product");
+    if (operator && operator.kind === "singlet" && operator.spins.includes(label)) holder.set(freshOperator("product"));
   }
+}
+
+/** Every place of the state that holds an operator, as something to read and to replace. */
+function holders() {
+  const out = ["a", "b"].map((which) => ({ get: () => state[which], set: (operator) => { state[which] = operator; } }));
+  for (const entry of state.operators || []) out.push({ get: () => entry.op, set: (operator) => { entry.op = operator; } });
+  return out;
 }
 
 function drawSpins() {
@@ -248,7 +297,7 @@ function drawSpins() {
           known = spin.label;
         }
       }, "One to eight letters or digits", true)),
-      el("label", {}, "spin", select(SPINS, spin.spin, (value) => { spin.spin = value; draw(); })),
+      el("label", {}, "spin", select(SPINS, spin.spin, (value) => { spin.spin = value; delete state.basis; draw(); })),
       el("label", {}, "Larmor frequency", text(spin.zeeman, "expr", "omega_" + spin.label, (value) => { spin.zeeman = value; })),
       state.spins.length > 1 ? remove("Remove this spin and what refers to it", () => { state.spins.splice(i, 1); dropSpin(known); draw(); }) : "",
     );
@@ -310,18 +359,18 @@ function freshOperator(kind) {
   return { kind, text: `s.I("${all[0]}", "z")` };
 }
 
-function drawOperator(target, which) {
-  const operator = state[which];
+function drawOperator(target, holder, lead = []) {
+  const operator = holder.get();
   const all = labels();
-  const components = [["", "–"], ...COMPONENTS.map((c) => [c, c === "-" ? "−" : c])];
+  const components = [["", "1 (not in the product)"], ...COMPONENTS.map((c) => [c, c === "-" ? "−" : c])];
   const kinds = OPERATOR_KINDS.map(([kind, title]) => [kind, title, kind === "singlet" && all.length < 2]);
-  const rows = [el("div", { class: "row" }, select(kinds, operator.kind, (kind) => { state[which] = freshOperator(kind); draw(); }))];
+  const rows = [el("div", { class: "row" }, ...lead, select(kinds, operator.kind, (kind) => { holder.set(freshOperator(kind)); draw(); }))];
   if (operator.kind === "product") {
     rows.push(el("div", { class: "row" }, ...all.map((label) =>
       el("label", {}, label, select(components, operator.parts[label] || "", (value) => {
         if (value) operator.parts[label] = value; else delete operator.parts[label];
         draw();
-      }, "Component of spin " + label + "; – leaves the spin out")))));
+      }, "Component of spin " + label + "; 1 is its unit operator, which leaves the spin out of the product")))));
   } else if (operator.kind === "total") {
     rows.push(el("div", { class: "row" }, el("label", {}, "component", select(components.slice(1), operator.comp, (value) => { operator.comp = value; draw(); }))));
   } else if (operator.kind === "singlet") {
@@ -348,13 +397,64 @@ function refresh() {
   try { history.replaceState(null, "", "#" + encodeState(state)); } catch (e) { /* the address stays */ }
 }
 
+function drawList() {
+  const made = safeNames();
+  $("#operator-list").replaceChildren(...state.operators.map((entry, i) => {
+    const node = el("div", { class: "entry" });
+    const lead = [
+      el("label", {}, "name", text(entry.name, "label", made[i] || "", (value) => { entry.name = value.trim(); }, "The name of the operator in the result; made up when empty")),
+    ];
+    drawOperator(node, { get: () => entry.op, set: (operator) => { entry.op = operator; } }, lead);
+    if (state.operators.length > 2) node.firstChild.append(remove("Remove this operator", () => { state.operators.splice(i, 1); draw(); }));
+    return node;
+  }));
+  $("#list-note").textContent = state.result === "equations"
+    ? "The equations are those of relaxation alone, d<A>/dt as a sum over the operators of the list. The operators have to be orthogonal to each other, and the equations are complete only when relaxation leads to no operator outside the list. A factor in front of an operator matters here: type 2 * s.I(\"H\", \"z\") @ s.I(\"C\", \"z\") for a product operator with its usual factor."
+    : "The table lists the rates that do not vanish, to the left operator from the right one; the matrix has the same rates in the order of the list.";
+}
+
+function safeNames() {
+  try { return operatorNames(state); } catch (e) { return []; }
+}
+
+function nextOperator() {
+  const taken = state.operators.filter((entry) => entry.op.kind === "product").map((entry) => JSON.stringify(entry.op.parts));
+  for (const label of labels()) {
+    for (const component of ["z", "+", "-"]) {
+      const parts = { [label]: component };
+      if (!taken.includes(JSON.stringify(parts))) return { kind: "product", parts };
+    }
+  }
+  return freshOperator("total");
+}
+
 function draw() {
+  const result = state.result || "rate";
   drawSpins();
   drawInteractions();
-  drawOperator($("#operator-a"), "a");
-  $("#has-b").checked = Boolean(state.b);
-  $("#b-block").hidden = !state.b;
-  if (state.b) drawOperator($("#operator-b"), "b");
+  $("#result").value = result;
+  const single = result === "rate" || result === "connected";
+  $("#rate-block").hidden = !single;
+  $("#list-block").hidden = single;
+  if (single) {
+    const target = result === "rate" ? targetOf(state) : "basis";
+    const withB = target === "operator";
+    drawOperator($("#operator-a"), holders()[0]);
+    $("#target-row").hidden = result !== "rate";
+    $("#target").value = target;
+    $("#b-block").hidden = !withB;
+    if (withB) drawOperator($("#operator-b"), holders()[1]);
+    $("#basis-row").hidden = target !== "basis";
+    const halves = state.spins.every((spin) => spin.spin === "1/2");
+    $("#basis").replaceChildren(...Object.entries(BASES).map(([key, basis]) =>
+      el("option", { value: key, textContent: basis.title, disabled: Boolean(basis.halfOnly) && !halves })));
+    $("#basis").value = basisOf(state);
+    $("#rate-note").textContent = result === "rate"
+      ? "Without a chosen target the result lists every operator of the basis that relaxation generates from A, each with its rate: A itself with its relaxation rate when it is an operator of the basis, the others with their cross-relaxation and cross-correlation rates. Operators are normalised, so a factor in front of them does not change a rate."
+      : "The search starts from the operators of the basis that A is made of and follows every rate that does not vanish, until no new operator turns up. The result is the list of operators, the rates between them as a table, and the same rates as a matrix. For three or more spins the search takes long in the browser: download the notebook.";
+  } else {
+    drawList();
+  }
   refresh();
 }
 
@@ -374,7 +474,23 @@ $("#preset").addEventListener("change", (event) => {
 $("#add-spin").addEventListener("click", () => { state.spins.push({ label: freeLabel(), spin: "1/2", zeeman: "" }); draw(); });
 $("#add-interaction").addEventListener("click", () => { addInteraction(); draw(); });
 $("#cross").addEventListener("change", (event) => { state.cross = event.target.checked; draw(); });
-$("#has-b").addEventListener("change", (event) => { state.b = event.target.checked ? freshOperator("product") : null; draw(); });
+$("#target").addEventListener("change", (event) => {
+  state.target = event.target.value;
+  if (state.target === "operator" && !state.b) state.b = freshOperator("product");
+  draw();
+});
+$("#result").addEventListener("change", (event) => {
+  state.result = event.target.value;
+  if (state.result !== "rate" && !(state.operators && state.operators.length >= 2)) {
+    // Start the list from A and B, or from the longitudinal operators of the first spins
+    const start = [state.a, state.b].filter(Boolean).map((op) => ({ name: "", op: structuredClone(op) }));
+    state.operators = start;
+    while (state.operators.length < 2) state.operators.push({ name: "", op: nextOperator() });
+  }
+  draw();
+});
+$("#basis").addEventListener("change", (event) => { state.basis = event.target.value; draw(); });
+$("#add-operator").addEventListener("click", () => { state.operators.push({ name: "", op: nextOperator() }); draw(); });
 $("#regenerate").addEventListener("click", rewrite);
 scriptEl.addEventListener("input", () => { editedEl.hidden = scriptEl.value === generated; });
 
@@ -393,7 +509,7 @@ function setPhase(phase, message) {
 function bootWorker() {
   if (worker) worker.terminate();
   setPhase("loading", "Loading Pyodide…");
-  worker = new Worker("worker.js?v=4", { type: "module" });
+  worker = new Worker("worker.js?v=5", { type: "module" });
   worker.onmessage = onWorker;
   worker.onerror = (event) => setPhase("fatal", event.message || "The worker failed to start");
 }
@@ -423,7 +539,12 @@ function showValue(cell, raw) {
   const box = el("div", { class: "value" });
   if (value.latex && window.katex) {
     try {
-      window.katex.render(value.latex, box, { displayMode: true, throwOnError: true });
+      // The worker joins the items of a list on one line; here every item (an equation, an operator) has its own
+      for (const item of value.latex.split(",\\quad ")) {
+        const line = el("div");
+        window.katex.render(item, line, { displayMode: true, throwOnError: true });
+        box.append(line);
+      }
       outputOf(cell).append(box);
       return;
     } catch (e) { /* shown as text */ }
@@ -498,6 +619,9 @@ function stop() {
   bootWorker();
 }
 
+const helpDialog = $("#help-dialog");
+$("#help").addEventListener("click", () => helpDialog.showModal());
+helpDialog.addEventListener("click", (event) => { if (event.target === helpDialog) helpDialog.close(); });
 runBtn.addEventListener("click", run);
 stopBtn.addEventListener("click", stop);
 document.addEventListener("keydown", (event) => {

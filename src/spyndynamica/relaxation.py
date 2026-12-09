@@ -597,6 +597,44 @@ def _operator_latex(operator: Operator) -> str:
     return operator._repr_latex_().strip("$")
 
 
+class RateList:
+    """What relaxation makes of one operator: the operators it leads to, each with its rate.
+
+    ``source`` is the operator relaxation starts from, ``pairs`` the list of ``(target, rate)``; the list can be
+    walked through and indexed, and ``targets`` and ``rates`` are its two columns."""
+
+    def __init__(self, source: Operator, pairs: Sequence[tuple[Operator, sp.Expr]]):
+        self.source = source
+        self.pairs = list(pairs)
+
+    @property
+    def targets(self) -> list[Operator]:
+        return [target for target, _ in self.pairs]
+
+    @property
+    def rates(self) -> list[sp.Expr]:
+        return [rate for _, rate in self.pairs]
+
+    def __len__(self) -> int:
+        return len(self.pairs)
+
+    def __iter__(self):
+        return iter(self.pairs)
+
+    def __getitem__(self, index: int) -> tuple[Operator, sp.Expr]:
+        return self.pairs[index]
+
+    def __repr__(self) -> str:
+        return "\n".join(f"{target} <- {self.source}: {rate}" for target, rate in self.pairs) or "all rates vanish"
+
+    def _repr_latex_(self) -> str:
+        if not self.pairs:
+            return r"$\text{all rates vanish}$"
+        source = _operator_latex(self.source)
+        rows = [rf"{_operator_latex(target)} \leftarrow {source} & {sp.latex(rate)}" for target, rate in self.pairs]
+        return r"$\begin{array}{ll}" + r" \\ ".join(rows) + r"\end{array}$"
+
+
 class Relaxation:
     """The Redfield relaxation superoperator of a spin system, in closed form.
 
@@ -983,6 +1021,26 @@ class Relaxation:
         options["_cache"] = {}
         matrix = sp.Matrix(n, n, lambda i, j: self.rate(ops[i], ops[j], **options))
         return RateTable(names, latex, matrix)
+
+    def transfers(
+        self, a: Operator, basis: OperatorBasis | Sequence[Operator] | None = None, **options: Any
+    ) -> RateList:
+        """What relaxation makes of ``a``: the operators of a basis it leads to, with the rates ``rate(b, a)``.
+
+        ``basis`` is an operator basis or a list of operators; without one it is the Cartesian product basis for
+        spins-1/2 and the spherical tensor basis otherwise. An operator of the basis that ``a`` relaxes into is
+        listed with its rate (cross-relaxation, cross-correlation), and ``a`` itself, when it is in the basis,
+        with its own relaxation rate. Only the rates that do not vanish are kept.
+        """
+        if basis is None:
+            from spyndynamica.liouville import cartesian_product_basis, spherical_tensor_basis
+
+            halves = all(value == sp.Rational(1, 2) for _, value in self.system.spins)
+            basis = cartesian_product_basis(self.system) if halves else spherical_tensor_basis(self.system)
+        operators = list(basis.operators) if isinstance(basis, OperatorBasis) else list(basis)
+        options["_cache"] = {}
+        pairs = [(b, self.rate(b, a, **options)) for b in operators]
+        return RateList(a, [(b, rate) for b, rate in pairs if rate != 0])
 
     def equations(
         self, operators: Sequence[Operator] | Mapping[str, Operator], *, secular: bool = False, **options: Any

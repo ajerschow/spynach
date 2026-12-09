@@ -3015,7 +3015,7 @@ function bootWorker() {
   if (worker) worker.terminate();
   stopClock();
   setPhase("loading", "Loading Pyodide…");
-  worker = new Worker("worker.js?v=4", { type: "module" });
+  worker = new Worker("worker.js?v=5", { type: "module" });
   worker.onmessage = onWorker;
   worker.onerror = (event) => {
     setPhase("fatal", "The worker failed to start");

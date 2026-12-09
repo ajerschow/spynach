@@ -6,15 +6,20 @@
 //     { spins: [{label: "H", spin: "1/2", zeeman: ""}, {label: "C", spin: "1/2", zeeman: ""}],
 //       interactions: [{kind: "dipolar", spins: ["H", "C"], strength: "", eta: "", on: true}],
 //       cross: true,
-//       a: {kind: "product", parts: {C: "z"}},
-//       b: null }                                    // null: the same operator as A
+//       result: "rate",                              // or "connected", "table", "equations"
+//       a: {kind: "product", parts: {C: "z"}},       // the operator relaxation starts from
+//       target: "basis",                             // for "rate": every operator of a basis that A leads to,
+//                                                    // or "self" (the rate of A), or "operator" (the rate to B)
+//       b: null,                                     // the target operator B
+//       basis: "cartesian",                          // or "spherical"; chosen from the spins when left out
+//       operators: [{name: "", op: {...}}, ...] }    // for "table" and "equations"; an empty name is made up
 //
 // generate(state) writes the script; the script is the interface, the form only a way to write it. What is
 // typed into the form reaches the script in three shapes only: a label as a quoted string of letters and digits,
 // an expression made of numbers, names and + - * / ( ) with every name declared as a SymPy symbol, and an
 // operator expression made of a fixed list of names. validate(state) says what is wrong, and generate refuses
 // a state that does not pass. No dependencies apart from playground-cells.js, so the same file runs in the page
-// and under Node (tests/unit/test_relaxation_form.py).
+// and under Node (tests/spyndynamica/test_relaxation_form.py).
 
 import { splitCells } from "./playground-cells.js";
 
@@ -55,7 +60,44 @@ export const KINDS = {
   spin_rotation: { title: "Spin rotation", spins: 1, strength: "C", hint: "coupling constant C, rad/s", name: (a) => `SR(${a})` },
 };
 
+/** The operator bases in which the operators connected with A are searched for. */
+export const BASES = {
+  cartesian: { title: "Cartesian product operators (spins 1/2)", call: "cartesian_product_basis", halfOnly: true },
+  spherical: { title: "Spherical tensor operators", call: "spherical_tensor_basis" },
+};
+export const TARGETS = ["basis", "self", "operator"];
+
+/** Where the relaxation of A is followed to: what the state says, else to B when there is one and to every
+ *  operator of a basis when there is none. */
+export function targetOf(state) {
+  return state.target ?? (state.b ? "operator" : "basis");
+}
+
+/** The basis a state searches in: the one it names, else Cartesian products for spins 1/2 and tensors otherwise. */
+export function basisOf(state) {
+  if (state.basis) return state.basis;
+  return state.spins.every((spin) => spin.spin === "1/2") ? "cartesian" : "spherical";
+}
+
 export const PRESETS = [
+  {
+    title: "H-C pair: what relaxation makes of the carbon magnetisation, with the rates",
+    state: {
+      spins: [
+        { label: "H", spin: "1/2", zeeman: "" },
+        { label: "C", spin: "1/2", zeeman: "" },
+      ],
+      interactions: [
+        { kind: "dipolar", spins: ["H", "C"], strength: "b", eta: "", on: true },
+        { kind: "csa", spins: ["C"], strength: "delta", eta: "", on: true },
+      ],
+      cross: true,
+      result: "rate",
+      target: "basis",
+      a: { kind: "product", parts: { C: "z" } },
+      b: null,
+    },
+  },
   {
     title: "H-C pair: R1 of the carbon (dipolar and shielding anisotropy)",
     state: {
@@ -69,6 +111,7 @@ export const PRESETS = [
       ],
       cross: true,
       a: { kind: "product", parts: { C: "z" } },
+      target: "self",
       b: null,
     },
   },
@@ -81,8 +124,66 @@ export const PRESETS = [
       ],
       interactions: [{ kind: "dipolar", spins: ["H", "C"], strength: "b", eta: "", on: true }],
       cross: true,
+      target: "operator",
       a: { kind: "product", parts: { C: "z" } },
       b: { kind: "product", parts: { H: "z" } },
+    },
+  },
+  {
+    title: "H-C pair: the closed set of operators around the carbon magnetisation",
+    state: {
+      spins: [
+        { label: "H", spin: "1/2", zeeman: "" },
+        { label: "C", spin: "1/2", zeeman: "" },
+      ],
+      interactions: [
+        { kind: "dipolar", spins: ["H", "C"], strength: "b", eta: "", on: true },
+        { kind: "csa", spins: ["C"], strength: "delta", eta: "", on: true },
+      ],
+      cross: true,
+      result: "connected",
+      a: { kind: "product", parts: { C: "z" } },
+      b: null,
+    },
+  },
+  {
+    title: "H-C pair: the Solomon equations",
+    state: {
+      spins: [
+        { label: "H", spin: "1/2", zeeman: "" },
+        { label: "C", spin: "1/2", zeeman: "" },
+      ],
+      interactions: [{ kind: "dipolar", spins: ["H", "C"], strength: "b", eta: "", on: true }],
+      cross: true,
+      result: "equations",
+      a: { kind: "product", parts: { C: "z" } },
+      b: null,
+      operators: [
+        { name: "", op: { kind: "product", parts: { H: "z" } } },
+        { name: "", op: { kind: "product", parts: { C: "z" } } },
+      ],
+    },
+  },
+  {
+    title: "H-C pair: rates between the longitudinal orders, as table and matrix",
+    state: {
+      spins: [
+        { label: "H", spin: "1/2", zeeman: "" },
+        { label: "C", spin: "1/2", zeeman: "" },
+      ],
+      interactions: [
+        { kind: "dipolar", spins: ["H", "C"], strength: "b", eta: "", on: true },
+        { kind: "csa", spins: ["C"], strength: "delta", eta: "", on: true },
+      ],
+      cross: true,
+      result: "table",
+      a: { kind: "product", parts: { C: "z" } },
+      b: null,
+      operators: [
+        { name: "", op: { kind: "product", parts: { H: "z" } } },
+        { name: "", op: { kind: "product", parts: { C: "z" } } },
+        { name: "", op: { kind: "product", parts: { H: "z", C: "z" } } },
+      ],
     },
   },
   {
@@ -99,6 +200,7 @@ export const PRESETS = [
       ],
       cross: true,
       a: { kind: "singlet", spins: ["1", "2"] },
+      target: "self",
       b: null,
     },
   },
@@ -109,6 +211,7 @@ export const PRESETS = [
       interactions: [{ kind: "quadrupolar", spins: ["D"], strength: "", eta: "eta", on: true }],
       cross: true,
       a: { kind: "product", parts: { D: "z" } },
+      target: "self",
       b: null,
     },
   },
@@ -127,6 +230,7 @@ export const PRESETS = [
       ],
       cross: true,
       a: { kind: "product", parts: { A: "+" } },
+      target: "self",
       b: null,
     },
   },
@@ -134,12 +238,16 @@ export const PRESETS = [
 
 // ---------------------------------------------------------------------------------------------- expressions
 const LABEL = /^[A-Za-z0-9]{1,8}$/;
+const NAME = /^[A-Za-z][A-Za-z0-9_]{0,11}$/;
+export const RESULTS = ["rate", "connected", "table", "equations"];
 const TOKEN = /\s*(?:(\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)|([A-Za-z][A-Za-z0-9_]*)|(\*\*|[-+*/()]))/y;
 const FUNCTIONS = { pi: "sp.pi", sqrt: "sp.sqrt" };
 // Names the script uses itself, and the words of Python: none of them can be a symbol of the form.
 const RESERVED = new Set(
   (
-    "s sp rx A B Relaxation SpinSystem " +
+    "s sp rx A B i j operators table basis candidates found connected Relaxation SpinSystem " +
+    Object.values(BASES).map((basis) => basis.call).join(" ") +
+    " " +
     Object.keys(KINDS).join(" ") +
     " False None True and as assert async await break class continue def del elif else except finally for from" +
     " global if import in is lambda nonlocal not or pass raise return try while with yield print exec eval open"
@@ -254,7 +362,6 @@ function operatorProblems(operator, labels, which) {
   if (!operator || typeof operator !== "object") return [`Operator ${which}: choose one.`];
   if (operator.kind === "product") {
     const parts = Object.entries(operator.parts || {}).filter(([, component]) => component);
-    if (parts.length === 0) return [`Operator ${which}: choose a component for at least one spin.`];
     return parts.flatMap(([label, component]) => [
       ...(labels.includes(label) ? [] : [`Operator ${which}: there is no spin "${label}".`]),
       ...(COMPONENTS.includes(component) ? [] : [`Operator ${which}: the component of spin "${label}" is not one of x, y, z, +, -.`]),
@@ -306,15 +413,75 @@ export function validate(state) {
     }
   });
   if (!state.interactions.some((item) => item.on)) problems.push("Switch on at least one interaction.");
-  problems.push(...operatorProblems(state.a, labels, "A"));
-  if (state.b) problems.push(...operatorProblems(state.b, labels, "B"));
+  const result = state.result ?? "rate";
+  if (!RESULTS.includes(result)) return [...problems, "Choose what to compute."];
+  if (result === "rate" || result === "connected") {
+    problems.push(...operatorProblems(state.a, labels, "A"));
+    const target = result === "rate" ? targetOf(state) : "basis";
+    if (!TARGETS.includes(target)) return [...problems, "Choose the target from the list."];
+    if (target === "operator") problems.push(...operatorProblems(state.b, labels, "B"));
+    if (target !== "basis") return problems;
+    const basis = BASES[basisOf(state)];
+    if (!basis) problems.push("Choose the basis from the list.");
+    else if (basis.halfOnly && state.spins.some((spin) => spin.spin !== "1/2")) {
+      problems.push("The Cartesian product operators are those of spins 1/2: choose another basis for this spin system.");
+    }
+    return problems;
+  }
+  const list = Array.isArray(state.operators) ? state.operators : [];
+  if (list.length < 2) problems.push("Give at least two operators.");
+  if (list.length > 16) problems.push("The form takes at most sixteen operators; write the script by hand for more.");
+  list.forEach((entry, i) => {
+    const before = problems.length;
+    problems.push(...operatorProblems(entry && entry.op, labels, String(i + 1)));
+    const name = entry && entry.name;
+    if (name !== undefined && name !== "" && (typeof name !== "string" || !NAME.test(name))) {
+      problems.push(`Operator ${i + 1}: the name must start with a letter and hold up to twelve letters, digits or _.`);
+    }
+    if (problems.length > before) return;
+  });
+  if (problems.length === 0) {
+    const names = operatorNames(state);
+    const twice = names.find((name, i) => names.indexOf(name) !== i);
+    if (twice) problems.push(`The name "${twice}" is given to two operators.`);
+  }
   return problems;
+}
+
+/** The name the form makes up for an operator: HzCz, Iz, dotHC, O. */
+export function defaultName(operator) {
+  const letter = (component) => ({ "+": "p", "-": "m" })[component] || component;
+  if (operator.kind === "product") {
+    const parts = Object.entries(operator.parts).filter(([, component]) => component);
+    if (parts.length === 0) return "E";
+    return parts.map(([label, component]) => label + letter(component)).join("").replace(/^(\d)/, "I$1");
+  }
+  if (operator.kind === "total") return "I" + letter(operator.comp);
+  if (operator.kind === "singlet") return "dot" + operator.spins.join("");
+  return "O";
+}
+
+/** The names of the operators of a list, in order: the given ones, and made-up ones (numbered apart when two
+ *  made-up names coincide) where none is given. */
+export function operatorNames(state) {
+  const given = state.operators.map((entry) => entry.name || "");
+  const out = [];
+  state.operators.forEach((entry, i) => {
+    if (given[i]) return void out.push(given[i]);
+    const base = defaultName(entry.op).slice(0, 12);
+    let name = base;
+    for (let n = 2; out.includes(name) || given.includes(name); n += 1) name = base + n;
+    out.push(name);
+  });
+  return out;
 }
 
 // ---------------------------------------------------------------------------------------------- the script
 function operatorCode(operator) {
   if (operator.kind === "product") {
+    // A spin that is left out carries its unit operator; with every spin left out it is the unit operator
     const parts = Object.entries(operator.parts).filter(([, component]) => component);
+    if (parts.length === 0) return "s.unity()";
     return parts.map(([label, component]) => `s.I(${quote(label)}, "${component}")`).join(" @ ");
   }
   if (operator.kind === "total") return `s.I(None, "${operator.comp}")`;
@@ -350,10 +517,14 @@ export function generate(state) {
   const active = state.interactions.filter((item) => item.on);
   const calls = active.map((item) => interactionCode(item, expression));
   const kinds = [...new Set(active.map((item) => item.kind))].sort();
+  const result = state.result ?? "rate";
   const a = operatorCode(state.a);
-  const b = state.b ? operatorCode(state.b) : null;
+  const target = result === "rate" ? targetOf(state) : null;
+  const b = target === "operator" ? operatorCode(state.b) : null;
 
-  const lines = ["# %% The spin system", "import sympy as sp", `from spyndynamica import ${["Relaxation", "SpinSystem", ...kinds].join(", ")}`, ""];
+  const basis = result === "connected" || target === "basis" ? BASES[basisOf(state)].call : null;
+  const imported = ["Relaxation", "SpinSystem", ...[...kinds, ...(basis ? [basis] : [])].sort()];
+  const lines = ["# %% The spin system", "import sympy as sp", `from spyndynamica import ${imported.join(", ")}`, ""];
   if (symbols.length) lines.push(`${symbols.join(", ")} = sp.symbols("${symbols.join(" ")}", real=True)`);
   lines.push(`s = SpinSystem({${spins.join(", ")}})`, "s", "");
   lines.push("# %% The interactions that fluctuate; a Larmor frequency that is not given is the symbol omega_<label>");
@@ -363,11 +534,44 @@ export function generate(state) {
   else lines.push("rx.add(", ...calls.map((call) => `    ${call},`), ")");
   if (state.cross === false) lines.push("rx.cross(False)  # no cross-correlation between different interactions");
   lines.push("rx.interactions", "");
-  lines.push(b ? "# %% The two operators" : "# %% The operator", `A = ${a}`);
-  if (b) lines.push(`B = ${b}`);
-  lines.push(b ? "(A, B)" : "A", "");
-  lines.push(b ? "# %% The rate from B to A; J is the spectral density" : "# %% The relaxation rate of A; J is the spectral density");
-  lines.push(b ? "rx.rate(A, B)" : "rx.rate(A)");
+  if (result === "rate") {
+    lines.push(b ? "# %% The two operators" : "# %% The operator", `A = ${a}`);
+    if (b) lines.push(`B = ${b}`);
+    lines.push(b ? "(A, B)" : "A", "");
+    if (target === "basis") {
+      lines.push("# %% What relaxation makes of A: the operators of the basis it leads to, with the rates; J is the spectral density");
+      lines.push(`rx.transfers(A, ${basis}(s))`);
+    } else {
+      lines.push(b ? "# %% The rate from A to B; J is the spectral density" : "# %% The relaxation rate of A; J is the spectral density");
+      lines.push(b ? "rx.rate(B, A)  # the target first, as in a matrix element" : "rx.rate(A)");
+    }
+    return lines.join("\n") + "\n";
+  }
+  if (result === "connected") {
+    lines.push("# %% The operator relaxation starts from", `A = ${a}`, "A", "");
+    lines.push("# %% The operators that relaxation connects with A, searched for in a basis of operators");
+    lines.push(`basis = ${basis}(s)`, "candidates = list(basis.operators)");
+    lines.push("found = [i for i, B in enumerate(candidates) if B.bracket(A) != 0]  # the operators A is made of");
+    lines.push("for i in found:  # the list grows while it is walked through");
+    lines.push("    found += [j for j, B in enumerate(candidates) if j not in found and rx.rate(B, candidates[i]) != 0]");
+    lines.push("connected = [candidates[i] for i in found]", "connected", "");
+    lines.push("# %% The rates between them, to the left one from the right one; J is the spectral density");
+    lines.push("table = rx.table(connected)", "table", "");
+    lines.push("# %% The same as a matrix: rows and columns in the order of the operators", "table.matrix");
+    return lines.join("\n") + "\n";
+  }
+  const titles = operatorNames(state);
+  lines.push("# %% The operators, by name", "operators = {");
+  state.operators.forEach((entry, i) => lines.push(`    "${titles[i]}": ${operatorCode(entry.op)},`));
+  lines.push("}", "list(operators.values())", "");
+  if (result === "table") {
+    lines.push("# %% The rates between the operators, to the left one from the right one; J is the spectral density");
+    lines.push("table = rx.table(operators)", "table", "");
+    lines.push("# %% The same as a matrix: rows and columns in the order of the operators", "table.matrix");
+  } else {
+    lines.push("# %% The equations of motion of the expectation values (the operators have to be orthogonal)");
+    lines.push("rx.equations(operators)");
+  }
   return lines.join("\n") + "\n";
 }
 
@@ -375,7 +579,20 @@ export function generate(state) {
 export function describe(state) {
   const spins = state.spins.map((spin) => `${spin.label} (spin ${spin.spin})`).join(", ");
   const active = state.interactions.filter((item) => item.on).map(interactionName).join(", ");
-  return `Spins: ${spins}. Interactions: ${active}. ${state.b ? "Rate between two operators" : "Relaxation rate of one operator"}.`;
+  const result = state.result ?? "rate";
+  const what =
+    result === "connected"
+      ? "The operators that relaxation connects with one operator, and the rates between them"
+      : result === "table"
+      ? `Rates between ${state.operators.length} operators`
+      : result === "equations"
+        ? `Equations of motion of ${state.operators.length} operators`
+        : targetOf(state) === "operator"
+          ? "Rate from one operator to another"
+          : targetOf(state) === "self"
+            ? "Relaxation rate of one operator"
+            : "The operators that relaxation leads to from one operator, with the rates";
+  return `Spins: ${spins}. Interactions: ${active}. ${what}.`;
 }
 
 // ---------------------------------------------------------------------------------------------- the notebook

@@ -590,3 +590,36 @@ def test_tensors_placed_by_numbers_are_fast():
     densities = [f for f in difference.atoms(sp.Function) if f.func.__name__ == "J"]
     assert len(densities) == 2
     assert all(abs(sp.N(difference.coeff(f).subs(w, 1))) < 1e-12 for f in densities)
+
+
+def test_transfers_list_what_relaxation_makes_of_an_operator():
+    """transfers(a, basis) lists the operators of a basis that a relaxes into, with the rates rate(b, a)."""
+    import spyndynamica as sd
+
+    b, delta = sp.symbols("b delta", real=True)
+    s = sd.SpinSystem({"H": sp.Rational(1, 2), "C": sp.Rational(1, 2)})
+    rx = sd.Relaxation(s).add(sd.dipolar("H", "C", b), sd.csa("C", delta=delta))
+    Cz, Hz = s.I("C", "z"), s.I("H", "z")  # noqa: N806
+    listed = rx.transfers(Cz)  # the Cartesian product basis for spins-1/2
+    assert isinstance(listed, sd.RateList) and listed.source is Cz
+    assert sorted(map(str, listed.targets)) == sorted(["ICz", "IHz", "2*IHx ICx", "2*IHy ICy", "2*IHz ICz"])
+    basis = sd.cartesian_product_basis(s)
+    for operator in basis.operators:
+        rate = rx.rate(operator, Cz)
+        found = [value for target, value in listed if str(target) == str(operator)]
+        assert found == ([] if rate == 0 else [rate])
+    rates = {str(target): rate for target, rate in listed}
+    assert sp.simplify(rates["ICz"] - rx.R1("C")) == 0
+    assert sp.simplify(rates["IHz"] - rx.cross_relaxation("C", "H")) == 0
+    assert len(listed) == 5 and listed[0][0] is listed.targets[0] and listed.rates[0] == listed[0][1]
+    assert "<-" in repr(listed) and listed._repr_latex_().startswith("$") and r"\leftarrow" in listed._repr_latex_()
+
+    # Without the shielding there is no cross-correlation: only the two magnetisations are left
+    rx.off("CSA(C)")
+    assert sorted(map(str, rx.transfers(Cz).targets)) == ["ICz", "IHz"]
+    # A list of operators in place of a basis; nothing comes of the unit operator
+    assert [str(target) for target in rx.transfers(Cz, [Hz, s.I("H", "x")]).targets] == ["IHz"]
+    assert len(rx.transfers(s.unity())) == 0 and repr(rx.transfers(s.unity())) == "all rates vanish"
+    # Spins above 1/2: the spherical tensor basis
+    one = sd.SpinSystem({"D": 1})
+    assert len(sd.Relaxation(one).add(sd.quadrupolar("D")).transfers(one.I("D", "z"))) == 1

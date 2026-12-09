@@ -109,6 +109,7 @@ from spyndynamica.liouville import (
 from spyndynamica.operators import Operator, commutator
 from spyndynamica.relaxation import (
     Interaction,
+    RateList,
     RateTable,
     Relaxation,
     antisymmetric_part,
@@ -198,6 +199,7 @@ __version__ = "0.1.1"
 
 __all__ = [
     "Interaction",
+    "RateList",
     "RateTable",
     "Relaxation",
     "antisymmetric_part",

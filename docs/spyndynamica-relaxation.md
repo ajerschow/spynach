@@ -143,6 +143,25 @@ of the mapping labels the rows with the operators themselves. `matrix(basis)` re
 operator basis such as `sd.cartesian_product_basis(s)` or in a list of operators, and `superoperator()`
 returns it as a `Superoperator` for a Liouvillian.
 
+`transfers(a, basis)` asks the opposite question: not the rate between two operators that are known, but what
+relaxation makes of one operator. It returns a `RateList` of the operators of a basis that `a` relaxes into,
+each with the rate `rate(b, a)`; only the rates that do not vanish are kept. Without a basis it takes the
+Cartesian product operators for spins-1/2 and the spherical tensor operators otherwise; a list of operators
+serves as well. For the carbon magnetisation of a proton-carbon pair with a shielding anisotropy:
+
+```python
+hc = SpinSystem({"H": 1 / 2, "C": 1 / 2})
+rhc = Relaxation(hc).add(sd.dipolar("H", "C", b), sd.csa("C", delta=sp.Symbol("delta", real=True)))
+made = rhc.transfers(hc.I("C", "z"), sd.cartesian_product_basis(hc))
+print(made)
+print(len(made), made.targets[0], made.rates[0])
+made
+```
+
+The list has `Cz` itself with its relaxation rate, `Hz` with the cross-relaxation rate, and the two-spin orders
+that the cross-correlation of the two mechanisms feeds. `made.pairs` is the list of `(operator, rate)`,
+`made.targets` and `made.rates` its columns, and `made.source` the operator it started from.
+
 Dipolar couplings that share a spin are cross-correlated, which connects `H1z` to the three-spin order:
 
 ```python
@@ -461,15 +480,15 @@ print(sd.dipolar("H", "C", b, axis=(sp.pi / 2, 0)).hamiltonian(s))
 The page [relax.html](https://ajerschow.github.io/spynach/relax.html) of the site sets up the same calculation
 in a form: the spins with their quantum numbers and Larmor frequencies, the interactions that fluctuate (dipolar
 coupling, shielding anisotropy, quadrupolar coupling, random field, scalar coupling, spin rotation; each can be
-unticked), and one or two operators (a product of spin operators, a total spin operator, the scalar product of
-two spins, or an expression that is typed in). The form writes a script, which is the interface; the form is
+unticked), and one or two operators, or a list of them (a product of spin operators, a total spin operator, the
+scalar product of two spins, or an expression that is typed in). The form writes a script, which is the interface; the form is
 only a way to write it. For a proton-carbon pair with the dipolar coupling and the shielding anisotropy of the
-carbon, and the operator `Cz`, it is
+carbon, the operator `Cz` and no target chosen, it is
 
 ```python
 # %% The spin system
 import sympy as sp
-from spyndynamica import Relaxation, SpinSystem, csa, dipolar
+from spyndynamica import Relaxation, SpinSystem, cartesian_product_basis, csa, dipolar
 
 b, delta = sp.symbols("b delta", real=True)
 s = SpinSystem({"H": sp.Rational(1, 2), "C": sp.Rational(1, 2)})
@@ -484,8 +503,8 @@ rx.interactions
 A = s.I("C", "z")
 A
 
-# %% The relaxation rate of A; J is the spectral density
-rx.rate(A)
+# %% What relaxation makes of A: the operators of the basis it leads to, with the rates; J is the spectral density
+rx.transfers(A, cartesian_product_basis(s))
 ```
 
 **Run** executes the script in the browser, cell by cell, and shows the value of each cell with the rate last.
@@ -501,8 +520,36 @@ opens the notebook `docs/colab/redfield-form.ipynb` in Colab, with a cell to pas
 a notebook from another page directly. The first cell of both notebooks uses SpynDynamica as installed when it
 has the relaxation module, and takes the source from the repository otherwise.
 
-The form computes one rate. Rate matrices, equations of motion, the thermal option, numbers and the other
-interactions of this guide are written into the script by hand.
+A is the operator relaxation starts from. Without a target the script ends in `rx.transfers(A, basis)` and
+lists every operator of the basis that A relaxes into, with the rates; the basis is the Cartesian product
+operators (spins 1/2) or the spherical tensor operators. The target can also be A itself, for its relaxation
+rate alone (`rx.rate(A)`), or a chosen operator B: the script then ends in `rx.rate(B, A)`, the target first
+as in a matrix element. A second kind of result is the closed set of operators around A. The search runs in
+the same basis: it starts from the operators of the basis that A is
+made of and follows every rate that does not vanish until no new operator turns up. The script then shows the
+operators found, the rates between them as a table, and the same rates as a matrix; the set is closed under
+relaxation, so its equations of motion are complete. For three or more spins the search takes long in the
+browser, and the notebook is the better place for it.
+
+Instead of one rate the form can also take a list of operators, each with a name (made up from the operator when
+the field is left empty). It then writes the rates between them, as the table of `rx.table(operators)` and as
+its matrix, or their equations of motion with `rx.equations(operators)`:
+
+```python
+operators = {
+    "Hz": s.I("H", "z"),
+    "Cz": s.I("C", "z"),
+}
+rx.off("CSA(C)")
+rx.equations(operators)
+```
+
+(the form leaves an unticked interaction out of the script; `rx.off` does the same here). For equations of
+motion the operators have to be orthogonal, and their factors matter: a product operator with its usual factor
+is typed in, `2 * s.I("H", "z") @ s.I("C", "z")`.
+
+The thermal option, the secular approximation, numbers and the other interactions of this guide are written
+into the script by hand.
 
 ## Checks and limits
 
