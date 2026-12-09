@@ -3030,8 +3030,9 @@ function onWorker(event) {
   }
   if (msg.type === "ready") {
     versionNote = "Python " + msg.python + " · spynach " + msg.spynach + " · easyspyn " + msg.easyspyn + " · ctps " + msg.ctps;
+    // "ready" first: the cell view does not start a run while the phase is still "loading"
+    setPhase("ready", versionNote);
     if (autoRun && !dirty) run();
-    else setPhase("ready", versionNote);
     return;
   }
   if (msg.type === "progress") {
