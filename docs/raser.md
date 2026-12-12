@@ -717,7 +717,9 @@ and a mode lattice cannot be combined.
 ## In the browser
 
 The playground runs the pumped line of this guide with the relaxation
-rates, the pump rate and the source polarisation it drives towards, the start
+rates, the pump rate and the source polarisation it drives towards, the
+form of the pump (saturating, `"state"`, or a constant supply, `"source"`:
+the two forms of [the section above](#two-forms-of-the-pump-and-where-a-run-starts)), the start
 (a polarisation, the thermal one, or the thermal one inverted), a
 switch for relaxation towards thermal equilibrium at a field and a
 temperature, the damping rate and the seed in its parameter form. Its

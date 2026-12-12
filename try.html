@@ -566,6 +566,7 @@ from spynach.propagation import iserstep
 r1 = 0.05  # GUI: R1 | 1/s | Longitudinal relaxation rate; it competes with the pump and damps the burst train | 0..5
 r2 = 2.0  # GUI: R2 | 1/s | Transverse relaxation rate; it sets the threshold and the inversion that is left in the steady state | 0.1..100
 k = 0.4  # GUI: Pump rate | 1/s | How fast the pump drives the line towards the source polarisation. The pump is a relaxation towards that level: it supplies k times the level and also damps at k; 0 is no pump, and leaves one burst | 0..10
+pump = "saturating"  # GUI: Pump form | - | Saturating: a relaxation towards the source polarisation, which supplies k times that level and also removes polarisation at k (exchange with a polarised source, as in SABRE). Constant supply: only the supply, at k times the source polarisation per second, with no loss; more pumping then never damps, but nothing but R1 and the coil limits the level, which can pass 1 | saturating, constant supply
 target = 1.0  # GUI: Source polarisation | - | Polarisation the pump can deliver, the level it drives the line towards (inverted): a few percent for SABRE, 1 for a fully polarised source. Without the coil the line reaches k / (k + R1) of it. It is not the start of the run: with the pump on, every start ends in the same steady state | 0.01..1
 
 # --- Start ---
@@ -588,9 +589,11 @@ spin_system = spynach.assume(spynach.basis(spin_system, {"formalism": "sphten-li
 # Levels are polarisations: the unit state plus `full` is the fully polarised sample, minus `full` the inverted one
 full, Lx = 2 * spynach.state(spin_system, "Lz", "1H"), 2 * spynach.state(spin_system, "Lx", "1H")
 
-# The pump is a term of the relaxation superoperator that acts on the unit state:
-# d<Lz>/dt = k (level - <Lz>), with the source polarisation `target`, inverted, as level
-L0 = 1j * (spynach.relaxation(spin_system) + spynach.pumping(spin_system, -target * full, k))
+# The pump is a term of the relaxation superoperator that acts on the unit state. With the source
+# polarisation `target`, inverted, as level: d<Lz>/dt = k (level - <Lz>) when saturating, k level as a constant supply
+loss = k if pump == "saturating" else 0.0  # the rate at which the pump itself removes polarisation
+mode = "state" if pump == "saturating" else "source"
+L0 = 1j * (spynach.relaxation(spin_system) + spynach.pumping(spin_system, -target * full, k, mode=mode))
 rd = spynach.radiation_damping(spin_system, L0, "1H", rate / 2)  # its rate is for the state unit + Lz, half polarised
 polarisation = lambda state: np.array(rd.magnetisation(state)) / 2
 
@@ -611,21 +614,28 @@ print(f"thermal polarisation at {field:g} T, {temperature:g} K: {p_thermal:.3e}"
 threshold = f"threshold {r2 / rate:.3g} ({times(r2 / rate)})" if rate > 0 else "no threshold without damping"
 print(f"start {p_start:+.3g} ({times(p_start)}), source polarisation {target:g} ({times(target)}), {threshold}")
 rest = p_thermal if thermal else 0.0
-pumped = (-k * target + r1 * rest) / (k + r1) if k + r1 > 0 else p_start
-print(f"pumped level of p_z without the coil: {pumped:+.3f}; gain there {-rate * pumped:.1f} s^-1, loss R2 = {r2:g} s^-1")
+if loss + r1 > 0:
+    pumped = (-k * target + r1 * rest) / (loss + r1)
+    print(f"pumped level of p_z without the coil: {pumped:+.3f}; gain there {-rate * pumped:.1f} s^-1, loss R2 = {r2:g} s^-1")
+    if abs(pumped) > 1:
+        print("that level is beyond full polarisation: a constant supply is the right form only while the level stays in range")
+else:
+    pumped = -np.inf if k > 0 else p_start
+    print("without the coil nothing limits the level: a constant supply and no R1")
 if -rate * pumped > r2:
     pz_steady = -r2 / rate
-    pperp_steady = np.sqrt((k * (pz_steady + target) + r1 * (pz_steady - rest)) / rate)
+    pperp_steady = np.sqrt((k * target + loss * pz_steady + r1 * (pz_steady - rest)) / rate)
     print(f"above threshold: steady state p_z = {pz_steady:+.4f}, p_perp = {pperp_steady:.4f}")
-    swing = 2 * (rate * pperp_steady) ** 2 - ((k + r1) / 2) ** 2
+    swing = 2 * (rate * pperp_steady) ** 2 - ((loss + r1) / 2) ** 2
     ringing = f"rings with period {2 * np.pi / np.sqrt(swing):.2f} s" if swing > 0 else "without ringing"
-    print(f"it is approached at {(k + r1) / 2:.3g} s^-1, {ringing}")
+    approach = f"approached at {(loss + r1) / 2:.3g} s^-1" if loss + r1 > 0 else "not damped to first order (no R1 and no loss in the pump)"
+    print(f"it is {approach}, {ringing}")
 else:
     print("the pump does not reach the threshold: p_z goes to the pumped level (a start beyond the threshold still gives a burst)")
 peaks = np.flatnonzero((p_perp[1:-1] > p_perp[:-2]) & (p_perp[1:-1] >= p_perp[2:]) & (p_perp[1:-1] > 10 * seed)) + 1
 print(f"{peaks.size} bursts; at the end p_z = {p_z[-1]:+.4f}, p_perp = {p_perp[-1]:.4f}")
 t = np.arange(1, nsteps + 1) * dt
-show_spectrum([p_perp, p_z], t, invert=False, names=["p_perp", "p_z"], title=f"Pumped line: R1 = {r1:g}, R2 = {r2:g}, pump {k:g} towards {target:g}, 1/T_rd = {rate:g} s⁻¹", xlabel="time / s", ylabel="polarisation")
+show_spectrum([p_perp, p_z], t, invert=False, names=["p_perp", "p_z"], title=f"Pumped line: R1 = {r1:g}, R2 = {r2:g}, {pump} pump {k:g} towards {target:g}, 1/T_rd = {rate:g} s⁻¹", xlabel="time / s", ylabel="polarisation")
 </script>
 
 <script type="text/plain" class="example" id="ex-raser-two-mode" data-group="Nonlinear (spynach)" data-title="RASER: two lines on one coil (beta)">
