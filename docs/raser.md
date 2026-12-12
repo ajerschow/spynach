@@ -412,7 +412,112 @@ beat, stays near `R2 / (rate * weight)`, the threshold value of that line
 by itself, and well above `R2 / rate`, the value if the whole sample
 acted as one line: 15 Hz apart, the lines hardly help each other. All
 spins of the isotope share one gain and one phase; a gain per line is
-not available (see [Limits](#limits)).
+not available (see [Limits](#limits)). Lines that are pumped to different
+levels are lines of different weight, as in the next part.
+
+### Lines with their own inversion: amplitude and phase equations
+
+A two-mode RASER is often written for two lines that each have an
+inversion `d_i` of their own (a number of spins), pumped at the rate
+`Gamma` towards its own level `d_i0`, and a transverse amplitude
+`alpha_i = a_i exp(i phi_i)`. The coil feeds the sum of the two
+amplitudes back onto both lines with one coupling `beta`:
+
+```
+d alpha_i / dt = (i w_i - 1 / T2) alpha_i + beta d_i (alpha_1 + alpha_2)
+d d_i / dt     = Gamma (d_i0 - d_i) - d_i / T1 - 4 beta Re(conj(alpha_i) (alpha_1 + alpha_2))
+```
+
+Split into modulus and phase, these are equations for `a_i`, `phi_i` and
+`d_i` with terms in `cos(phi_2 - phi_1)` and `sin(phi_2 - phi_1)`; the
+group of Thomas Theis integrates them in that form. They are the
+ensemble of this section, with nothing left out:
+
+| Amplitude and phase equations | Here |
+| --- | --- |
+| pumped levels `d_10`, `d_20` | `weights` in the proportion `d_10 : d_20`; every line is pumped towards full inversion |
+| coupling `beta` | damping rate `beta (d_10 + d_20)` of the fully polarised sample |
+| `T1`, `T2`, `Gamma` | `R1 = 1 / T1`, `R2 = 1 / T2`, pump rate `k = Gamma` (the form `"state"`) |
+| inversion `d_i` | `-d_i0 p_z` of line `i`, with its polarisation `p_z` |
+| amplitude `alpha_i` | `d_i0 (p_x + i p_y) / 2` of line `i` |
+| threshold `1 / (beta T2)` | `R2 / (rate * weight)` of a line |
+
+Unequal pumped levels are unequal weights, and the lines may start
+differently: the ensemble state is the states of the lines one after the
+other, so it can be put together by hand in place of `stack`. The run
+below takes two lines 7.1 Hz apart, pumped to 1e17 and 2e17 spins, with
+`T1` = 15 s, `T2` = 0.8 s, `Gamma` = 1 s⁻¹ and `beta` = 6.4e-17 s⁻¹, from
+half the pumped inversion and a seed of 1e10 spins, and integrates the
+equations above next to it with a Runge-Kutta step of its own.
+
+```python
+T1, T2, Gamma, beta = 15.0, 0.8, 1.0, 6.4e-17
+pumped, start, seeds, phases = np.array([1e17, 2e17]), np.array([0.5e17, 1e17]), np.array([1e10, 1e10]), [np.pi / 2, np.pi / 3]
+omega = 2 * np.pi * np.array([3.55, -3.55])
+
+spin_system = proton(1 / T1, 1 / T2)
+unit = spynach.unit_state(spin_system)
+full, Lx, Ly = (2 * spynach.state(spin_system, name, "1H") for name in ("Lz", "Lx", "Ly"))  # polarisations
+L0 = 1j * (spynach.relaxation(spin_system) + spynach.pumping(spin_system, -full, Gamma))
+rd = spynach.radiation_damping(spin_system, L0, "1H", beta * pumped.sum() / 2, offsets=omega / (2 * np.pi), weights=pumped)
+rho = np.concatenate(
+    [unit - d / top * full + 2 * a / top * (np.cos(phi) * Lx + np.sin(phi) * Ly) for d, a, phi, top in zip(start, seeds, phases, pumped)]
+)
+dt, nsteps = 4e-3, 5000
+columns = [rd.columns(state) for state in evolve(spin_system, rd, rho, dt, nsteps)]
+share = lambda state: np.array([np.conj(state) @ c / np.vdot(state, state) for c in columns])  # per line, at every step
+alpha = pumped / 2 * (share(Lx) + 1j * share(Ly))
+inversion = -pumped * share(full).real
+
+
+def equations(y):
+    a, d = y[:2], y[2:].real
+    field = a.sum()
+    return np.concatenate([(1j * omega - 1 / T2) * a + beta * d * field, Gamma * (pumped - d) - d / T1 - 4 * beta * (np.conj(a) * field).real])
+
+
+y = np.concatenate([seeds * np.exp(1j * np.array(phases)), start]).astype(complex)
+reference = np.zeros((nsteps, 4), dtype=complex)
+h = dt / 4
+for n in range(nsteps):
+    for _ in range(4):
+        k1 = equations(y)
+        k2 = equations(y + h / 2 * k1)
+        k3 = equations(y + h / 2 * k2)
+        k4 = equations(y + h * k3)
+        y = y + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+    reference[n] = y
+
+threshold = 1 / (beta * T2)
+alone = np.sqrt((Gamma * (pumped - threshold) - threshold / T1) / (4 * beta))
+print(f"threshold inversion 1/(beta T2) = {threshold:.3g}; pumped levels without the coil {Gamma * pumped[0] / (Gamma + 1 / T1):.3g} and {Gamma * pumped[1] / (Gamma + 1 / T1):.3g}")
+print(f"amplitudes of the lines if each were alone: {alone[0]:.3g} and {alone[1]:.3g}")
+half = nsteps // 2
+print(f"mean over the second half: a = {np.abs(alpha[half:, 0]).mean():.3g} and {np.abs(alpha[half:, 1]).mean():.3g}, d = {inversion[half:, 0].mean():.3g} and {inversion[half:, 1].mean():.3g}")
+print(f"largest difference from the amplitude equations: {np.abs(alpha - reference[:, :2]).max() / np.abs(alpha).max():.1e} of the amplitude, {np.abs(inversion - reference[:, 2:].real).max() / pumped.max():.1e} of the inversion")
+```
+
+```python
+shown = slice(None, None, 5)  # every fifth step is enough for the figure
+plot_time_series(
+    (np.arange(1, nsteps + 1) * dt)[shown],
+    [np.abs(alpha[shown, 0]) / 1e16, np.abs(alpha[shown, 1]) / 1e16, inversion[shown, 0] / 1e16, inversion[shown, 1] / 1e16],
+    names=["a1", "a2", "d1", "d2"],
+    xlabel="time, s",
+    ylabel="1e16 spins",
+    title="Two lines with their own inversion: amplitudes and inversions",
+)
+```
+
+![Amplitudes and inversions of two lines on one coil](figures/raser-two-inversions.png)
+
+Both lines are several times above the threshold and both rase. After
+the first bursts each inversion is held at the threshold value, and the
+amplitudes settle near those the lines would have alone, with a ripple
+at the 7.1 Hz beat: at this separation the cross terms nearly average
+out. They stop doing so when `2 pi` times the separation falls below
+about `(a_1 / a_2 + a_2 / a_1) / T2`, here near 0.4 Hz: the phases then
+lock and the two lines emit as one.
 
 ## A pumped singlet
 
@@ -620,3 +725,9 @@ levels are polarisations (1 is the fully polarised sample), and its
 summary gives the start, the pump level and the threshold as multiples
 of the thermal polarisation ([`try.html#ex-raser`](https://ajerschow.github.io/spynach/try.html#ex-raser)),
 and shows the burst train next to the threshold and steady-state values.
+A second example runs the two lines with their own inversion, with the
+names and units of the amplitude and phase equations (`T1`, `T2`, the
+pump rate, `beta`, the pumped and initial inversions and the seeds as
+numbers of spins, the line separation), and draws the amplitudes, the
+inversions or the spectrum
+([`try.html#ex-raser-two-mode`](https://ajerschow.github.io/spynach/try.html#ex-raser-two-mode)).

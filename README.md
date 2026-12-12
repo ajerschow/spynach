@@ -177,7 +177,8 @@ Add-ons originating here, with no Spinach counterpart, each with an example in t
   per target state (Zeeman order, singlet order, any state) as a term of the relaxation superoperator; with
   `radiation_damping` a pumped line gives a train of bursts and a steady oscillation, checked against the pumped
   Bloch-Maxwell equations, and a pumped singlet rases through two-spin order ([docs/raser.md](docs/raser.md)),
-  also in the browser playground ([try.html#ex-raser](https://ajerschow.github.io/spynach/try.html#ex-raser)).
+  also in the browser playground ([try.html#ex-raser](https://ajerschow.github.io/spynach/try.html#ex-raser);
+  two lines on one coil: [try.html#ex-raser-two-mode](https://ajerschow.github.io/spynach/try.html#ex-raser-two-mode)).
 - **Interactive Plotly figures** from `spynach.plotting`, `plot_fid`,
   `plot_time_series` and `plot_trajan` with no Spinach equivalent, and
   `figure_png` for static copies.

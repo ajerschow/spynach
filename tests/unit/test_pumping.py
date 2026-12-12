@@ -222,6 +222,54 @@ def test_raser_of_an_isochromat_ensemble():
     assert np.hypot(m[:, 0], m[:, 1]).max() > 0.1  # it does rase
 
 
+def test_two_lines_with_their_own_inversion():
+    """Two lines with unequal pumped inversions and their own starts, as weights of one ensemble: the amplitude
+    equations d alpha_i/dt = (i w_i - 1/T2) alpha_i + beta d_i (alpha_1 + alpha_2) with
+    d d_i/dt = Gamma (d_i0 - d_i) - d_i/T1 - 4 beta Re(conj(alpha_i) (alpha_1 + alpha_2))."""
+    t1, t2, gamma, beta = 15.0, 0.8, 1.0, 6.4e-17
+    pumped, start, seeds, phases = np.array([1e17, 2e17]), np.array([0.5e17, 1e17]), np.array([2e14, 1e14]), [1.2, 0.4]
+    omega = 2 * np.pi * np.array([3.55, -3.55])
+    spin_system = one_spin(r1=1 / t1, r2=1 / t2)
+    full, lx, ly = (2 * spynach.state(spin_system, name, "1H") for name in ("Lz", "Lx", "Ly"))
+    L0 = 1j * (spynach.relaxation(spin_system) + pumping(spin_system, -full, gamma))
+    rd = spynach.radiation_damping(
+        spin_system, L0, "1H", beta * pumped.sum() / 2, offsets=omega / (2 * np.pi), weights=pumped
+    )
+    unit = unit_state(spin_system)
+    rho = np.concatenate(
+        [
+            unit - d / top * full + 2 * a / top * (np.cos(phi) * lx + np.sin(phi) * ly)
+            for d, a, phi, top in zip(start, seeds, phases, pumped)
+        ]
+    )
+    dt, nsteps = 2e-3, 2500
+    trajectory = propagate(spin_system, rd, rho, dt, nsteps, "RKMK4")
+
+    def along(state, columns):
+        return np.conj(state) @ columns / np.vdot(state, state)
+
+    columns = [rd.columns(r) for r in trajectory]
+    alpha = np.array([pumped / 2 * (along(lx, c) + 1j * along(ly, c)) for c in columns])
+    inversion = np.array([-pumped * along(full, c).real for c in columns])
+
+    def equations(_, y):
+        a, d = y[:2], y[2:].real
+        field = a.sum()
+        return np.concatenate(
+            [
+                (1j * omega - 1 / t2) * a + beta * d * field,
+                gamma * (pumped - d) - d / t1 - 4 * beta * (np.conj(a) * field).real,
+            ]
+        )
+
+    times = np.arange(1, nsteps + 1) * dt
+    y0 = np.concatenate([seeds * np.exp(1j * np.array(phases)), start]).astype(complex)
+    sol = solve_ivp(equations, (0, times[-1]), y0, t_eval=times, method="DOP853", rtol=1e-11, atol=1e3)
+    assert np.abs(alpha - sol.y[:2].T).max() < 1e-4 * np.abs(alpha).max()
+    assert np.abs(inversion - sol.y[2:].T.real).max() < 1e-4 * pumped.max()
+    assert np.abs(alpha).max(axis=0).min() > 1e16  # both lines rase
+
+
 def test_redfield_relaxation_under_radiation_damping():
     """A dipolar pair with Redfield relaxation: for a small tip from +z the transverse magnetisation of the tuned
     protons starts to decay at its Redfield rate plus the damping rate."""
