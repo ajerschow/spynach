@@ -173,6 +173,12 @@ Add-ons originating here, with no Spinach counterpart, each with an example in t
   demagnetising shift by sample shape, the CRAZED build-up against its Bessel closed form, multiple spin echoes
   under a read gradient ([docs/distant-dipolar-field.md](docs/distant-dipolar-field.md)), also in the browser
   playground ([try.html#ex-ddf-crazed](https://ajerschow.github.io/spynach/try.html#ex-ddf-crazed)).
+- **Coupled manifolds (beta)** (`spynach.coupled_manifolds`): several density matrices, each with its own Hamiltonian,
+  joined by jump operators that may be rectangular, for a spin system that changes its number of spins. Worked
+  example: radical-enhanced intersystem crossing in a chromophore with a stable radical, with the mixing of doublet
+  and quartet, the return to the ground state and the polarisation it leaves on the radical
+  ([docs/eisc.md](docs/eisc.md)), also in the browser playground
+  ([try.html#ex-eisc](https://ajerschow.github.io/spynach/try.html#ex-eisc)).
 - **RASER: continuous pumping (beta)** (`spynach.pumping`, `unit_state`): a continuous supply of spin order with a rate
   per target state (Zeeman order, singlet order, any state) as a term of the relaxation superoperator; with
   `radiation_damping` a pumped line gives a train of bursts and a steady oscillation, checked against the pumped

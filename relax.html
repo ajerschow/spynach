@@ -509,7 +509,7 @@ function setPhase(phase, message) {
 function bootWorker() {
   if (worker) worker.terminate();
   setPhase("loading", "Loading Pyodide…");
-  worker = new Worker("worker.js?v=5", { type: "module" });
+  worker = new Worker("worker.js?v=6", { type: "module" });
   worker.onmessage = onWorker;
   worker.onerror = (event) => setPhase("fatal", event.message || "The worker failed to start");
 }

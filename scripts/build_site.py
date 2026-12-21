@@ -72,6 +72,7 @@ GROUPS = {
         "radiation-damping",
         "distant-dipolar-field",
         "raser",
+        "eisc",
         "beyond-the-port",
     ],
     "spindynamica": [

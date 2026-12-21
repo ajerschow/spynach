@@ -900,6 +900,119 @@ show_spectrum(
 )
 </script>
 
+<script type="text/plain" class="example" id="ex-eisc" data-group="Spin chemistry (spynach)" data-title="Radical-enhanced intersystem crossing (beta)">
+import numpy as np
+import spynach
+
+# Radical-enhanced intersystem crossing: a chromophore (electrons 1 and 2) with a stable radical (electron 3).
+# One run from the light pulse to the ground state at one orientation; energies in GHz, times in ns.
+
+# --- Exchange and zero-field splitting ---
+J_TR = 2.0  # GUI: Exchange J_TR | GHz | Exchange of the radical with the chromophore triplet, -2 J_TR (S1 + S2).S3. It separates the triplet doublet D_T from the quartet Q by 3 J_TR; negative values put the quartet above | -10..10
+D = 1.2  # GUI: ZFS D | GHz | Zero-field splitting of the chromophore triplet. It mixes D_T with Q; the mixing is strong when 3 J_TR is not much larger than D | 0..5
+E = -0.15  # GUI: ZFS E | GHz | Rhombic part of the zero-field splitting | -1..1
+
+# --- Field ---
+B = 0.34  # GUI: Field | T | Magnetic field (0.34 T is X-band) | 0..1.5
+theta = 40.0  # GUI: Polar angle | degrees | Angle between the field and the z axis of the zero-field splitting | 0..180
+phi = 30.0  # GUI: Azimuth | degrees | Azimuth of the field in the frame of the zero-field splitting | 0..360
+
+# --- Rates ---
+mechanism = "radical-enhanced"  # GUI: Crossing | - | Radical-enhanced: the exchange difference takes the singlet doublet D_S to the triplet doublet D_T, never to Q. Spin-orbit: the ordinary crossing, which fills the zero-field states x, y, z as 0.3 : 0.7 : 0 and ignores the radical | radical-enhanced, spin-orbit
+tau_cross = 0.045  # GUI: Crossing time | ns | Time of the intersystem crossing (45 ps for TEMPO-PDI in toluene) | 0.001..10
+tau_s1 = 4.5  # GUI: S1 lifetime | ns | Lifetime of the excited singlet without the crossing; it competes with the crossing | 0.1..100
+tau_return = 10.0  # GUI: Return time of D_T | ns | Time in which the triplet doublet returns to the ground state. The quartet cannot return by itself: it lives as long as its doublet admixture lets it | 0.1..1000
+
+# --- Plot ---
+show = "populations"  # GUI: Plot | - | Populations of D_S, D_T, Q and the ground state against time; the spin polarisation of the radical; the levels of the triplet manifold against J_TR; or the same levels against the field | populations, polarisation, levels against J_TR, levels against field
+
+MUB = 13.99624493  # Bohr magneton / h, GHz per T
+G_CHROM, G_RAD = 2.0033, (2.0093, 2.0068, 2.0021)
+angles = [0.0, np.radians(theta), np.radians(phi)]
+
+
+def hamiltonian_ghz(isotopes, field, zeeman, scalar, matrix):
+    spin_system = spynach.create({"isotopes": isotopes, "magnet": field}, {"zeeman": {"matrix": zeeman}, "coupling": {"scalar": scalar, "matrix": matrix}})
+    spin_system = spynach.assume(spynach.basis(spin_system, {"formalism": "zeeman-hilb", "approximation": "none"}), "labframe")
+    H, Q = spynach.hamiltonian(spin_system, aniso=True)
+    H = H + spynach.orientation(Q, angles)
+    return spin_system, np.asarray(H.toarray() if hasattr(H, "toarray") else H) / (2e9 * np.pi)
+
+
+def excited(field, J, zfs=(D, E), g_rad=G_RAD):
+    # exchange -2 J S.S is the scalar coupling -2 J; the ZFS of the triplet is the tensor 2 D between electrons 1 and 2
+    tensor = 2e9 * np.diag([-zfs[0] / 3 + zfs[1], -zfs[0] / 3 - zfs[1], 2 * zfs[0] / 3])
+    scalar = [[0.0, 0.0, -2e9 * J], [0.0, 0.0, -2e9 * J], [0.0, 0.0, 0.0]]
+    zeeman = [np.eye(3) * G_CHROM, np.eye(3) * G_CHROM, np.diag(g_rad)]
+    return hamiltonian_ghz(["E", "E", "E"], field, zeeman, scalar, [[None, tensor, None], [None, None, None], [None, None, None]])
+
+
+spin_system, H_e = excited(B, J_TR)
+H_g = hamiltonian_ghz(["E"], B, [np.diag(G_RAD)], [[0.0]], [[None]])[1]
+
+# States: the chromophore pair (S, T+, T0, T-) times the radical, and the coupled states D_S, D_T, Q
+a, b = np.array([1, 0], dtype=complex), np.array([0, 1], dtype=complex)
+pair = {"S": (np.kron(a, b) - np.kron(b, a)) / np.sqrt(2), "T+": np.kron(a, a), "T0": (np.kron(a, b) + np.kron(b, a)) / np.sqrt(2), "T-": np.kron(b, b)}
+ket = lambda p, r: np.kron(pair[p], r)
+c2, c1 = np.sqrt(2 / 3), np.sqrt(1 / 3)
+doublet_s = [ket("S", a), ket("S", b)]
+doublet_t = [c2 * ket("T+", b) - c1 * ket("T0", a), c1 * ket("T0", b) - c2 * ket("T-", a)]
+quartet = [ket("T+", a), c1 * ket("T+", b) + c2 * ket("T0", a), c2 * ket("T0", b) + c1 * ket("T-", a), ket("T-", b)]
+projector = lambda kets: sum(np.outer(k, k.conj()) for k in kets)
+P_DS, P_DT, P_Q = projector(doublet_s), projector(doublet_t), projector(quartet)
+U = np.column_stack(doublet_t + quartet)  # the triplet manifold
+
+# Jump operators: K rho K+ arrives, and the states under K+ K leave at that rate
+dense = lambda M: np.asarray(M.toarray() if hasattr(M, "toarray") else M, dtype=complex)
+S = [[dense(spynach.operator(spin_system, label, k)) for label in ("Lx", "Ly", "Lz")] for k in range(3)]
+difference = sum((S[0][i] - S[1][i]) @ S[2][i] for i in range(3))  # (S1 - S2).S3, the operator of the exchange difference
+hand_over = np.kron(pair["S"].conj().reshape(1, 4), np.eye(2))  # 2 x 8: removes the pair singlet, keeps the radical spin
+if mechanism == "radical-enhanced":
+    crossing = [np.sqrt(1 / tau_cross) * 2 / np.sqrt(3) * (P_DT + P_Q) @ difference @ P_DS]
+else:
+    # the zero-field states T_z, T_y, T_x at this orientation: eigenstates of a reference ZFS, in the order of their energies
+    pair_basis = np.column_stack(list(pair.values()))
+    lift = np.kron(pair_basis, np.eye(2))
+    triplet = (lift.conj().T @ excited(0.0, 0.0, zfs=(1.2, -0.15))[1] @ lift)[2:, 2:].reshape(3, 2, 3, 2)[:, 0, :, 0]
+    zero_field = pair_basis[:, 1:] @ np.linalg.eigh(triplet)[1]
+    crossing = [np.sqrt(p / tau_cross) * np.kron(np.outer(zero_field[:, k], pair["S"].conj()), np.eye(2)) for k, p in enumerate((0.0, 0.7, 0.3)) if p > 0]
+jumps = [("excited", "excited", K) for K in crossing]
+jumps += [("excited", "ground", np.sqrt(1 / tau_s1) * hand_over)]  # S1 decays without a crossing
+jumps += [("excited", "ground", np.sqrt(1 / tau_return) * 2 / np.sqrt(3) * hand_over @ difference @ (P_DT + P_Q))]  # only D_T returns
+
+# Two density matrices, the excited molecule (8 x 8) and the ground state (2 x 2), with the jumps between them
+molecule = spynach.coupled_manifolds({"excited": 2 * np.pi * H_e, "ground": 2 * np.pi * H_g}, jumps)
+start = {"excited": P_DS / 2}  # right after the light pulse: S1, the radical unpolarised
+times = np.geomspace(1e-3, 1e5, 400)
+rho = molecule.evolve(start, times)
+expectation = lambda op, matrices: np.array([np.trace(op @ r).real for r in matrices])
+populations = {"D_S": expectation(P_DS, rho["excited"]), "D_T": expectation(P_DT, rho["excited"]), "Q": expectation(P_Q, rho["excited"]), "ground": molecule.population(rho)["ground"]}
+sz_ground = expectation(np.diag([0.5, -0.5]), rho["ground"])
+sz_excited = expectation(S[2][2], rho["excited"])
+
+rates = -np.linalg.eigvals(molecule.generator[:64, :64]).real
+trapped = int((rates < 1e-12).sum())  # states of the excited molecule that never decay
+lifetime = f"slowest decay of the excited molecule {1 / np.sort(rates[rates > 1e-12])[0]:.4g} ns" if not trapped else "part of the excited molecule never decays (no mixing of Q with D_T)"
+peak = int(np.argmax(np.abs(sz_ground)))
+final = np.trace(np.diag([0.5, -0.5]) @ molecule.evolve(start, [1e9])["ground"][0]).real
+print(f"D_T - Q gap 3 J_TR = {3 * J_TR:g} GHz against D = {D:g} GHz; Zeeman energy {G_CHROM * MUB * B:.3g} GHz")
+print(f"{mechanism} crossing in {tau_cross:g} ns against {tau_s1:g} ns: triplet yield {tau_s1 / (tau_s1 + tau_cross):.3f}")
+print(f"largest quartet population {max(populations['Q'].max(), 0):.4f}; {lifetime} (D_T alone: {tau_return:g} ns)")
+print(f"<S_z> of the radical in the ground state: largest {sz_ground[peak]:+.5f} at {times[peak]:.3g} ns, at the end {final:+.5f} (fully polarised: ±0.5)")
+
+title = f"{mechanism} crossing, J_TR = {J_TR:g} GHz, D = {D:g} GHz, {B:g} T"
+if show == "populations":
+    show_spectrum(list(populations.values()), np.log10(times), invert=False, names=list(populations), title=title, xlabel="log10(time / ns)", ylabel="population")
+elif show == "polarisation":
+    show_spectrum([sz_ground, sz_excited], np.log10(times), invert=False, names=["radical in the ground state", "radical in the excited molecule"], title=title, xlabel="log10(time / ns)", ylabel="<S_z>")
+else:
+    against_J = show == "levels against J_TR"
+    axis = np.linspace(0.0, max(2.5, abs(J_TR)), 81) if against_J else np.linspace(0.0, max(0.4, B), 81)
+    levels = np.array([np.linalg.eigvalsh(U.conj().T @ (excited(B, x)[1] if against_J else excited(x, J_TR)[1]) @ U) for x in axis])
+    names = [f"level {k + 1}" for k in range(6)]
+    show_spectrum(list(levels.T), axis, invert=False, names=names, title="Levels of the triplet manifold (D_T and Q)", xlabel="J_TR / GHz" if against_J else "field / T", ylabel="energy / GHz")
+</script>
+
 <script type="text/plain" class="example" id="ex-epr-pepper" data-group="EPR (EasySpyn)" data-title="Nitroxide powder spectrum (pepper)">
 import numpy as np
 import easyspyn as es
@@ -3138,7 +3251,7 @@ function bootWorker() {
   if (worker) worker.terminate();
   stopClock();
   setPhase("loading", "Loading Pyodide…");
-  worker = new Worker("worker.js?v=5", { type: "module" });
+  worker = new Worker("worker.js?v=6", { type: "module" });
   worker.onmessage = onWorker;
   worker.onerror = (event) => {
     setPhase("fatal", "The worker failed to start");
