@@ -9,6 +9,7 @@ from spynach.ddf import ddf_time, dipolar_field
 from spynach.filters import coherence, correlation, decouple, homospoil
 from spynach.hamiltonian import frqoffset, hamiltonian, orientation
 from spynach.kinetics import equilibrate, kinetics
+from spynach.manifolds import CoupledManifolds, coupled_manifolds
 from spynach.operators import operator
 from spynach.pathways import relaxation_pathways
 from spynach.probe import line_weights, radiation_damping, rd_phase, rd_rate
@@ -24,6 +25,7 @@ from spynach.utilities import hdot
 
 __all__ = [
     "Chemistry",
+    "CoupledManifolds",
     "SpinSystem",
     "acquire",
     "apodisation",
@@ -32,6 +34,7 @@ __all__ = [
     "coherence",
     "correlation",
     "cosy",
+    "coupled_manifolds",
     "create",
     "crystal",
     "ddf_time",

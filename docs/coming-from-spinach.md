@@ -572,7 +572,9 @@ surviving pathway (`spynach.program`), radiation
 damping of spin systems and isochromat ensembles (`radiation_damping`, on
 top of the ported `iserstep`), the distant dipolar field on the
 Fourier-mode lattice (`dipolar_field`, [guide](distant-dipolar-field.md)), continuous pumping of chosen states
-and with it the RASER (`pumping`, beta, [guide](raser.md)), the relaxation pathway analysis, the
+and with it the RASER (`pumping`, beta, [guide](raser.md)), several density matrices joined by jump operators
+(`coupled_manifolds`, beta, for spin systems that change their number of spins: [guide](eisc.md); Spinach's
+`chem` kinetics, which Spynach ports, join species of equal size), the relaxation pathway analysis, the
 interactive figures and `figure_png`, `compare` and the parity page, and
 the executable documentation.
 

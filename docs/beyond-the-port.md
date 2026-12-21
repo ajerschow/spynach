@@ -21,6 +21,7 @@ notebook is [`notebooks/beyond-the-port.ipynb`](notebooks/beyond-the-port.ipynb)
 9. [Radiation damping](#radiation-damping)
 11. [The distant dipolar field](#the-distant-dipolar-field)
 12. [RASER: continuous pumping (beta)](#raser-continuous-pumping-beta)
+13. [Coupled manifolds (beta)](#coupled-manifolds-beta)
 
 ## Coherence transfer pathway selection: `ctps`
 
@@ -403,6 +404,48 @@ coil, a pumped singlet in a weakly coupled pair (which rases through
 two-spin order) and the chirp that the distant dipolar field adds. The
 pumped line runs in the browser playground
 ([`try.html#ex-raser`](https://ajerschow.github.io/spynach/try.html#ex-raser)).
+
+## Coupled manifolds (beta)
+
+A Spinach spin system is one set of spins with one density matrix. A
+molecule that changes its number of unpaired electrons, or a reaction
+that removes a spin, is several: a direct sum of *manifolds*, each with
+its own Hamiltonian, and transitions between them.
+`spynach.coupled_manifolds` takes the Hilbert-space Hamiltonian of each
+manifold and a list of jumps `(source, target, K)`; the jump operator `K`
+maps the states of the source onto those of the target (rectangular when
+the two differ in size), the target gains `K ρ K†` and the source loses
+`½ {K†K, ρ}`. A jump inside one manifold is an ordinary Lindblad term.
+The total population is conserved by construction.
+
+Two excited levels, 1 GHz apart, that both decay in 2 ns to a ground
+state of one level (frequencies in GHz, times in ns: any consistent set
+of units works):
+
+```python
+import numpy as np
+
+import spynach
+
+k = 0.5  # ns^-1
+decay = [("excited", "ground", np.sqrt(k) * np.array([[1.0, 0.0]])), ("excited", "ground", np.sqrt(k) * np.array([[0.0, 1.0]]))]
+levels = spynach.coupled_manifolds({"excited": 2 * np.pi * np.diag([0.5, -0.5]), "ground": np.zeros((1, 1))}, decay)
+times = np.array([0.0, 0.25, 0.5, 2.0, 10.0])
+rho = levels.evolve({"excited": np.full((2, 2), 0.5)}, times)  # a superposition of the two excited levels
+levels.check(rho)  # traces add up to one, Hermitian, nothing negative
+print("excited:", np.round(levels.population(rho)["excited"], 4), " exp(-k t):", np.round(np.exp(-k * times), 4))
+print("ground: ", np.round(levels.population(rho)["ground"], 4))
+print("coherence of the excited levels:", np.round(rho["excited"][:, 0, 1], 4))
+```
+
+`evolve` returns the density matrices of every manifold at the given
+times, `population` their traces, and `generator` is the matrix itself.
+The matrices are dense: this is for a few spins per manifold. Chemical
+exchange between species of equal size is the `chem` field of `create`.
+The guide [Radical-enhanced intersystem crossing (beta)](eisc.md) uses it
+for a chromophore with a radical, three electrons while excited and one
+in the ground state, also in the browser playground
+([`try.html#ex-eisc`](https://ajerschow.github.io/spynach/try.html#ex-eisc)).
 
 ## Pulse programs, gradients, phase cycling (beta)
 

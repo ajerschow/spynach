@@ -19,6 +19,7 @@ const SOURCE = [
   "src/spynach/isotopes.py",
   "src/spynach/kernels.py",
   "src/spynach/kinetics.py",
+  "src/spynach/manifolds.py",
   "src/spynach/molecules.py",
   "src/spynach/operators.py",
   "src/spynach/oracle/__init__.py",
