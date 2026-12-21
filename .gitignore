@@ -9,7 +9,6 @@ playground/*
 !playground/README.md
 .venv-mac/
 .DS_Store
-spinach-publications/
 examples/**/out/
 # comparison runs: reports, timings, profiles, provenance, PNG figures and console
 # logs are versioned; the data dumps and interactive figures are not
@@ -18,10 +17,8 @@ comparison/runs/**/data.npz
 comparison/runs/**/figure_*.html
 comparison/runs/*-quick*/
 build/
-coherence-pathway-selection-publications/
-easyspin-publications/
 # built distributions
 dist/
 
-# Study material for spyndynamica.relaxation (paper and notebooks of other authors, not redistributed)
-relaxation-engine-background-materials-examples/
+# Publications and study material of other authors, one subfolder per topic (not redistributed)
+background-materials/

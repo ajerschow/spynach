@@ -1,6 +1,6 @@
 # Design notes: the Liouville-space kernel (`sphten-liouv`)
 
-Written 2026-10-11 from the Spinach publications in `spinach-publications/`
+Written 2026-10-11 from the Spinach publications in `background-materials/spinach/`
 (local folder, not in git; index in `Spinach_papers_index.md`) and from the
 Spinach 2.13 source at `/spinach`. These notes record *why* the kernel is
 built the way it is, how the design changed over the years, and which
