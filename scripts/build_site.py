@@ -73,6 +73,7 @@ GROUPS = {
         "distant-dipolar-field",
         "raser",
         "eisc",
+        "radical-pair",
         "beyond-the-port",
     ],
     "spindynamica": [

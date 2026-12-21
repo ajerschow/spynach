@@ -1013,6 +1013,142 @@ else:
     show_spectrum(list(levels.T), axis, invert=False, names=names, title="Levels of the triplet manifold (D_T and Q)", xlabel="J_TR / GHz" if against_J else "field / T", ylabel="energy / GHz")
 </script>
 
+<script type="text/plain" class="example" id="ex-radical-pair" data-group="Spin chemistry (spynach)" data-title="Radical pair mechanism (beta)">
+import numpy as np
+import scipy.linalg as sla
+import spynach
+
+# The radical pair mechanism: two radicals made together with their electron spins in a singlet (or triplet) state.
+# Radical A has one nucleus of spin 1/2, radical B has none. Singlet pairs give one product, triplet pairs another;
+# the yield depends on the field. Couplings and fields in mT (1 mT is 28.025 MHz for an electron), times in us.
+
+# --- Couplings ---
+a_iso = 0.5  # GUI: Hyperfine coupling | mT | Isotropic hyperfine coupling of the nucleus on radical A (0.5 mT is 14 MHz). It turns singlet pairs into triplet pairs and back | 0..2
+T_ax = 0.0  # GUI: Axial hyperfine part | mT | Anisotropic part of the hyperfine tensor, principal values a - T, a - T, a + 2T. Without it the yield does not depend on the direction of the field; try 0.3 | -1..1
+J = 0.0  # GUI: Exchange J | mT | Exchange coupling of the two electrons, -2 J S_A.S_B: it separates singlet and triplet by 2J and holds the pair in its starting state, except near a field of twice its size | -5..5
+
+# --- Static field ---
+B0 = 0.05  # GUI: Field | mT | Static magnetic field (the field of the Earth is 0.05 mT) | 0..30
+theta = 0.0  # GUI: Field direction | degrees | Angle between the field and the axis of the hyperfine tensor | 0..180
+
+# --- Reaction and relaxation ---
+lifetime = 1.0  # GUI: Lifetime of singlet pairs | us | Inverse rate constant 1/k_S of the reaction of singlet pairs | 0.01..20
+ratio = 1.0  # GUI: Ratio k_T / k_S | - | Rate constant of the reaction of triplet pairs in units of that of singlet pairs | 0.01..10
+k_STD = 0.0  # GUI: Dephasing rate | 1/us | Decay rate of the coherence between singlet and triplet (relaxation by a fluctuating exchange coupling) | 0..1000
+born = "singlet"  # GUI: Pair is born as | - | Spin state of the two electrons when the pair is made; the nucleus is unpolarised | singlet, triplet
+
+# --- Radiofrequency field ---
+B1 = 5.0  # GUI: Radiofrequency field | uT | Amplitude of the oscillating field (plot "yield against radiofrequency" and the last line of the summary) | 0..50
+rf_angle = 90.0  # GUI: Radiofrequency direction | degrees | Angle between the oscillating field and the static field | 0..180
+
+# --- Plot ---
+show = "beats"  # GUI: Plot | - | Singlet probability and products against time; the singlet yield against the strength of the field; against its direction; or against the frequency of the oscillating field | beats, yield against field strength, yield against field direction, yield against radiofrequency
+
+GAMMA = 28.02495  # MHz per mT
+k_S, k_T = 1 / lifetime, ratio / lifetime
+dense = lambda M: np.asarray(M.toarray() if hasattr(M, "toarray") else M, dtype=complex)
+
+
+def pair(field, angle):
+    # exchange -2 J S.S is the scalar coupling -2 J; the molecule is turned, the field stays along z
+    hyperfine = 1e6 * GAMMA * (a_iso * np.eye(3) + T_ax * np.diag([-1.0, -1.0, 2.0]))
+    inter = {"zeeman": {"matrix": [np.eye(3) * 2.0023193, np.eye(3) * 2.0023193, np.zeros((3, 3))]}, "coupling": {"scalar": [[0.0, -2e6 * GAMMA * J, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]], "matrix": [[None, None, hyperfine], [None, None, None], [None, None, None]]}}
+    spin_system = spynach.create({"isotopes": ["E", "E", "1H"], "magnet": 1e-3 * field}, inter)
+    spin_system = spynach.assume(spynach.basis(spin_system, {"formalism": "zeeman-hilb", "approximation": "none"}), "labframe")
+    H, Q = spynach.hamiltonian(spin_system, aniso=True)
+    H = H + spynach.orientation(Q, [0.0, np.radians(angle), 0.0])
+    return spin_system, dense(H) * 1e-6  # rad/us
+
+
+# Singlet and triplet states of the two electrons, times the nucleus
+up, down = np.array([1.0, 0.0]), np.array([0.0, 1.0])
+electrons = {"S": (np.kron(up, down) - np.kron(down, up)) / np.sqrt(2), "T+": np.kron(up, up), "T0": (np.kron(up, down) + np.kron(down, up)) / np.sqrt(2), "T-": np.kron(down, down)}
+bra = {name: np.kron(v[None, :], np.eye(2)) for name, v in electrons.items()}  # 2 x 8: <state| times the nucleus
+P_S = bra["S"].T @ bra["S"]
+P_T = np.eye(8) - P_S
+start = P_S / 2 if born == "singlet" else P_T / 6
+
+# The pair and its two products: three density matrices. A reaction is a jump operator from the pair to a product
+jumps = [("pair", "singlet product", np.sqrt(k_S) * bra["S"])]
+jumps += [("pair", "triplet product", np.sqrt(k_T) * bra[name]) for name in ("T+", "T0", "T-")]
+if k_STD:
+    jumps.append(("pair", "pair", np.sqrt(k_STD / 2) * (P_S - P_T)))  # singlet-triplet dephasing
+nucleus = np.zeros((2, 2))
+reaction = lambda H: spynach.coupled_manifolds({"pair": H, "singlet product": nucleus, "triplet product": nucleus}, jumps)
+
+
+def singlet_yield(H=None, lived=None):
+    # the products at infinite time: one linear solve with the pair block of the generator
+    model = reaction(H if H is not None else H_here)
+    G = model.generator
+    if lived is None:
+        lived = -np.linalg.solve(G[:64, :64], model.stack({"pair": start})[:64])  # time integral of the pair
+    return np.trace(model.split(np.concatenate([np.zeros(64), G[64:, :64] @ lived]))["singlet product"]).real
+
+
+spin_system, H_here = pair(B0, theta)
+H_none = pair(0.0, theta)[1]
+zeeman = pair(1.0, theta)[1] - H_none  # the Hamiltonian is linear in the field
+S = [[dense(spynach.operator(spin_system, label, k)) for label in ("Lx", "Ly", "Lz")] for k in range(2)]
+V = 2 * np.pi * GAMMA * 1e-3 * B1 * sum(np.sin(np.radians(rf_angle)) * S[k][0] + np.cos(np.radians(rf_angle)) * S[k][2] for k in range(2))
+
+
+def radiofrequency_yield(frequency, slices=24):
+    # H_here + V cos(2 pi f t): constant slices, one period as a matrix, all periods as a geometric series,
+    # averaged over the time in the cycle at which the pair is born
+    L0 = reaction(H_here).generator[:64, :64]
+    L1 = reaction(H_here + V).generator[:64, :64] - L0
+    one, step, done = np.eye(64), 1 / (frequency * slices), {}
+    for j in range(slices):
+        c = round(np.cos(2 * np.pi * (j + 0.5) / slices), 12)
+        if c not in done:
+            E = sla.expm((L0 + c * L1) * step)
+            done[c] = (E, np.linalg.solve(L0 + c * L1, E - one))
+    parts = [done[round(np.cos(2 * np.pi * (j + 0.5) / slices), 12)] for j in range(slices)]
+    period, within = one, np.zeros_like(one)
+    for E, I in parts:
+        within, period = within + I @ period, E @ period
+    lived = within @ np.linalg.inv(one - period)
+    mean = lived / slices
+    for E, I in parts[:0:-1]:
+        lived = I + lived @ E
+        mean = mean + lived / slices
+    return singlet_yield(lived=mean @ reaction(H_here).stack({"pair": start})[:64])
+
+
+here, none, strong = singlet_yield(), singlet_yield(H_none), singlet_yield(H_none + 30.0 * zeeman)
+angles = np.linspace(0.0, 180.0, 37)
+direction = np.array([singlet_yield(pair(B0, x)[1]) for x in angles])
+larmor = GAMMA * B0
+print(f"{born}-born pair, singlet pairs react in {lifetime:g} us, triplet pairs in {lifetime / ratio:g} us")
+print(f"singlet yield: {here:.4f} at {B0:g} mT, {none:.4f} without field, {strong:.4f} at 30 mT")
+if T_ax:
+    print(f"against the direction of the field at {B0:g} mT: {direction.min():.4f} to {direction.max():.4f}, anisotropy {np.ptp(direction):.4f}")
+else:
+    print("the hyperfine coupling is isotropic: the yield does not depend on the direction of the field (set the axial part)")
+if B1 > 0 and B0 > 0:
+    on_resonance = radiofrequency_yield(larmor)
+    print(f"with {B1:g} uT at the Larmor frequency {larmor:.4g} MHz: {on_resonance:.4f} (change {on_resonance - here:+.4f})")
+
+title = f"a = {a_iso:g} mT, T = {T_ax:g} mT, J = {J:g} mT, lifetime {lifetime:g} us"
+if show == "beats":
+    times = np.linspace(0.0, min(3 * lifetime, 1.5), 601)
+    free = spynach.coupled_manifolds({"pair": H_here}).evolve({"pair": start}, times)["pair"]
+    products = reaction(H_here).population(reaction(H_here).evolve({"pair": start}, times))
+    traces = [np.einsum("ij,tji->t", P_S, free).real, products["singlet product"], products["triplet product"]]
+    show_spectrum(traces, times, invert=False, names=["singlet probability without reaction", "singlet product", "triplet product"], title=f"{title}, {B0:g} mT", xlabel="time / us", ylabel="probability")
+elif show == "yield against field strength":
+    fields = np.logspace(-3, np.log10(30.0), 81)
+    curve = [singlet_yield(H_none + x * zeeman) for x in fields]
+    show_spectrum([np.array(curve), np.full(81, none)], np.log10(fields), invert=False, names=["singlet yield", "without field"], title=title, xlabel="log10(field / mT)", ylabel="singlet yield")
+elif show == "yield against field direction":
+    show_spectrum([direction], angles, invert=False, names=["singlet yield"], title=f"{title}, {B0:g} mT", xlabel="angle between the field and the hyperfine axis / degrees", ylabel="singlet yield")
+else:
+    frequencies = max(larmor, 0.5) * np.linspace(0.2, 2.5, 47)
+    curve = [radiofrequency_yield(f) for f in frequencies]
+    show_spectrum([np.array(curve), np.full(47, here)], frequencies, invert=False, names=[f"with {B1:g} uT", "no radiofrequency field"], title=f"{title}, {B0:g} mT", xlabel="frequency / MHz", ylabel="singlet yield")
+</script>
+
 <script type="text/plain" class="example" id="ex-epr-pepper" data-group="EPR (EasySpyn)" data-title="Nitroxide powder spectrum (pepper)">
 import numpy as np
 import easyspyn as es

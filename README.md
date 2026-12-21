@@ -178,7 +178,11 @@ Add-ons originating here, with no Spinach counterpart, each with an example in t
   example: radical-enhanced intersystem crossing in a chromophore with a stable radical, with the mixing of doublet
   and quartet, the return to the ground state and the polarisation it leaves on the radical
   ([docs/eisc.md](docs/eisc.md)), also in the browser playground
-  ([try.html#ex-eisc](https://ajerschow.github.io/spynach/try.html#ex-eisc)).
+  ([try.html#ex-eisc](https://ajerschow.github.io/spynach/try.html#ex-eisc)). A second worked example is the
+  radical pair mechanism: singlet–triplet beats, the reaction yield against the strength and the direction of the
+  field, and under a radiofrequency field, checked against RadicalPy
+  ([docs/radical-pair.md](docs/radical-pair.md),
+  [try.html#ex-radical-pair](https://ajerschow.github.io/spynach/try.html#ex-radical-pair)).
 - **RASER: continuous pumping (beta)** (`spynach.pumping`, `unit_state`): a continuous supply of spin order with a rate
   per target state (Zeeman order, singlet order, any state) as a term of the relaxation superoperator; with
   `radiation_damping` a pumped line gives a train of bursts and a steady oscillation, checked against the pumped

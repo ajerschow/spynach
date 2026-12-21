@@ -574,7 +574,9 @@ top of the ported `iserstep`), the distant dipolar field on the
 Fourier-mode lattice (`dipolar_field`, [guide](distant-dipolar-field.md)), continuous pumping of chosen states
 and with it the RASER (`pumping`, beta, [guide](raser.md)), several density matrices joined by jump operators
 (`coupled_manifolds`, beta, for spin systems that change their number of spins: [guide](eisc.md); Spinach's
-`chem` kinetics, which Spynach ports, join species of equal size), the relaxation pathway analysis, the
+`chem` kinetics, which Spynach ports, join species of equal size; the [radical pair guide](radical-pair.md)
+uses it for spin-selective recombination, where Spinach has the `rp_*` kinetics and the `rydmr` experiments,
+which are not ported), the relaxation pathway analysis, the
 interactive figures and `figure_png`, `compare` and the parity page, and
 the executable documentation.
 
