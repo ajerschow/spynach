@@ -2,565 +2,565 @@
   "by_total": [
     {
       "function": "run (li_exchange_equilibrium_spynach.py:17)",
-      "file": "/workspace/comparison/cases/li_exchange_equilibrium/li_exchange_equilibrium_spynach.py",
+      "file": "/Users/alexej/Documents/PROG/spynach/comparison/cases/li_exchange_equilibrium/li_exchange_equilibrium_spynach.py",
       "calls": 1,
-      "total_s": 0.5920749270000001,
-      "self_s": 3.5415e-05
+      "total_s": 0.5670357500000001,
+      "self_s": 3.0875000000000005e-05
     },
     {
-      "function": "simulate (li_exchange_equilibrium.py:58)",
-      "file": "/workspace/examples/user_ml/li_exchange_equilibrium.py",
+      "function": "simulate (li_exchange_equilibrium.py:59)",
+      "file": "/Users/alexej/Documents/PROG/spynach/examples/user_ml/li_exchange_equilibrium.py",
       "calls": 1,
-      "total_s": 0.34454004600000004,
-      "self_s": 0.0018802030000000002
+      "total_s": 0.43437733300000003,
+      "self_s": 0.004957749
     },
     {
-      "function": "plot (li_exchange_equilibrium.py:147)",
-      "file": "/workspace/examples/user_ml/li_exchange_equilibrium.py",
-      "calls": 1,
-      "total_s": 0.24744738200000002,
-      "self_s": 2.1416000000000003e-05
-    },
-    {
-      "function": "plot_time_series (plotting.py:486)",
-      "file": "/workspace/src/spynach/plotting.py",
-      "calls": 4,
-      "total_s": 0.24651446600000002,
-      "self_s": 9.716500000000001e-05
-    },
-    {
-      "function": "_figure (plotting.py:440)",
-      "file": "/workspace/src/spynach/plotting.py",
-      "calls": 4,
-      "total_s": 0.20339256500000003,
-      "self_s": 5.3161e-05
-    },
-    {
-      "function": "evolution (propagation.py:208)",
-      "file": "/workspace/src/spynach/propagation.py",
+      "function": "evolution (propagation.py:488)",
+      "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/propagation.py",
       "calls": 2,
-      "total_s": 0.18836216800000002,
-      "self_s": 0.16572866
+      "total_s": 0.322168084,
+      "self_s": 0.009539790000000001
+    },
+    {
+      "function": "_evolve_trajectory (propagation.py:671)",
+      "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/propagation.py",
+      "calls": 1,
+      "total_s": 0.299003833,
+      "self_s": 0.07021904500000001
+    },
+    {
+      "function": "matmul (utilities.py:84)",
+      "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/utilities.py",
+      "calls": 200020,
+      "total_s": 0.22783612,
+      "self_s": 0.145905434
+    },
+    {
+      "function": "plot (li_exchange_equilibrium.py:173)",
+      "file": "/Users/alexej/Documents/PROG/spynach/examples/user_ml/li_exchange_equilibrium.py",
+      "calls": 1,
+      "total_s": 0.132541292,
+      "self_s": 1.3456000000000001e-05
+    },
+    {
+      "function": "plot_time_series (plotting.py:624)",
+      "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/plotting.py",
+      "calls": 4,
+      "total_s": 0.13246037700000002,
+      "self_s": 6.7296e-05
     },
     {
       "function": "update (basedatatypes.py:5078)",
-      "file": "/workspace/.venv/lib/python3.11/site-packages/plotly/basedatatypes.py",
+      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/plotly/basedatatypes.py",
       "calls": 16,
-      "total_s": 0.12447646200000001,
-      "self_s": 5.7417e-05
+      "total_s": 0.113040999,
+      "self_s": 3.6789e-05
+    },
+    {
+      "function": "_figure (plotting.py:544)",
+      "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/plotting.py",
+      "calls": 4,
+      "total_s": 0.10760829200000001,
+      "self_s": 4.4252e-05
     },
     {
       "function": "update_layout (_figure.py:191)",
-      "file": "/workspace/.venv/lib/python3.11/site-packages/plotly/graph_objs/_figure.py",
+      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/plotly/graph_objs/_figure.py",
       "calls": 8,
-      "total_s": 0.11531872400000001,
-      "self_s": 1.3334000000000001e-05
+      "total_s": 0.10374483400000001,
+      "self_s": 1.2625e-05
     },
     {
       "function": "update_layout (basedatatypes.py:1391)",
-      "file": "/workspace/.venv/lib/python3.11/site-packages/plotly/basedatatypes.py",
+      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/plotly/basedatatypes.py",
       "calls": 8,
-      "total_s": 0.11530539000000001,
-      "self_s": 2.3707000000000002e-05
+      "total_s": 0.103732209,
+      "self_s": 1.3832e-05
     },
     {
-      "function": "_find_and_load (<frozen importlib._bootstrap>:1167)",
-      "file": "<frozen importlib._bootstrap>",
-      "calls": 319,
-      "total_s": 0.084493179,
-      "self_s": 0.000392925
+      "function": "issparse (_sparse.py:10)",
+      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/scipy/_lib/_sparse.py",
+      "calls": 201142,
+      "total_s": 0.08257633,
+      "self_s": 0.018049106000000002
     },
     {
-      "function": "_find_and_load_unlocked (<frozen importlib._bootstrap>:1122)",
-      "file": "<frozen importlib._bootstrap>",
-      "calls": 126,
-      "total_s": 0.083864933,
-      "self_s": 0.000303286
-    },
-    {
-      "function": "import_module (__init__.py:108)",
-      "file": "/usr/lib/python3.11/importlib/__init__.py",
-      "calls": 228,
-      "total_s": 0.073724067,
-      "self_s": 0.00015549200000000002
-    },
-    {
-      "function": "_gcd_import (<frozen importlib._bootstrap>:1194)",
-      "file": "<frozen importlib._bootstrap>",
-      "calls": 228,
-      "total_s": 0.073548866,
-      "self_s": 0.00013220700000000002
-    },
-    {
-      "function": "_load_unlocked (<frozen importlib._bootstrap>:666)",
-      "file": "<frozen importlib._bootstrap>",
-      "calls": 124,
-      "total_s": 0.07144861300000001,
-      "self_s": 0.00023478000000000003
-    },
-    {
-      "function": "_perform_update (basedatatypes.py:3816)",
-      "file": "/workspace/.venv/lib/python3.11/site-packages/plotly/basedatatypes.py",
-      "calls": 100,
-      "total_s": 0.071319988,
-      "self_s": 0.000677538
-    },
-    {
-      "function": "exec_module (<frozen importlib._bootstrap_external>:934)",
-      "file": "<frozen importlib._bootstrap_external>",
-      "calls": 122,
-      "total_s": 0.07080049000000001,
-      "self_s": 0.00012528500000000002
-    },
-    {
-      "function": "trajan (states.py:86)",
-      "file": "/workspace/src/spynach/states.py",
-      "calls": 3,
-      "total_s": 0.070787575,
-      "self_s": 0.00029025300000000003
-    },
-    {
-      "function": "__getattr__ (importers.py:23)",
-      "file": "/workspace/.venv/lib/python3.11/site-packages/_plotly_utils/importers.py",
-      "calls": 158,
-      "total_s": 0.06727928400000001,
-      "self_s": 0.000169678
-    },
-    {
-      "function": "<built-in method builtins.getattr>",
+      "function": "<built-in method builtins.isinstance>",
       "file": "~",
-      "calls": 6302,
-      "total_s": 0.062417627,
-      "self_s": 0.0009260630000000001
+      "calls": 275914,
+      "total_s": 0.069841254,
+      "self_s": 0.031674265
+    },
+    {
+      "function": "trajan (states.py:92)",
+      "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/states.py",
+      "calls": 3,
+      "total_s": 0.059796501,
+      "self_s": 0.048048665000000004
     },
     {
       "function": "<built-in method builtins.next>",
       "file": "~",
-      "calls": 110,
-      "total_s": 0.06220171100000001,
-      "self_s": 4.6796000000000004e-05
-    },
-    {
-      "function": "__getitem__ (basedatatypes.py:4642)",
-      "file": "/workspace/.venv/lib/python3.11/site-packages/plotly/basedatatypes.py",
-      "calls": 5834,
-      "total_s": 0.059244924000000004,
-      "self_s": 0.008612523
-    },
-    {
-      "function": "<listcomp> (states.py:135)",
-      "file": "/workspace/src/spynach/states.py",
-      "calls": 3,
-      "total_s": 0.055173927000000005,
-      "self_s": 0.051294806000000005
-    },
-    {
-      "function": "_call_with_frames_removed (<frozen importlib._bootstrap>:233)",
-      "file": "<frozen importlib._bootstrap>",
-      "calls": 273,
-      "total_s": 0.054798055000000005,
-      "self_s": 8.2917e-05
-    },
-    {
-      "function": "__getattr__ (__init__.py:276)",
-      "file": "/workspace/.venv/lib/python3.11/site-packages/plotly/graph_objs/__init__.py",
-      "calls": 96,
-      "total_s": 0.053758342,
-      "self_s": 3.6372000000000003e-05
+      "calls": 109,
+      "total_s": 0.058474205,
+      "self_s": 3.4284e-05
     },
     {
       "function": "__exit__ (contextlib.py:141)",
-      "file": "/usr/lib/python3.11/contextlib.py",
+      "file": "/Users/alexej/.pyenv/versions/3.12.5/lib/python3.12/contextlib.py",
       "calls": 24,
-      "total_s": 0.053700262000000006,
-      "self_s": 2.9793e-05
+      "total_s": 0.058436375000000006,
+      "self_s": 1.2624000000000001e-05
     },
     {
       "function": "batch_update (basedatatypes.py:3011)",
-      "file": "/workspace/.venv/lib/python3.11/site-packages/plotly/basedatatypes.py",
+      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/plotly/basedatatypes.py",
       "calls": 32,
-      "total_s": 0.052994303000000006,
-      "self_s": 5.5956000000000004e-05
+      "total_s": 0.058099250000000005,
+      "self_s": 2.9957e-05
     },
     {
       "function": "plotly_update (basedatatypes.py:2877)",
-      "file": "/workspace/.venv/lib/python3.11/site-packages/plotly/basedatatypes.py",
+      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/plotly/basedatatypes.py",
       "calls": 16,
-      "total_s": 0.052836680000000004,
-      "self_s": 6.829e-05
+      "total_s": 0.0579935,
+      "self_s": 5.763e-05
     },
     {
-      "function": "<built-in method builtins.exec>",
-      "file": "~",
-      "calls": 122,
-      "total_s": 0.052766389000000004,
-      "self_s": 0.000321379
-    },
-    {
-      "function": "__contains__ (basedatatypes.py:4737)",
-      "file": "/workspace/.venv/lib/python3.11/site-packages/plotly/basedatatypes.py",
-      "calls": 3834,
-      "total_s": 0.051901215,
-      "self_s": 0.0028390570000000003
-    },
-    {
-      "function": "__getattr__ (__init__.py:277)",
-      "file": "/workspace/.venv/lib/python3.11/site-packages/plotly/graph_objects/__init__.py",
-      "calls": 34,
-      "total_s": 0.051680684000000005,
-      "self_s": 1.3379e-05
-    },
-    {
-      "function": "__setitem__ (basedatatypes.py:4780)",
-      "file": "/workspace/.venv/lib/python3.11/site-packages/plotly/basedatatypes.py",
-      "calls": 550,
-      "total_s": 0.049804013,
-      "self_s": 0.000933366
-    },
-    {
-      "function": "<module> (_figure.py:1)",
-      "file": "/workspace/.venv/lib/python3.11/site-packages/plotly/graph_objs/_figure.py",
-      "calls": 1,
-      "total_s": 0.045042274,
-      "self_s": 3.7930000000000004e-06
-    },
-    {
-      "function": "<built-in method builtins.__import__>",
-      "file": "~",
-      "calls": 23,
-      "total_s": 0.044896649000000004,
-      "self_s": 2.3670000000000002e-05
-    },
-    {
-      "function": "<module> (basedatatypes.py:1)",
-      "file": "/workspace/.venv/lib/python3.11/site-packages/plotly/basedatatypes.py",
-      "calls": 1,
-      "total_s": 0.043955983000000004,
-      "self_s": 2.3459e-05
-    },
-    {
-      "function": "get_code (<frozen importlib._bootstrap_external>:1007)",
-      "file": "<frozen importlib._bootstrap_external>",
-      "calls": 122,
-      "total_s": 0.042781156,
-      "self_s": 0.000447413
-    },
-    {
-      "function": "<module> (utils.py:1)",
-      "file": "/workspace/.venv/lib/python3.11/site-packages/_plotly_utils/utils.py",
-      "calls": 1,
-      "total_s": 0.041070237,
-      "self_s": 1.3917e-05
-    },
-    {
-      "function": "_set_prop (basedatatypes.py:5153)",
-      "file": "/workspace/.venv/lib/python3.11/site-packages/plotly/basedatatypes.py",
-      "calls": 510,
-      "total_s": 0.040640411,
-      "self_s": 0.0008271660000000001
+      "function": "_perform_update (basedatatypes.py:3816)",
+      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/plotly/basedatatypes.py",
+      "calls": 100,
+      "total_s": 0.0548265,
+      "self_s": 0.0005231190000000001
     },
     {
       "function": "_str_to_dict_path_full (basedatatypes.py:50)",
-      "file": "/workspace/.venv/lib/python3.11/site-packages/plotly/basedatatypes.py",
+      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/plotly/basedatatypes.py",
       "calls": 1903,
-      "total_s": 0.039736831,
-      "self_s": 0.005959304
-    },
-    {
-      "function": "_props (basedatatypes.py:4391)",
-      "file": "/workspace/.venv/lib/python3.11/site-packages/plotly/basedatatypes.py",
-      "calls": 9057,
-      "total_s": 0.039281183000000004,
-      "self_s": 0.0035187680000000002
-    },
-    {
-      "function": "_perform_plotly_update (basedatatypes.py:2951)",
-      "file": "/workspace/.venv/lib/python3.11/site-packages/plotly/basedatatypes.py",
-      "calls": 16,
-      "total_s": 0.0389807,
-      "self_s": 2.6248e-05
-    }
-  ],
-  "by_self": [
-    {
-      "function": "evolution (propagation.py:208)",
-      "file": "/workspace/src/spynach/propagation.py",
-      "calls": 2,
-      "total_s": 0.18836216800000002,
-      "self_s": 0.16572866
-    },
-    {
-      "function": "<listcomp> (states.py:135)",
-      "file": "/workspace/src/spynach/states.py",
-      "calls": 3,
-      "total_s": 0.055173927000000005,
-      "self_s": 0.051294806000000005
-    },
-    {
-      "function": "<method 'read' of '_io.BufferedReader' objects>",
-      "file": "~",
-      "calls": 123,
-      "total_s": 0.02242123,
-      "self_s": 0.02242123
-    },
-    {
-      "function": "<listcomp> (li_exchange_equilibrium.py:124)",
-      "file": "/workspace/examples/user_ml/li_exchange_equilibrium.py",
-      "calls": 1,
-      "total_s": 0.020189974000000003,
-      "self_s": 0.020189974000000003
-    },
-    {
-      "function": "<method 'copy' of 'numpy.ndarray' objects>",
-      "file": "~",
-      "calls": 359,
-      "total_s": 0.020082472,
-      "self_s": 0.020082472
-    },
-    {
-      "function": "raw_decode (decoder.py:343)",
-      "file": "/usr/lib/python3.11/json/decoder.py",
-      "calls": 2,
-      "total_s": 0.014716314000000001,
-      "self_s": 0.014716314000000001
-    },
-    {
-      "function": "matlab_round (utilities.py:20)",
-      "file": "/workspace/src/spynach/utilities.py",
-      "calls": 223,
-      "total_s": 0.014401401000000001,
-      "self_s": 0.014312355
-    },
-    {
-      "function": "<built-in method io.open_code>",
-      "file": "~",
-      "calls": 123,
-      "total_s": 0.011679572000000001,
-      "self_s": 0.011679572000000001
-    },
-    {
-      "function": "<built-in method builtins.__build_class__>",
-      "file": "~",
-      "calls": 2980,
-      "total_s": 0.01775587,
-      "self_s": 0.009571905
-    },
-    {
-      "function": "<built-in method posix.listdir>",
-      "file": "~",
-      "calls": 23,
-      "total_s": 0.009296989,
-      "self_s": 0.009296989
+      "total_s": 0.047181512,
+      "self_s": 0.006929708000000001
     },
     {
       "function": "__getitem__ (basedatatypes.py:4642)",
-      "file": "/workspace/.venv/lib/python3.11/site-packages/plotly/basedatatypes.py",
+      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/plotly/basedatatypes.py",
       "calls": 5834,
-      "total_s": 0.059244924000000004,
-      "self_s": 0.008612523
-    },
-    {
-      "function": "_superop_side_build (operators.py:280)",
-      "file": "/workspace/src/spynach/operators.py",
-      "calls": 39,
-      "total_s": 0.023505928000000002,
-      "self_s": 0.007927636
-    },
-    {
-      "function": "<built-in method posix.stat>",
-      "file": "~",
-      "calls": 530,
-      "total_s": 0.007826593,
-      "self_s": 0.007826593
-    },
-    {
-      "function": "_get_validator (basedatatypes.py:4302)",
-      "file": "/workspace/.venv/lib/python3.11/site-packages/plotly/basedatatypes.py",
-      "calls": 9867,
-      "total_s": 0.013154796000000002,
-      "self_s": 0.007428612
-    },
-    {
-      "function": "<method 'reduce' of 'numpy.ufunc' objects>",
-      "file": "~",
-      "calls": 3955,
-      "total_s": 0.007110396000000001,
-      "self_s": 0.007110396000000001
-    },
-    {
-      "function": "<built-in method marshal.loads>",
-      "file": "~",
-      "calls": 122,
-      "total_s": 0.006456736,
-      "self_s": 0.006456736
-    },
-    {
-      "function": "_str_to_dict_path_full (basedatatypes.py:50)",
-      "file": "/workspace/.venv/lib/python3.11/site-packages/plotly/basedatatypes.py",
-      "calls": 1903,
-      "total_s": 0.039736831,
-      "self_s": 0.005959304
-    },
-    {
-      "function": "<method 'read' of '_io.TextIOWrapper' objects>",
-      "file": "~",
-      "calls": 19,
-      "total_s": 0.005347786,
-      "self_s": 0.005202204
+      "total_s": 0.043239394,
+      "self_s": 0.007065318
     },
     {
       "function": "_str_to_dict_path (basedatatypes.py:1839)",
-      "file": "/workspace/.venv/lib/python3.11/site-packages/plotly/basedatatypes.py",
-      "calls": 26441,
-      "total_s": 0.035837851000000004,
-      "self_s": 0.004910982
+      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/plotly/basedatatypes.py",
+      "calls": 26439,
+      "total_s": 0.042553661,
+      "self_s": 0.004669432
     },
     {
-      "function": "split_multichar (utils.py:393)",
-      "file": "/workspace/.venv/lib/python3.11/site-packages/_plotly_utils/utils.py",
-      "calls": 11360,
-      "total_s": 0.00867773,
-      "self_s": 0.004875969
+      "function": "_perform_plotly_update (basedatatypes.py:2951)",
+      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/plotly/basedatatypes.py",
+      "calls": 16,
+      "total_s": 0.042468456,
+      "self_s": 1.3165e-05
+    },
+    {
+      "function": "_perform_plotly_relayout (basedatatypes.py:2633)",
+      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/plotly/basedatatypes.py",
+      "calls": 15,
+      "total_s": 0.042440999,
+      "self_s": 0.00022555800000000002
+    },
+    {
+      "function": "__instancecheck__ (<frozen abc>:117)",
+      "file": "<frozen abc>",
+      "calls": 202260,
+      "total_s": 0.038170448,
+      "self_s": 0.017028911
+    },
+    {
+      "function": "_props (basedatatypes.py:4391)",
+      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/plotly/basedatatypes.py",
+      "calls": 9053,
+      "total_s": 0.037596873,
+      "self_s": 0.0034641980000000004
+    },
+    {
+      "function": "__contains__ (basedatatypes.py:4737)",
+      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/plotly/basedatatypes.py",
+      "calls": 3834,
+      "total_s": 0.036712190000000006,
+      "self_s": 0.002612297
     },
     {
       "function": "_get_child_props (basedatatypes.py:4414)",
-      "file": "/workspace/.venv/lib/python3.11/site-packages/plotly/basedatatypes.py",
+      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/plotly/basedatatypes.py",
       "calls": 3052,
-      "total_s": 0.037231256000000004,
-      "self_s": 0.0047452020000000004
+      "total_s": 0.035693334,
+      "self_s": 0.003954490000000001
     },
     {
-      "function": "<built-in method scipy.linalg._matfuncs_expm.pick_pade_structure>",
-      "file": "~",
-      "calls": 12,
-      "total_s": 0.004371954,
-      "self_s": 0.004371954
+      "function": "__setitem__ (basedatatypes.py:4780)",
+      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/plotly/basedatatypes.py",
+      "calls": 548,
+      "total_s": 0.033002969,
+      "self_s": 0.0007363000000000001
     },
     {
-      "function": "<method '__deepcopy__' of 'numpy.ndarray' objects>",
-      "file": "~",
-      "calls": 26,
-      "total_s": 0.004283413000000001,
-      "self_s": 0.004283413000000001
-    },
-    {
-      "function": "chomp_empty_strings (utils.py:484)",
-      "file": "/workspace/.venv/lib/python3.11/site-packages/_plotly_utils/utils.py",
-      "calls": 5360,
-      "total_s": 0.016353137,
-      "self_s": 0.0041350200000000005
-    },
-    {
-      "function": "__getitem__ (basedatatypes.py:741)",
-      "file": "/workspace/.venv/lib/python3.11/site-packages/plotly/basedatatypes.py",
-      "calls": 8170,
-      "total_s": 0.0060946590000000005,
-      "self_s": 0.003733076
+      "function": "__contains__ (basedatatypes.py:5850)",
+      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/plotly/basedatatypes.py",
+      "calls": 2970,
+      "total_s": 0.032172488,
+      "self_s": 0.001295521
     },
     {
       "function": "<built-in method _functools.reduce>",
       "file": "~",
       "calls": 12883,
-      "total_s": 0.025873901,
-      "self_s": 0.003729632
+      "total_s": 0.031461289,
+      "self_s": 0.004019904
+    },
+    {
+      "function": "_is_key_path_compatible (basedatatypes.py:2672)",
+      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/plotly/basedatatypes.py",
+      "calls": 327,
+      "total_s": 0.030023967000000002,
+      "self_s": 0.000170834
+    },
+    {
+      "function": "relaxation (relaxation.py:60)",
+      "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/relaxation.py",
+      "calls": 1,
+      "total_s": 0.028803125000000002,
+      "self_s": 2.4334e-05
+    },
+    {
+      "function": "_redfield (relaxation.py:248)",
+      "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/relaxation.py",
+      "calls": 1,
+      "total_s": 0.028531875,
+      "self_s": 0.00023425100000000002
+    },
+    {
+      "function": "_split_and_chomp (basedatatypes.py:93)",
+      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/plotly/basedatatypes.py",
+      "calls": 2680,
+      "total_s": 0.026425905000000003,
+      "self_s": 0.001421085
+    },
+    {
+      "function": "_set_prop (basedatatypes.py:5153)",
+      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/plotly/basedatatypes.py",
+      "calls": 510,
+      "total_s": 0.02574531,
+      "self_s": 0.000660695
+    },
+    {
+      "function": "_check_path_in_prop_tree (basedatatypes.py:159)",
+      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/plotly/basedatatypes.py",
+      "calls": 851,
+      "total_s": 0.022007993,
+      "self_s": 0.0007482480000000001
+    },
+    {
+      "function": "<built-in method _abc._abc_instancecheck>",
+      "file": "~",
+      "calls": 202260,
+      "total_s": 0.021141537000000002,
+      "self_s": 0.02104083
+    },
+    {
+      "function": "chomp_empty_strings (utils.py:484)",
+      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/_plotly_utils/utils.py",
+      "calls": 5360,
+      "total_s": 0.020400402,
+      "self_s": 0.005791374
+    },
+    {
+      "function": "superop (operators.py:276)",
+      "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/operators.py",
+      "calls": 32,
+      "total_s": 0.019893165,
+      "self_s": 7.6746e-05
+    }
+  ],
+  "by_self": [
+    {
+      "function": "matmul (utilities.py:84)",
+      "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/utilities.py",
+      "calls": 200020,
+      "total_s": 0.22783612,
+      "self_s": 0.145905434
+    },
+    {
+      "function": "_evolve_trajectory (propagation.py:671)",
+      "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/propagation.py",
+      "calls": 1,
+      "total_s": 0.299003833,
+      "self_s": 0.07021904500000001
+    },
+    {
+      "function": "trajan (states.py:92)",
+      "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/states.py",
+      "calls": 3,
+      "total_s": 0.059796501,
+      "self_s": 0.048048665000000004
     },
     {
       "function": "<built-in method builtins.isinstance>",
       "file": "~",
-      "calls": 82205,
-      "total_s": 0.0046712690000000005,
-      "self_s": 0.003684863
+      "calls": 275914,
+      "total_s": 0.069841254,
+      "self_s": 0.031674265
+    },
+    {
+      "function": "<built-in method _abc._abc_instancecheck>",
+      "file": "~",
+      "calls": 202260,
+      "total_s": 0.021141537000000002,
+      "self_s": 0.02104083
+    },
+    {
+      "function": "issparse (_sparse.py:10)",
+      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/scipy/_lib/_sparse.py",
+      "calls": 201142,
+      "total_s": 0.08257633,
+      "self_s": 0.018049106000000002
+    },
+    {
+      "function": "__instancecheck__ (<frozen abc>:117)",
+      "file": "<frozen abc>",
+      "calls": 202260,
+      "total_s": 0.038170448,
+      "self_s": 0.017028911
+    },
+    {
+      "function": "<built-in method builtins.__build_class__>",
+      "file": "~",
+      "calls": 2680,
+      "total_s": 0.010830897,
+      "self_s": 0.01025821
+    },
+    {
+      "function": "evolution (propagation.py:488)",
+      "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/propagation.py",
+      "calls": 2,
+      "total_s": 0.322168084,
+      "self_s": 0.009539790000000001
+    },
+    {
+      "function": "<method 'copy' of 'numpy.ndarray' objects>",
+      "file": "~",
+      "calls": 359,
+      "total_s": 0.008757411000000001,
+      "self_s": 0.008757411000000001
+    },
+    {
+      "function": "matlab_round (kernels.py:68)",
+      "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/kernels.py",
+      "calls": 223,
+      "total_s": 0.008698540000000001,
+      "self_s": 0.008615559
+    },
+    {
+      "function": "_superop_side_build (operators.py:316)",
+      "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/operators.py",
+      "calls": 39,
+      "total_s": 0.019592794,
+      "self_s": 0.007481703
+    },
+    {
+      "function": "__getitem__ (basedatatypes.py:4642)",
+      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/plotly/basedatatypes.py",
+      "calls": 5834,
+      "total_s": 0.043239394,
+      "self_s": 0.007065318
+    },
+    {
+      "function": "_str_to_dict_path_full (basedatatypes.py:50)",
+      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/plotly/basedatatypes.py",
+      "calls": 1903,
+      "total_s": 0.047181512,
+      "self_s": 0.006929708000000001
+    },
+    {
+      "function": "_get_validator (basedatatypes.py:4302)",
+      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/plotly/basedatatypes.py",
+      "calls": 9867,
+      "total_s": 0.010651367,
+      "self_s": 0.005906916000000001
+    },
+    {
+      "function": "<method 'reduce' of 'numpy.ufunc' objects>",
+      "file": "~",
+      "calls": 3955,
+      "total_s": 0.0058812510000000005,
+      "self_s": 0.0058812510000000005
+    },
+    {
+      "function": "split_multichar (utils.py:393)",
+      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/_plotly_utils/utils.py",
+      "calls": 11360,
+      "total_s": 0.010700272,
+      "self_s": 0.005849644
+    },
+    {
+      "function": "chomp_empty_strings (utils.py:484)",
+      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/_plotly_utils/utils.py",
+      "calls": 5360,
+      "total_s": 0.020400402,
+      "self_s": 0.005791374
+    },
+    {
+      "function": "simulate (li_exchange_equilibrium.py:59)",
+      "file": "/Users/alexej/Documents/PROG/spynach/examples/user_ml/li_exchange_equilibrium.py",
+      "calls": 1,
+      "total_s": 0.43437733300000003,
+      "self_s": 0.004957749
+    },
+    {
+      "function": "_str_to_dict_path (basedatatypes.py:1839)",
+      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/plotly/basedatatypes.py",
+      "calls": 26439,
+      "total_s": 0.042553661,
+      "self_s": 0.004669432
+    },
+    {
+      "function": "<built-in method _functools.reduce>",
+      "file": "~",
+      "calls": 12883,
+      "total_s": 0.031461289,
+      "self_s": 0.004019904
+    },
+    {
+      "function": "_get_child_props (basedatatypes.py:4414)",
+      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/plotly/basedatatypes.py",
+      "calls": 3052,
+      "total_s": 0.035693334,
+      "self_s": 0.003954490000000001
     },
     {
       "function": "_props (basedatatypes.py:4391)",
-      "file": "/workspace/.venv/lib/python3.11/site-packages/plotly/basedatatypes.py",
-      "calls": 9057,
-      "total_s": 0.039281183000000004,
-      "self_s": 0.0035187680000000002
-    },
-    {
-      "function": "_strip_subplot_suffix_of_1 (basedatatypes.py:5787)",
-      "file": "/workspace/.venv/lib/python3.11/site-packages/plotly/basedatatypes.py",
-      "calls": 6644,
-      "total_s": 0.008132730000000001,
-      "self_s": 0.0035012980000000003
-    },
-    {
-      "function": "<built-in method scipy.linalg._matfuncs_expm.pade_UV_calc>",
-      "file": "~",
-      "calls": 12,
-      "total_s": 0.003388996,
-      "self_s": 0.003388996
-    },
-    {
-      "function": "<built-in method io.open>",
-      "file": "~",
-      "calls": 60,
-      "total_s": 0.003483124,
-      "self_s": 0.003383295
-    },
-    {
-      "function": "_chop (propagation.py:360)",
-      "file": "/workspace/src/spynach/propagation.py",
-      "calls": 5,
-      "total_s": 0.016990936,
-      "self_s": 0.003273746
-    },
-    {
-      "function": "__contains__ (basedatatypes.py:4737)",
-      "file": "/workspace/.venv/lib/python3.11/site-packages/plotly/basedatatypes.py",
-      "calls": 3834,
-      "total_s": 0.051901215,
-      "self_s": 0.0028390570000000003
+      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/plotly/basedatatypes.py",
+      "calls": 9053,
+      "total_s": 0.037596873,
+      "self_s": 0.0034641980000000004
     },
     {
       "function": "<built-in method builtins.len>",
       "file": "~",
-      "calls": 68347,
-      "total_s": 0.00268744,
-      "self_s": 0.0026621410000000002
+      "calls": 64627,
+      "total_s": 0.003433499,
+      "self_s": 0.003433499
     },
     {
-      "function": "get_validator (validator_cache.py:16)",
-      "file": "/workspace/.venv/lib/python3.11/site-packages/plotly/validator_cache.py",
-      "calls": 9879,
-      "total_s": 0.021075754000000002,
-      "self_s": 0.002312747
+      "function": "__getitem__ (basedatatypes.py:741)",
+      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/plotly/basedatatypes.py",
+      "calls": 8170,
+      "total_s": 0.0057624700000000004,
+      "self_s": 0.003210918
+    },
+    {
+      "function": "_strip_subplot_suffix_of_1 (basedatatypes.py:5787)",
+      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/plotly/basedatatypes.py",
+      "calls": 6644,
+      "total_s": 0.008508931,
+      "self_s": 0.0031070760000000003
+    },
+    {
+      "function": "_round_numpy (kernels.py:75)",
+      "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/kernels.py",
+      "calls": 75,
+      "total_s": 0.011534379,
+      "self_s": 0.002835839
+    },
+    {
+      "function": "<built-in method scipy.linalg._internal_matfuncs.matrix_exponential>",
+      "file": "~",
+      "calls": 12,
+      "total_s": 0.002630332,
+      "self_s": 0.002630332
+    },
+    {
+      "function": "__contains__ (basedatatypes.py:4737)",
+      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/plotly/basedatatypes.py",
+      "calls": 3834,
+      "total_s": 0.036712190000000006,
+      "self_s": 0.002612297
+    },
+    {
+      "function": "get_index_dtype (_sputils.py:263)",
+      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/scipy/sparse/_sputils.py",
+      "calls": 797,
+      "total_s": 0.0030871080000000003,
+      "self_s": 0.0021693430000000002
+    },
+    {
+      "function": "parent (<frozen importlib._bootstrap>:645)",
+      "file": "<frozen importlib._bootstrap>",
+      "calls": 10848,
+      "total_s": 0.0035710190000000004,
+      "self_s": 0.0020690590000000003
+    },
+    {
+      "function": "split_string_positions (utils.py:413)",
+      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/_plotly_utils/utils.py",
+      "calls": 1500,
+      "total_s": 0.003875078,
+      "self_s": 0.002048025
+    },
+    {
+      "function": "<method '__deepcopy__' of 'numpy.ndarray' objects>",
+      "file": "~",
+      "calls": 26,
+      "total_s": 0.002045751,
+      "self_s": 0.002045751
+    },
+    {
+      "function": "deepcopy (copy.py:118)",
+      "file": "/Users/alexej/.pyenv/versions/3.12.5/lib/python3.12/copy.py",
+      "calls": 3661,
+      "total_s": 0.006031787,
+      "self_s": 0.0018582980000000002
+    },
+    {
+      "function": "<method 'sort' of 'numpy.ndarray' objects>",
+      "file": "~",
+      "calls": 48,
+      "total_s": 0.001849621,
+      "self_s": 0.001849621
+    },
+    {
+      "function": "parent (basedatatypes.py:4603)",
+      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/plotly/basedatatypes.py",
+      "calls": 26902,
+      "total_s": 0.0017614450000000002,
+      "self_s": 0.0017614450000000002
     },
     {
       "function": "<built-in method scipy.sparse._sparsetools.csc_matvecs>",
       "file": "~",
       "calls": 41,
-      "total_s": 0.0022062080000000003,
-      "self_s": 0.0022062080000000003
+      "total_s": 0.0017118320000000002,
+      "self_s": 0.0017118320000000002
     },
     {
-      "function": "get_index_dtype (_sputils.py:264)",
-      "file": "/workspace/.venv/lib/python3.11/site-packages/scipy/sparse/_sputils.py",
-      "calls": 797,
-      "total_s": 0.0032506590000000004,
-      "self_s": 0.002129927
+      "function": "<method 'get' of 'dict' objects>",
+      "file": "~",
+      "calls": 17711,
+      "total_s": 0.001660767,
+      "self_s": 0.001660767
     },
     {
-      "function": "parent (<frozen importlib._bootstrap>:405)",
-      "file": "<frozen importlib._bootstrap>",
-      "calls": 10992,
-      "total_s": 0.002784762,
-      "self_s": 0.002003054
+      "function": "get_validator (validator_cache.py:16)",
+      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/plotly/validator_cache.py",
+      "calls": 9879,
+      "total_s": 0.001526666,
+      "self_s": 0.001526666
     },
     {
-      "function": "simulate (li_exchange_equilibrium.py:58)",
-      "file": "/workspace/examples/user_ml/li_exchange_equilibrium.py",
-      "calls": 1,
-      "total_s": 0.34454004600000004,
-      "self_s": 0.0018802030000000002
-    },
-    {
-      "function": "deepcopy (copy.py:128)",
-      "file": "/usr/lib/python3.11/copy.py",
-      "calls": 3661,
-      "total_s": 0.007654696000000001,
-      "self_s": 0.001733572
+      "function": "__getitem__ (basedatatypes.py:5843)",
+      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/plotly/basedatatypes.py",
+      "calls": 3614,
+      "total_s": 0.019763898000000002,
+      "self_s": 0.001506175
     }
   ]
 }

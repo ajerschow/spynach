@@ -1,0 +1,5 @@
+== product_quadratures_2 (spynach at /Users/alexej/Documents/PROG/spynach) -> /Users/alexej/Documents/PROG/spynach/comparison/runs/product_quadratures_2-numba/spynach
+reference                             4.1 s
+benchmark                            26.9 s
+plot                                  0.1 s
+total                                31.1 s

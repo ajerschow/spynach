@@ -2,52 +2,52 @@
  "case": "zulf_pf6_1d",
  "run": "zulf_pf6_1d",
  "gpu": false,
- "built_utc": "2026-10-24T22:04:15Z",
+ "built_utc": "2026-12-28T19:05:25Z",
  "stages": [
   {
    "label": "create",
-   "spinach": 1.270601,
-   "spynach": 0.001968374999705702
+   "spinach": 0.8627199583333334,
+   "spynach": 0.0017052920302376151
   },
   {
    "label": "basis",
-   "spinach": 2.0075989583333333,
-   "spynach": 0.012045166979078203
+   "spinach": 1.5170109583333333,
+   "spynach": 0.011331374989822507
   },
   {
    "label": "hamiltonian",
-   "spinach": 0.505912,
-   "spynach": 0.055669541005045176
+   "spinach": 0.35941070833333333,
+   "spynach": 0.044890500023029745
   },
   {
    "label": "operators",
-   "spinach": 0.7629805833333333,
-   "spynach": 0.041182167013175786
+   "spinach": 0.6310671666666666,
+   "spynach": 0.032550749951042235
   },
   {
    "label": "pulse",
-   "spinach": 0.320652625,
-   "spynach": 0.06712212500860915
+   "spinach": 0.2698630416666667,
+   "spynach": 0.054124832968227565
   },
   {
    "label": "acquisition",
-   "spinach": 46.67684333333333,
-   "spynach": 46.87052091700025
+   "spinach": 39.113436166666666,
+   "spynach": 38.71482870809268
   },
   {
    "label": "processing",
-   "spinach": 0.02800325,
-   "spynach": 0.0004928340204060078
+   "spinach": 0.025704625,
+   "spynach": 0.00038708304055035114
   },
   {
    "label": "plot",
-   "spinach": 0.09281608333333333,
-   "spynach": 0.04544945800444111
+   "spinach": 0.05843145833333333,
+   "spynach": 0.038057084078900516
   },
   {
    "label": "total (wall clock)",
-   "spinach": 51.830286875,
-   "spynach": 47.10768679098692
+   "spinach": 42.858523625,
+   "spynach": 38.90820270893164
   }
  ],
  "arrays": [
@@ -90,7 +90,7 @@
  ],
  "provenance": {
   "spinach": {
-   "created_utc": "2026-10-14T17:39:14Z",
+   "created_utc": "2026-12-28T18:50:21Z",
    "spinach_describe": "2.13",
    "matlab_version": "26.2.0.3386108 (R2026b)",
    "hostname": "MacBook-Pro-8.local",
@@ -100,11 +100,12 @@
    "pool_workers": 11
   },
   "spynach": {
-   "created_utc": "2026-10-14T12:34:58Z",
-   "spynach_describe": "097b823-dirty",
+   "created_utc": "2026-12-28T19:05:24Z",
+   "spynach_describe": "easyspyn-v0.9.0-16-g1494316",
    "python_version": "3.12.5",
    "numpy_version": "2.5.4",
    "scipy_version": "1.18.1",
+   "numba_version": null,
    "hostname": "MacBook-Pro-8.local",
    "platform": "macOS-26.6.2-arm64-arm-64bit",
    "cores": 12,

@@ -2,37 +2,37 @@
  "case": "maz_noesy_2",
  "run": "maz_noesy_2-numba",
  "gpu": false,
- "built_utc": "2026-10-26T13:29:05Z",
+ "built_utc": "2026-12-28T19:39:30Z",
  "stages": [
   {
    "label": "create",
-   "spinach": 1.2636935416666666,
-   "spynach": 0.0027015418745577335
+   "spinach": 0.861826,
+   "spynach": 0.0026413329178467393
   },
   {
    "label": "basis",
-   "spinach": 3.727274291666667,
-   "spynach": 0.04138675006106496
+   "spinach": 2.7551095416666667,
+   "spynach": 0.03800666704773903
   },
   {
    "label": "liquid/noesy",
-   "spinach": 840.808407,
-   "spynach": 281.94512229179963
+   "spinach": 743.9022405416666,
+   "spynach": 269.6361710000783
   },
   {
    "label": "processing",
-   "spinach": 0.011591625,
-   "spynach": 0.011353416834026575
+   "spinach": 0.005138041666666667,
+   "spynach": 0.010132292052730918
   },
   {
    "label": "plot",
-   "spinach": 0.14788370833333334,
-   "spynach": 0.03556300001218915
+   "spinach": 0.12600979166666668,
+   "spynach": 0.036032125004567206
   },
   {
    "label": "total (wall clock)",
-   "spinach": 846.1510452916667,
-   "spynach": 282.0423727920279
+   "spinach": 747.7722356666667,
+   "spynach": 269.72846129199024
   }
  ],
  "arrays": [
@@ -57,7 +57,7 @@
  ],
  "provenance": {
   "spinach": {
-   "created_utc": "2026-10-14T17:53:22Z",
+   "created_utc": "2026-12-28T19:02:51Z",
    "spinach_describe": "2.13",
    "matlab_version": "26.2.0.3386108 (R2026b)",
    "hostname": "MacBook-Pro-8.local",
@@ -67,13 +67,13 @@
    "pool_workers": 11
   },
   "spynach": {
-   "created_utc": "2026-10-26T13:28:56Z",
-   "spynach_describe": "v0.2.0-21-g2e8843c-dirty",
+   "created_utc": "2026-12-28T19:39:28Z",
+   "spynach_describe": "easyspyn-v0.9.0-16-g1494316",
    "python_version": "3.12.5",
    "numpy_version": "2.5.4",
    "scipy_version": "1.18.1",
-   "numba_version": "0.68.0",
-   "hostname": "jerschowlab25.chem.nyu.edu",
+   "numba_version": "0.68.1",
+   "hostname": "MacBook-Pro-8.local",
    "platform": "macOS-26.6.2-arm64-arm-64bit",
    "cores": 12,
    "blas": {

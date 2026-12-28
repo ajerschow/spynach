@@ -2,36 +2,36 @@
   "stages": [
     {
       "label": "create",
-      "seconds": 0.70434454166666671
+      "seconds": 0.860540875
     },
     {
       "label": "basis",
-      "seconds": 0.15423070833333333
+      "seconds": 0.16403983333333333
     },
     {
       "label": "hamiltonian",
-      "seconds": 0.29908166666666669
+      "seconds": 0.29585766666666669
     },
     {
       "label": "equilibrium",
-      "seconds": 0.026966791666666667
+      "seconds": 0.02418425
     },
     {
       "label": "relaxation",
-      "seconds": 0.58867208333333332
+      "seconds": 0.51121241666666661
     },
     {
       "label": "trajectory",
-      "seconds": 0.061368416666666668
+      "seconds": 0.050004291666666666
     },
     {
       "label": "analysis",
-      "seconds": 0.16756308333333333
+      "seconds": 0.160370875
     },
     {
       "label": "plot",
-      "seconds": 0.52204725
+      "seconds": 0.51279916666666669
     }
   ],
-  "total_s": 2.57362875
+  "total_s": 2.5958179166666668
 }

@@ -1,10 +1,10 @@
 == zulf_pf6_1d (spynach at /Users/alexej/Documents/PROG/spynach) -> /Users/alexej/Documents/PROG/spynach/comparison/runs/zulf_pf6_1d/spynach
 create                                0.0 s
 basis                                 0.0 s
-hamiltonian                           0.1 s
+hamiltonian                           0.0 s
 operators                             0.0 s
 pulse                                 0.1 s
-acquisition                          46.9 s
+acquisition                          38.7 s
 processing                            0.0 s
 plot                                  0.0 s
-total                                47.1 s
+total                                38.9 s

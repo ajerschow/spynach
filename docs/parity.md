@@ -28,7 +28,7 @@ kind of quantity, not the case:
   above gives about 1e-10 x acquisition time in an FID.
 
 The tables below give, for every comparison the suite makes, the tolerance it
-uses and the difference it measured on 2026-11-08. Any relative tolerance that is
+uses and the difference it measured on 2026-12-28. Any relative tolerance that is
 hundreds of times larger than the measured difference is margin for other
 machines, not slack in the port. For checking your own results against a
 Spinach run, see [Checking your own workflow against
@@ -36,7 +36,7 @@ Spinach](coming-from-spinach.md#checking-your-own-workflow-against-spinach).
 
 ## Summary
 
-1232 tests, of which 331 are fixture comparisons over 46 fixture cases.
+2420 tests, of which 331 are fixture comparisons over 46 fixture cases.
 
 | family | fixture cases | tests | comparisons | largest measured difference (at tolerance) |
 |---|---|---|---|---|

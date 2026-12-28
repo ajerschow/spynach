@@ -2,36 +2,36 @@
   "stages": [
     {
       "label": "create",
-      "seconds": 1.270601
+      "seconds": 0.86271995833333337
     },
     {
       "label": "basis",
-      "seconds": 2.0075989583333333
+      "seconds": 1.5170109583333333
     },
     {
       "label": "hamiltonian",
-      "seconds": 0.505912
+      "seconds": 0.35941070833333333
     },
     {
       "label": "operators",
-      "seconds": 0.7629805833333333
+      "seconds": 0.63106716666666662
     },
     {
       "label": "pulse",
-      "seconds": 0.320652625
+      "seconds": 0.26986304166666669
     },
     {
       "label": "acquisition",
-      "seconds": 46.676843333333331
+      "seconds": 39.113436166666666
     },
     {
       "label": "processing",
-      "seconds": 0.02800325
+      "seconds": 0.025704625
     },
     {
       "label": "plot",
-      "seconds": 0.092816083333333327
+      "seconds": 0.058431458333333332
     }
   ],
-  "total_s": 51.830286875
+  "total_s": 42.858523625
 }

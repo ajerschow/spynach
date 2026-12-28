@@ -2,16 +2,16 @@
   "stages": [
     {
       "label": "reference",
-      "seconds": 4.346952957974281
+      "seconds": 4.066189749981277
     },
     {
       "label": "benchmark",
-      "seconds": 28.30483095801901
+      "seconds": 26.45225199998822
     },
     {
       "label": "plot",
-      "seconds": 0.1503673330298625
+      "seconds": 0.14049908402375877
     }
   ],
-  "total_s": 32.807091624999885
+  "total_s": 30.660749375005253
 }

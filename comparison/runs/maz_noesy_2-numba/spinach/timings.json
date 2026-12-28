@@ -2,24 +2,24 @@
   "stages": [
     {
       "label": "create",
-      "seconds": 1.2636935416666666
+      "seconds": 0.861826
     },
     {
       "label": "basis",
-      "seconds": 3.7272742916666668
+      "seconds": 2.7551095416666667
     },
     {
       "label": "liquid/noesy",
-      "seconds": 840.808407
+      "seconds": 743.90224054166663
     },
     {
       "label": "processing",
-      "seconds": 0.011591625
+      "seconds": 0.0051380416666666666
     },
     {
       "label": "plot",
-      "seconds": 0.14788370833333334
+      "seconds": 0.12600979166666668
     }
   ],
-  "total_s": 846.15104529166672
+  "total_s": 747.77223566666669
 }

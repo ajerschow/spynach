@@ -1,24 +1,25 @@
 {
   "side": "spynach",
   "case": "li_exchange_equilibrium",
-  "created_utc": "2026-10-14T17:59:29Z",
-  "spynach_root": "/workspace",
-  "spynach_commit": "b8f2e2f288b34d134bda48a4c02ae4c60df6f448",
-  "spynach_describe": "b8f2e2f-dirty",
-  "spynach_dirty": true,
-  "spynach_version": "0.0.1",
-  "python_version": "3.11.2",
-  "numpy_version": "2.4.6",
-  "scipy_version": "1.17.1",
-  "platform": "Linux-7.0.14-orbstack-00380-ga7e0a2dc9535-aarch64-with-glibc2.36",
-  "hostname": "claude-box",
+  "created_utc": "2026-12-28T19:32:29Z",
+  "spynach_root": "/Users/alexej/Documents/PROG/spynach",
+  "spynach_commit": "14943161bf868d16b2593af7821ead32b16d3803",
+  "spynach_describe": "easyspyn-v0.9.0-16-g1494316",
+  "spynach_dirty": false,
+  "spynach_version": "0.9.0",
+  "python_version": "3.12.5",
+  "numpy_version": "2.5.4",
+  "scipy_version": "1.18.1",
+  "numba_version": null,
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "hostname": "MacBook-Pro-8.local",
   "cores": 12,
   "blas": {
-    "numpy": "scipy-openblas",
-    "scipy": "scipy-openblas"
+    "numpy": "accelerate",
+    "scipy": "Accelerate"
   },
   "thread_env": {
-    "OPENBLAS_NUM_THREADS": "1"
+    "OPENBLAS_NUM_THREADS": "4"
   },
   "gpu": false,
   "gpu_device": "",

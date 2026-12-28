@@ -1,0 +1,136 @@
+{
+ "case": "li_exchange_equilibrium",
+ "run": "li_exchange_equilibrium-numba",
+ "gpu": false,
+ "built_utc": "2026-12-28T19:39:38Z",
+ "stages": [
+  {
+   "label": "create",
+   "spinach": 0.860540875,
+   "spynach": 0.00038062501698732376
+  },
+  {
+   "label": "basis",
+   "spinach": 0.16403983333333333,
+   "spynach": 0.0004348340444266796
+  },
+  {
+   "label": "hamiltonian",
+   "spinach": 0.2958576666666667,
+   "spynach": 0.010896792053245008
+  },
+  {
+   "label": "equilibrium",
+   "spinach": 0.02418425,
+   "spynach": 0.000899875070899725
+  },
+  {
+   "label": "relaxation",
+   "spinach": 0.5112124166666666,
+   "spynach": 0.02915820910129696
+  },
+  {
+   "label": "trajectory",
+   "spinach": 0.050004291666666666,
+   "spynach": 0.31986441696062684
+  },
+  {
+   "label": "analysis",
+   "spinach": 0.160370875,
+   "spynach": 0.06971904204692692
+  },
+  {
+   "label": "plot",
+   "spinach": 0.5127991666666667,
+   "spynach": 0.1341816249769181
+  },
+  {
+   "label": "total (wall clock)",
+   "spinach": 2.595817916666667,
+   "spynach": 0.5668811670038849
+  }
+ ],
+ "arrays": [
+  {
+   "name": "coh_order",
+   "rel": 3.894555334315308e-13,
+   "max_abs": 1.0962300403365155e-17,
+   "note": ""
+  },
+  {
+   "name": "corr_order",
+   "rel": 3.894555334315016e-13,
+   "max_abs": 1.0962300403365155e-17,
+   "note": ""
+  },
+  {
+   "name": "rho_eq",
+   "rel": 1.1978854817791333e-21,
+   "max_abs": 8.470329472543003e-22,
+   "note": "compared after squeezing singleton dimensions"
+  },
+  {
+   "name": "rho_eq_ex",
+   "rel": 2.6175762511470618e-18,
+   "max_abs": 2.613943675226771e-18,
+   "note": "compared after squeezing singleton dimensions"
+  },
+  {
+   "name": "rho_final",
+   "rel": 9.860748882762091e-18,
+   "max_abs": 9.825582188149884e-18,
+   "note": "compared after squeezing singleton dimensions"
+  },
+  {
+   "name": "spin_total",
+   "rel": 3.894620625864945e-13,
+   "max_abs": 1.0948747876209086e-17,
+   "note": ""
+  },
+  {
+   "name": "tensors",
+   "rel": 3.902892034285509e-13,
+   "max_abs": 1.2276895537503829e-17,
+   "note": ""
+  },
+  {
+   "name": "time_eq",
+   "rel": 1.0805933926139116e-16,
+   "max_abs": 1.1102230246251565e-16,
+   "note": "compared after squeezing singleton dimensions"
+  },
+  {
+   "name": "unit_population",
+   "rel": 0.0,
+   "max_abs": 0.0,
+   "note": "compared after squeezing singleton dimensions"
+  }
+ ],
+ "provenance": {
+  "spinach": {
+   "created_utc": "2026-12-28T19:02:56Z",
+   "spinach_describe": "2.13",
+   "matlab_version": "26.2.0.3386108 (R2026b)",
+   "hostname": "MacBook-Pro-8.local",
+   "platform": "MACA64",
+   "cores": 12,
+   "blas": "Apple Accelerate BLAS (ILP64)",
+   "pool_workers": 11
+  },
+  "spynach": {
+   "created_utc": "2026-12-28T19:39:31Z",
+   "spynach_describe": "easyspyn-v0.9.0-16-g1494316",
+   "python_version": "3.12.5",
+   "numpy_version": "2.5.4",
+   "scipy_version": "1.18.1",
+   "numba_version": "0.68.1",
+   "hostname": "MacBook-Pro-8.local",
+   "platform": "macOS-26.6.2-arm64-arm-64bit",
+   "cores": 12,
+   "blas": {
+    "numpy": "accelerate",
+    "scipy": "Accelerate"
+   }
+  }
+ }
+}

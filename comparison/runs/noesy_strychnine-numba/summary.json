@@ -2,37 +2,37 @@
  "case": "noesy_strychnine",
  "run": "noesy_strychnine-numba",
  "gpu": false,
- "built_utc": "2026-10-26T13:29:05Z",
+ "built_utc": "2026-12-28T19:34:19Z",
  "stages": [
   {
    "label": "create",
-   "spinach": 20.31357575,
-   "spynach": 0.012739458121359348
+   "spinach": 18.174741791666666,
+   "spynach": 0.012260375078767538
   },
   {
    "label": "basis",
-   "spinach": 2.261125333333333,
-   "spynach": 0.05778104206547141
+   "spinach": 1.9349079166666667,
+   "spynach": 0.05928320798557252
   },
   {
    "label": "liquid/noesy",
-   "spinach": 88.65565825,
-   "spynach": 68.31756812497042
+   "spinach": 78.717242,
+   "spynach": 65.78376404207665
   },
   {
    "label": "processing",
-   "spinach": 0.118594875,
-   "spynach": 0.04152570804581046
+   "spinach": 0.07166733333333333,
+   "spynach": 0.037696707993745804
   },
   {
    "label": "plot",
-   "spinach": 1.85522575,
-   "spynach": 0.11116641596890986
+   "spinach": 1.7724199166666668,
+   "spynach": 0.15054212498944253
   },
   {
    "label": "total (wall clock)",
-   "spinach": 113.24006770833333,
-   "spynach": 68.5424028749112
+   "spinach": 100.67985,
+   "spynach": 66.04648766701575
   }
  ],
  "arrays": [
@@ -57,7 +57,7 @@
  ],
  "provenance": {
   "spinach": {
-   "created_utc": "2026-10-14T17:38:16Z",
+   "created_utc": "2026-12-28T18:49:33Z",
    "spinach_describe": "2.13",
    "matlab_version": "26.2.0.3386108 (R2026b)",
    "hostname": "MacBook-Pro-8.local",
@@ -67,13 +67,13 @@
    "pool_workers": 11
   },
   "spynach": {
-   "created_utc": "2026-10-26T13:23:31Z",
-   "spynach_describe": "v0.2.0-21-g2e8843c-dirty",
+   "created_utc": "2026-12-28T19:34:17Z",
+   "spynach_describe": "easyspyn-v0.9.0-16-g1494316",
    "python_version": "3.12.5",
    "numpy_version": "2.5.4",
    "scipy_version": "1.18.1",
-   "numba_version": "0.68.0",
-   "hostname": "jerschowlab25.chem.nyu.edu",
+   "numba_version": "0.68.1",
+   "hostname": "MacBook-Pro-8.local",
    "platform": "macOS-26.6.2-arm64-arm-64bit",
    "cores": 12,
    "blas": {

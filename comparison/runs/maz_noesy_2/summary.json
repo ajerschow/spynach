@@ -2,37 +2,37 @@
  "case": "maz_noesy_2",
  "run": "maz_noesy_2",
  "gpu": false,
- "built_utc": "2026-10-26T13:57:01Z",
+ "built_utc": "2026-12-28T19:32:28Z",
  "stages": [
   {
    "label": "create",
-   "spinach": 1.2636935416666666,
-   "spynach": 0.003019375028088689
+   "spinach": 0.861826,
+   "spynach": 0.002619209000840783
   },
   {
    "label": "basis",
-   "spinach": 3.727274291666667,
-   "spynach": 0.047827500151470304
+   "spinach": 2.7551095416666667,
+   "spynach": 0.03824533394072205
   },
   {
    "label": "liquid/noesy",
-   "spinach": 840.808407,
-   "spynach": 1631.3197797080502
+   "spinach": 743.9022405416666,
+   "spynach": 1508.6824255409883
   },
   {
    "label": "processing",
-   "spinach": 0.011591625,
-   "spynach": 0.010864249896258116
+   "spinach": 0.005138041666666667,
+   "spynach": 0.008585833013057709
   },
   {
    "label": "plot",
-   "spinach": 0.14788370833333334,
-   "spynach": 0.18311416707001626
+   "spinach": 0.12600979166666668,
+   "spynach": 0.03683845896739513
   },
   {
    "label": "total (wall clock)",
-   "spinach": 846.1510452916667,
-   "spynach": 1631.574059916893
+   "spinach": 747.7722356666667,
+   "spynach": 1508.774111583014
   }
  ],
  "arrays": [
@@ -57,7 +57,7 @@
  ],
  "provenance": {
   "spinach": {
-   "created_utc": "2026-10-14T17:53:22Z",
+   "created_utc": "2026-12-28T19:02:51Z",
    "spinach_describe": "2.13",
    "matlab_version": "26.2.0.3386108 (R2026b)",
    "hostname": "MacBook-Pro-8.local",
@@ -67,13 +67,13 @@
    "pool_workers": 11
   },
   "spynach": {
-   "created_utc": "2026-10-26T13:56:34Z",
-   "spynach_describe": "v0.2.0-21-g2e8843c-dirty",
+   "created_utc": "2026-12-28T19:32:27Z",
+   "spynach_describe": "easyspyn-v0.9.0-16-g1494316",
    "python_version": "3.12.5",
    "numpy_version": "2.5.4",
    "scipy_version": "1.18.1",
    "numba_version": null,
-   "hostname": "jerschowlab25.chem.nyu.edu",
+   "hostname": "MacBook-Pro-8.local",
    "platform": "macOS-26.6.2-arm64-arm-64bit",
    "cores": 12,
    "blas": {

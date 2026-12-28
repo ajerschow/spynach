@@ -1,0 +1,68 @@
+== li_exchange_equilibrium (spynach at /Users/alexej/Documents/PROG/spynach) -> /Users/alexej/Documents/PROG/spynach/comparison/runs/li_exchange_equilibrium-numba/spynach
+create                                0.0 s
+basis                                 0.0 s
+hamiltonian                           0.0 s
+equilibrium                           0.0 s
+relaxation                            0.0 s
+trajectory                            0.3 s
+Density Operator after equilibrium(H0)
+state vector 2-norm: 1
+16 most populated basis states (state, coeff, number)
+  ....    ....      +1.000e+00    0
+ (1,+0)   ....      +5.751e-06    17
+  ....   (1,+0)     +5.751e-06    2
+ (2,+0)   ....      +1.323e-11    21
+  ....   (2,+0)     +1.323e-11    6
+ (3,+0)   ....      +1.521e-17    27
+  ....   (3,+0)     +1.521e-17    12
+  ....   (1,+1)     +0.000e+00    1
+  ....   (1,-1)     +0.000e+00    3
+  ....   (2,+2)     +0.000e+00    4
+  ....   (2,+1)     +0.000e+00    5
+  ....   (2,-1)     +0.000e+00    7
+  ....   (2,-2)     +0.000e+00    8
+  ....   (3,+3)     +0.000e+00    9
+  ....   (3,+2)     +0.000e+00    10
+  ....   (3,+1)     +0.000e+00    11
+Density Operator after H+1i*K (targeted state)
+state vector 2-norm: 1
+16 most populated basis states (state, coeff, number)
+  ....    ....      +1.000e+00    0
+ (1,+0)   ....      +1.093e-05    17
+  ....   (1,+0)     +5.751e-07    2
+ (2,+0)   ....      +2.513e-11    21
+  ....   (2,+0)     +1.323e-12    6
+ (3,+0)   ....      +2.891e-17    27
+  ....   (3,+0)     +1.521e-18    12
+  ....   (1,+1)     +0.000e+00    1
+  ....   (1,-1)     +0.000e+00    3
+  ....   (2,+2)     +0.000e+00    4
+  ....   (2,+1)     +0.000e+00    5
+  ....   (2,-1)     +0.000e+00    7
+  ....   (2,-2)     +0.000e+00    8
+  ....   (3,+3)     +0.000e+00    9
+  ....   (3,+2)     +0.000e+00    10
+  ....   (3,+1)     +0.000e+00    11
+Density Operator after perturbation + H+1i*R+1i*K
+state vector 2-norm: 1
+16 most populated basis states (state, coeff, number)
+  ....    ....      +1.000e+00    0
+ (1,+0)   ....      +1.093e-05    17
+  ....   (1,+0)     +5.751e-07    2
+ (2,+0)   ....      +2.044e-11    21
+ (3,+0)   ....      +8.747e-12    27
+  ....   (2,+0)     +1.083e-12    6
+  ....   (3,+0)     +4.768e-13    12
+  ....   (1,+1)     +0.000e+00    1
+  ....   (1,-1)     +0.000e+00    3
+  ....   (2,+2)     +0.000e+00    4
+  ....   (2,+1)     +0.000e+00    5
+  ....   (2,-1)     +0.000e+00    7
+  ....   (2,-2)     +0.000e+00    8
+  ....   (3,+3)     +0.000e+00    9
+  ....   (3,+2)     +0.000e+00    10
+  ....   (3,+1)     +0.000e+00    11
+Unity State population in the targeted state: 1
+analysis                              0.1 s
+plot                                  0.1 s
+total                                 0.6 s

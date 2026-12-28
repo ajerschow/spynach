@@ -1,0 +1,566 @@
+{
+  "by_total": [
+    {
+      "function": "run",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/matlab/lang/run.m",
+      "calls": 1,
+      "total_s": 2.605857083333333,
+      "self_s": 0.00020166666666643351
+    },
+    {
+      "function": "run_comparison",
+      "file": "/Users/alexej/Documents/PROG/spynach/comparison/matlab/run_comparison.m",
+      "calls": 1,
+      "total_s": 2.6056554166666666,
+      "self_s": 0.014626708333333127
+    },
+    {
+      "function": "li_exchange_equilibrium_spinach",
+      "file": "/Users/alexej/Documents/PROG/spynach/comparison/cases/li_exchange_equilibrium/li_exchange_equilibrium_spinach.m",
+      "calls": 1,
+      "total_s": 2.5910287083333334,
+      "self_s": 0.072622541666665708
+    },
+    {
+      "function": "create",
+      "file": "/Users/alexej/Documents/PROG/spynach-spinach/kernel/create.m",
+      "calls": 1,
+      "total_s": 0.85955812500000006,
+      "self_s": 0.041891916666666584
+    },
+    {
+      "function": "existentials",
+      "file": "/Users/alexej/Documents/PROG/spynach-spinach/kernel/integrity/existentials.m",
+      "calls": 1,
+      "total_s": 0.61576016666666666,
+      "self_s": 0.61395891666666669
+    },
+    {
+      "function": "parallel_function",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/matlab/lang/parallel_function.m",
+      "calls": 11,
+      "total_s": 0.54828529166666662,
+      "self_s": 0.0094426249999999268
+    },
+    {
+      "function": "relaxation",
+      "file": "/Users/alexej/Documents/PROG/spynach-spinach/kernel/relaxation.m",
+      "calls": 1,
+      "total_s": 0.51006312500000006,
+      "self_s": 0.0026585000000001191
+    },
+    {
+      "function": "hamiltonian",
+      "file": "/Users/alexej/Documents/PROG/spynach-spinach/kernel/hamiltonian.m",
+      "calls": 3,
+      "total_s": 0.43748537499999995,
+      "self_s": 0.095134374999999938
+    },
+    {
+      "function": "parallel_function>distributed_execution",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/matlab/lang/parallel_function.m",
+      "calls": 9,
+      "total_s": 0.42431958333333336,
+      "self_s": 0.017925208333333331
+    },
+    {
+      "function": "redfield_integral_async",
+      "file": "/Users/alexej/Documents/PROG/spynach-spinach/kernel/includes/redfield_integral_async.m",
+      "calls": 1,
+      "total_s": 0.299066,
+      "self_s": 0.020634583333333345
+    },
+    {
+      "function": "legend",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/matlab/graphics/illustration/objects/legend.m",
+      "calls": 4,
+      "total_s": 0.29380529166666663,
+      "self_s": 0.00401029166666661
+    },
+    {
+      "function": "ParforEngine>ParforEngine.getCompleteIntervals",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/parallel/cluster/+parallel/+internal/+parfor/ParforEngine.m",
+      "calls": 41,
+      "total_s": 0.25917508333333333,
+      "self_s": 0.21214629166666668
+    },
+    {
+      "function": "legend>make_legend",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/matlab/graphics/illustration/objects/legend.m",
+      "calls": 4,
+      "total_s": 0.25699733333333336,
+      "self_s": 0.009673833333333326
+    },
+    {
+      "function": "trajan",
+      "file": "/Users/alexej/Documents/PROG/spynach-spinach/kernel/trajan.m",
+      "calls": 3,
+      "total_s": 0.25101679166666668,
+      "self_s": 0.040854
+    },
+    {
+      "function": "ValueStore>ValueStore.put",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/parallel/cluster/+parallel/ValueStore.m",
+      "calls": 10,
+      "total_s": 0.17216662500000002,
+      "self_s": 0.0024052500000000254
+    },
+    {
+      "function": "klegend",
+      "file": "/Users/alexej/Documents/PROG/spynach-spinach/kernel/plotting/klegend.m",
+      "calls": 3,
+      "total_s": 0.16959554166666665,
+      "self_s": 0.0018127916666666466
+    },
+    {
+      "function": "CJSKeyValueStore>CJSKeyValueStore.putVariable",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/parallel/cluster/+parallel/+internal/+keyvalue/CJSKeyValueStore.m",
+      "calls": 10,
+      "total_s": 0.16759074999999998,
+      "self_s": 0.0011607499999999604
+    },
+    {
+      "function": "CJSKeyValueStore>CJSKeyValueStore.putSingleVariable",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/parallel/cluster/+parallel/+internal/+keyvalue/CJSKeyValueStore.m",
+      "calls": 40,
+      "total_s": 0.16643000000000002,
+      "self_s": 0.12226366666666669
+    },
+    {
+      "function": "basis",
+      "file": "/Users/alexej/Documents/PROG/spynach-spinach/kernel/basis.m",
+      "calls": 1,
+      "total_s": 0.16354679166666666,
+      "self_s": 0.015801291666666689
+    },
+    {
+      "function": "Legend.Legend>Legend.set.Axes",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/matlab/graphics/illustration/objects/+matlab/+graphics/+illustration/@Legend/Legend.p",
+      "calls": 4,
+      "total_s": 0.098249333333333341,
+      "self_s": 0.00030466666666666142
+    },
+    {
+      "function": "Legend.Legend>Legend.set.Axes_I",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/matlab/graphics/illustration/objects/+matlab/+graphics/+illustration/@Legend/Legend.p",
+      "calls": 4,
+      "total_s": 0.097758166666666674,
+      "self_s": 0.00028349999999999209
+    },
+    {
+      "function": "Legend.Legend>Legend.setAxesImpl",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/matlab/graphics/illustration/objects/+matlab/+graphics/+illustration/@Legend/Legend.p",
+      "calls": 4,
+      "total_s": 0.097300291666666677,
+      "self_s": 0.0017918749999999983
+    },
+    {
+      "function": "unihash",
+      "file": "/Users/alexej/Documents/PROG/spynach-spinach/kernel/utilities/unihash.m",
+      "calls": 1,
+      "total_s": 0.092825458333333333,
+      "self_s": 0.00061366666666666514
+    },
+    {
+      "function": "legendcolorbarlayout",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/matlab/graphics/graphics/scribe/legendcolorbarlayout.m",
+      "calls": 7,
+      "total_s": 0.091578666666666669,
+      "self_s": 0.0010356666666666708
+    },
+    {
+      "function": "cacheman",
+      "file": "/Users/alexej/Documents/PROG/spynach-spinach/kernel/cache/cacheman.m",
+      "calls": 1,
+      "total_s": 0.087950166666666676,
+      "self_s": 0.0031051250000000002
+    },
+    {
+      "function": "operator",
+      "file": "/Users/alexej/Documents/PROG/spynach-spinach/kernel/operator.m",
+      "calls": 3,
+      "total_s": 0.083184916666666664,
+      "self_s": 0.0056149166666666639
+    },
+    {
+      "function": "Legend.Legend>Legend.Legend",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/matlab/graphics/illustration/objects/+matlab/+graphics/+illustration/@Legend/Legend.p",
+      "calls": 7,
+      "total_s": 0.081555375,
+      "self_s": 0.015529999999999988
+    },
+    {
+      "function": "state",
+      "file": "/Users/alexej/Documents/PROG/spynach-spinach/kernel/state.m",
+      "calls": 5,
+      "total_s": 0.081200041666666653,
+      "self_s": 0.0046407499999999852
+    },
+    {
+      "function": "hold",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/matlab/graphics/graphics/axis/hold.m",
+      "calls": 4,
+      "total_s": 0.072530875,
+      "self_s": 0.013926500000000001
+    },
+    {
+      "function": "ParforEngine>ParforEngine.addInterval",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/parallel/cluster/+parallel/+internal/+parfor/ParforEngine.m",
+      "calls": 109,
+      "total_s": 0.071273833333333328,
+      "self_s": 0.039386083333333329
+    },
+    {
+      "function": "evolution",
+      "file": "/Users/alexej/Documents/PROG/spynach-spinach/kernel/evolution.m",
+      "calls": 2,
+      "total_s": 0.070125083333333324,
+      "self_s": 0.0073215416666666533
+    },
+    {
+      "function": "AxesLayoutManager.AxesLayoutManager>AxesLayoutManager.getManager",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/matlab/graphics/graphics/scribe/+matlab/+graphics/+shape/+internal/@AxesLayoutManager/AxesLayoutManager.p",
+      "calls": 7,
+      "total_s": 0.069376125,
+      "self_s": 0.001682625000000007
+    },
+    {
+      "function": "legend>process_inputs",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/matlab/graphics/illustration/objects/legend.m",
+      "calls": 4,
+      "total_s": 0.063711041666666676,
+      "self_s": 0.0090217916666666675
+    },
+    {
+      "function": "AxesLayoutManager.AxesLayoutManager>AxesLayoutManager.insertAboveAxes",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/matlab/graphics/graphics/scribe/+matlab/+graphics/+shape/+internal/@AxesLayoutManager/AxesLayoutManager.p",
+      "calls": 4,
+      "total_s": 0.057287583333333329,
+      "self_s": 0.0092267916666666575
+    },
+    {
+      "function": "li_exchange_equilibrium_spinach>trajan_data",
+      "file": "/Users/alexej/Documents/PROG/spynach/comparison/cases/li_exchange_equilibrium/li_exchange_equilibrium_spinach.m",
+      "calls": 3,
+      "total_s": 0.047895666666666663,
+      "self_s": 0.042967666666666661
+    },
+    {
+      "function": "Legend.doSetup",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/matlab/graphics/illustration/objects/+matlab/+graphics/+illustration/@Legend/doSetup.p",
+      "calls": 7,
+      "total_s": 0.045697125000000005,
+      "self_s": 0.016834041666666671
+    },
+    {
+      "function": "ismember",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/matlab/ops/ismember.m",
+      "calls": 69,
+      "total_s": 0.044538625,
+      "self_s": 0.007940333333333334
+    },
+    {
+      "function": "report",
+      "file": "/Users/alexej/Documents/PROG/spynach-spinach/kernel/utilities/report.m",
+      "calls": 360,
+      "total_s": 0.044467125,
+      "self_s": 0.035976541666666667
+    },
+    {
+      "function": "evolution>(parfor body)",
+      "file": "/Users/alexej/Documents/PROG/spynach-spinach/kernel/evolution.m",
+      "calls": 8,
+      "total_s": 0.043320750000000005,
+      "self_s": 0.031707750000000007
+    },
+    {
+      "function": "ControlFactory>@(o,~)controlFactory.createControlAndRemoveListener(o)",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/matlab/graphics/graphics/+matlab/+graphics/+interaction/+graphicscontrol/ControlFactory.p",
+      "calls": 8,
+      "total_s": 0.041779166666666673,
+      "self_s": 0.00026908333333334339
+    }
+  ],
+  "by_self": [
+    {
+      "function": "existentials",
+      "file": "/Users/alexej/Documents/PROG/spynach-spinach/kernel/integrity/existentials.m",
+      "calls": 1,
+      "total_s": 0.61576016666666666,
+      "self_s": 0.61395891666666669
+    },
+    {
+      "function": "ParforEngine>ParforEngine.getCompleteIntervals",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/parallel/cluster/+parallel/+internal/+parfor/ParforEngine.m",
+      "calls": 41,
+      "total_s": 0.25917508333333333,
+      "self_s": 0.21214629166666668
+    },
+    {
+      "function": "CJSKeyValueStore>CJSKeyValueStore.putSingleVariable",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/parallel/cluster/+parallel/+internal/+keyvalue/CJSKeyValueStore.m",
+      "calls": 40,
+      "total_s": 0.16643000000000002,
+      "self_s": 0.12226366666666669
+    },
+    {
+      "function": "hamiltonian",
+      "file": "/Users/alexej/Documents/PROG/spynach-spinach/kernel/hamiltonian.m",
+      "calls": 3,
+      "total_s": 0.43748537499999995,
+      "self_s": 0.095134374999999938
+    },
+    {
+      "function": "li_exchange_equilibrium_spinach",
+      "file": "/Users/alexej/Documents/PROG/spynach/comparison/cases/li_exchange_equilibrium/li_exchange_equilibrium_spinach.m",
+      "calls": 1,
+      "total_s": 2.5910287083333334,
+      "self_s": 0.072622541666665708
+    },
+    {
+      "function": "li_exchange_equilibrium_spinach>trajan_data",
+      "file": "/Users/alexej/Documents/PROG/spynach/comparison/cases/li_exchange_equilibrium/li_exchange_equilibrium_spinach.m",
+      "calls": 3,
+      "total_s": 0.047895666666666663,
+      "self_s": 0.042967666666666661
+    },
+    {
+      "function": "create",
+      "file": "/Users/alexej/Documents/PROG/spynach-spinach/kernel/create.m",
+      "calls": 1,
+      "total_s": 0.85955812500000006,
+      "self_s": 0.041891916666666584
+    },
+    {
+      "function": "trajan",
+      "file": "/Users/alexej/Documents/PROG/spynach-spinach/kernel/trajan.m",
+      "calls": 3,
+      "total_s": 0.25101679166666668,
+      "self_s": 0.040854
+    },
+    {
+      "function": "ParforEngine>ParforEngine.addInterval",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/parallel/cluster/+parallel/+internal/+parfor/ParforEngine.m",
+      "calls": 109,
+      "total_s": 0.071273833333333328,
+      "self_s": 0.039386083333333329
+    },
+    {
+      "function": "report",
+      "file": "/Users/alexej/Documents/PROG/spynach-spinach/kernel/utilities/report.m",
+      "calls": 360,
+      "total_s": 0.044467125,
+      "self_s": 0.035976541666666667
+    },
+    {
+      "function": "legend>find_legend",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/matlab/graphics/illustration/objects/legend.m",
+      "calls": 11,
+      "total_s": 0.032600333333333335,
+      "self_s": 0.03228
+    },
+    {
+      "function": "evolution>(parfor body)",
+      "file": "/Users/alexej/Documents/PROG/spynach-spinach/kernel/evolution.m",
+      "calls": 8,
+      "total_s": 0.043320750000000005,
+      "self_s": 0.031707750000000007
+    },
+    {
+      "function": "CJSKeyValueStore>iWriteDataFile",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/parallel/cluster/+parallel/+internal/+keyvalue/CJSKeyValueStore.m",
+      "calls": 40,
+      "total_s": 0.03049429166666667,
+      "self_s": 0.03049429166666667
+    },
+    {
+      "function": "table.saveobj",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/matlab/datatypes/tabular/@table/saveobj.p",
+      "calls": 160,
+      "total_s": 0.03188775,
+      "self_s": 0.022026208333333332
+    },
+    {
+      "function": "redfield_integral_async",
+      "file": "/Users/alexej/Documents/PROG/spynach-spinach/kernel/includes/redfield_integral_async.m",
+      "calls": 1,
+      "total_s": 0.299066,
+      "self_s": 0.020634583333333345
+    },
+    {
+      "function": "shouldAutoCreate",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/parallel/cluster/+parallel/+internal/+parpool/shouldAutoCreate.m",
+      "calls": 25,
+      "total_s": 0.018922666666666667,
+      "self_s": 0.018922666666666667
+    },
+    {
+      "function": "num2str",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/matlab/strfun/num2str.m",
+      "calls": 662,
+      "total_s": 0.033656124999999995,
+      "self_s": 0.018165083333333325
+    },
+    {
+      "function": "CJSKeyValueStore>CJSKeyValueStore.getSingleVariable",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/parallel/cluster/+parallel/+internal/+keyvalue/CJSKeyValueStore.m",
+      "calls": 10,
+      "total_s": 0.034086000000000005,
+      "self_s": 0.018109500000000004
+    },
+    {
+      "function": "parallel_function>distributed_execution",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/matlab/lang/parallel_function.m",
+      "calls": 9,
+      "total_s": 0.42431958333333336,
+      "self_s": 0.017925208333333331
+    },
+    {
+      "function": "superop",
+      "file": "/Users/alexej/Documents/PROG/spynach-spinach/kernel/operators/superop.m",
+      "calls": 6,
+      "total_s": 0.037245291666666666,
+      "self_s": 0.017393291666666668
+    },
+    {
+      "function": "unique",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/matlab/ops/unique.m",
+      "calls": 94,
+      "total_s": 0.030689541666666664,
+      "self_s": 0.017085874999999997
+    },
+    {
+      "function": "cell.ismember",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/matlab/ops/@cell/ismember.m",
+      "calls": 4287,
+      "total_s": 0.017004208333333333,
+      "self_s": 0.017004208333333333
+    },
+    {
+      "function": "Legend.doSetup",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/matlab/graphics/illustration/objects/+matlab/+graphics/+illustration/@Legend/doSetup.p",
+      "calls": 7,
+      "total_s": 0.045697125000000005,
+      "self_s": 0.016834041666666671
+    },
+    {
+      "function": "basis",
+      "file": "/Users/alexej/Documents/PROG/spynach-spinach/kernel/basis.m",
+      "calls": 1,
+      "total_s": 0.16354679166666666,
+      "self_s": 0.015801291666666689
+    },
+    {
+      "function": "Legend.Legend>Legend.Legend",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/matlab/graphics/illustration/objects/+matlab/+graphics/+illustration/@Legend/Legend.p",
+      "calls": 7,
+      "total_s": 0.081555375,
+      "self_s": 0.015529999999999988
+    },
+    {
+      "function": "ismember>ismemberR2012a",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/matlab/ops/ismember.m",
+      "calls": 69,
+      "total_s": 0.036433,
+      "self_s": 0.015261083333333335
+    },
+    {
+      "function": "CJSKeyValueStore>@(key)obj.KeyFileStore.remove(key)",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/parallel/cluster/+parallel/+internal/+keyvalue/CJSKeyValueStore.m",
+      "calls": 10,
+      "total_s": 0.015213250000000003,
+      "self_s": 0.015213250000000003
+    },
+    {
+      "function": "FlyweightRegistry>FlyweightRegistry.isKey",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/matlab/parallel/+matlab/+internal/+parallel/FlyweightRegistry.m",
+      "calls": 7,
+      "total_s": 0.014774708333333334,
+      "self_s": 0.014774708333333334
+    },
+    {
+      "function": "run_comparison",
+      "file": "/Users/alexej/Documents/PROG/spynach/comparison/matlab/run_comparison.m",
+      "calls": 1,
+      "total_s": 2.6056554166666666,
+      "self_s": 0.014626708333333127
+    },
+    {
+      "function": "hold",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/matlab/graphics/graphics/axis/hold.m",
+      "calls": 4,
+      "total_s": 0.072530875,
+      "self_s": 0.013926500000000001
+    },
+    {
+      "function": "unique>uniqueR2012a",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/matlab/ops/unique.m",
+      "calls": 59,
+      "total_s": 0.013074208333333334,
+      "self_s": 0.013074208333333334
+    },
+    {
+      "function": "Legend.doMethod",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/matlab/graphics/illustration/objects/+matlab/+graphics/+illustration/@Legend/doMethod.p",
+      "calls": 14,
+      "total_s": 0.01375,
+      "self_s": 0.012282208333333332
+    },
+    {
+      "function": "corrfun",
+      "file": "/Users/alexej/Documents/PROG/spynach-spinach/kernel/utilities/corrfun.m",
+      "calls": 25,
+      "total_s": 0.01441275,
+      "self_s": 0.011393541666666666
+    },
+    {
+      "function": "clean_up",
+      "file": "/Users/alexej/Documents/PROG/spynach-spinach/kernel/utilities/clean_up.m",
+      "calls": 27,
+      "total_s": 0.012297791666666665,
+      "self_s": 0.010975833333333332
+    },
+    {
+      "function": "tabular.parenReference",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/matlab/datatypes/tabular/@tabular/parenReference.m",
+      "calls": 23,
+      "total_s": 0.028409625,
+      "self_s": 0.01024025
+    },
+    {
+      "function": "axis/private/labelcheck",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/matlab/graphics/graphics/axis/private/labelcheck.m",
+      "calls": 7,
+      "total_s": 0.01318625,
+      "self_s": 0.010165583333333334
+    },
+    {
+      "function": "ParforEngine>ParforEngine.buildParforController",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/parallel/cluster/+parallel/+internal/+parfor/ParforEngine.m",
+      "calls": 9,
+      "total_s": 0.023359625000000002,
+      "self_s": 0.010104291666666668
+    },
+    {
+      "function": "RandStream.RandStream>RandStream.shuffleSeed",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/matlab/randfun/@RandStream/RandStream.m",
+      "calls": 1,
+      "total_s": 0.010431291666666667,
+      "self_s": 0.0100795
+    },
+    {
+      "function": "WeakReference>WeakReference.WeakReference",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/matlab/lang/+matlab/+lang/WeakReference.m",
+      "calls": 66,
+      "total_s": 0.0098247916666666657,
+      "self_s": 0.0098247916666666657
+    },
+    {
+      "function": "legend>make_legend",
+      "file": "/Applications/MATLAB_R2026b.app/toolbox/matlab/graphics/illustration/objects/legend.m",
+      "calls": 4,
+      "total_s": 0.25699733333333336,
+      "self_s": 0.009673833333333326
+    }
+  ]
+}

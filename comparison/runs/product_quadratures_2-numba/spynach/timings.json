@@ -1,0 +1,17 @@
+{
+  "stages": [
+    {
+      "label": "reference",
+      "seconds": 4.148801833973266
+    },
+    {
+      "label": "benchmark",
+      "seconds": 26.883374875062145
+    },
+    {
+      "label": "plot",
+      "seconds": 0.1080917080398649
+    }
+  ],
+  "total_s": 31.141419249936007
+}

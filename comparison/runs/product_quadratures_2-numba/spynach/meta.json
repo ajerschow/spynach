@@ -1,0 +1,27 @@
+{
+  "side": "spynach",
+  "case": "product_quadratures_2",
+  "created_utc": "2026-12-28T19:40:09Z",
+  "spynach_root": "/Users/alexej/Documents/PROG/spynach",
+  "spynach_commit": "14943161bf868d16b2593af7821ead32b16d3803",
+  "spynach_describe": "easyspyn-v0.9.0-16-g1494316",
+  "spynach_dirty": false,
+  "spynach_version": "0.9.0",
+  "python_version": "3.12.5",
+  "numpy_version": "2.5.4",
+  "scipy_version": "1.18.1",
+  "numba_version": "0.68.1",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "hostname": "MacBook-Pro-8.local",
+  "cores": 12,
+  "blas": {
+    "numpy": "accelerate",
+    "scipy": "Accelerate"
+  },
+  "thread_env": {
+    "OPENBLAS_NUM_THREADS": "4"
+  },
+  "gpu": false,
+  "gpu_device": "",
+  "options": {}
+}

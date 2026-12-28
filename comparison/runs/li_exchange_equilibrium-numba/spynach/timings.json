@@ -1,0 +1,37 @@
+{
+  "stages": [
+    {
+      "label": "create",
+      "seconds": 0.00038062501698732376
+    },
+    {
+      "label": "basis",
+      "seconds": 0.0004348340444266796
+    },
+    {
+      "label": "hamiltonian",
+      "seconds": 0.010896792053245008
+    },
+    {
+      "label": "equilibrium",
+      "seconds": 0.000899875070899725
+    },
+    {
+      "label": "relaxation",
+      "seconds": 0.02915820910129696
+    },
+    {
+      "label": "trajectory",
+      "seconds": 0.31986441696062684
+    },
+    {
+      "label": "analysis",
+      "seconds": 0.06971904204692692
+    },
+    {
+      "label": "plot",
+      "seconds": 0.1341816249769181
+    }
+  ],
+  "total_s": 0.5668811670038849
+}

@@ -1,10 +1,10 @@
-== li_exchange_equilibrium (spynach at /workspace) -> /workspace/comparison/runs/li_exchange_equilibrium/spynach
+== li_exchange_equilibrium (spynach at /Users/alexej/Documents/PROG/spynach) -> /Users/alexej/Documents/PROG/spynach/comparison/runs/li_exchange_equilibrium/spynach
 create                                0.0 s
 basis                                 0.0 s
 hamiltonian                           0.0 s
 equilibrium                           0.0 s
 relaxation                            0.0 s
-trajectory                            0.2 s
+trajectory                            0.3 s
 Density Operator after equilibrium(H0)
 state vector 2-norm: 1
 16 most populated basis states (state, coeff, number)
@@ -64,5 +64,5 @@ state vector 2-norm: 1
   ....   (3,+1)     +0.000e+00    11
 Unity State population in the targeted state: 1
 analysis                              0.1 s
-plot                                  0.2 s
+plot                                  0.1 s
 total                                 0.6 s
