@@ -230,8 +230,9 @@ tolerance and measured difference. To check a workflow of your own against
 a Spinach run, see the section
 [Checking your own workflow against Spinach](docs/coming-from-spinach.md#checking-your-own-workflow-against-spinach).
 
-- Spin operators match Spinach to 1 ulp: MATLAB evaluates `2^(-1/2)` one ulp
-  below the correctly rounded value, so Spinach's `Lz` is `0.4999999999999999`.
+- Spin operators match Spinach exactly: MATLAB evaluates `2^(-1/2)` one ulp
+  below the correctly rounded value, so Spinach's `Lz` is `0.4999999999999999`,
+  and Spynach reproduces that value.
 - Spinach rounds Hamiltonian elements to a 1e-10 rad/s grid (`clean_up`) after
   summing terms in random order, so Spinach itself reproduces only to about
   one grid step per element; FIDs therefore agree to ~1e-10 x acquisition time.

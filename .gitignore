@@ -22,3 +22,6 @@ dist/
 
 # Publications and study material of other authors, one subfolder per topic (not redistributed)
 background-materials/
+
+# Article draft: private until the preprint exists
+paper/

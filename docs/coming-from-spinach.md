@@ -273,8 +273,9 @@ dipolar couplings), `inter.giant`, `inter.suscept`,
 `inter.order_matrix`, the Lindblad/DNP relaxation fields,
 `inter.chem.flux_rate`/`flux_type` (magnetisation flux), `inter.chem.rp_*`
 (radical pair kinetics), and bosonic modes
-(cavities, phonons, transmons). The `kinetics` superoperator itself is
-not ported yet either; see [Calculation modalities](#calculation-modalities).
+(cavities, phonons, transmons). The `kinetics` superoperator is ported
+for first-order exchange between chemical subsystems only; see
+[Calculation modalities](#calculation-modalities).
 
 ## Basis: `bas`
 

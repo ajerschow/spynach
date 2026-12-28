@@ -315,12 +315,7 @@ print(
 plot_time_series(
     t,
     [m[:, 2], np.hypot(m[:, 0], m[:, 1]), m_z, m_perp],
-    names=[
-        "m_z (simulation)",
-        "m_perp (simulation)",
-        "tanh (closed form, on top of it)",
-        "sech (closed form, on top of it)",
-    ],
+    names=["m_z", "m_perp", "tanh (closed form)", "sech (closed form)"],
     xlabel="time, seconds",
     ylabel="magnetisation / equilibrium",
     title=f"Radiation damping from 170°, 1/T_rd = {rate:g} s⁻¹",
@@ -329,7 +324,7 @@ plot_time_series(
 
 ![Radiation damping of one spin against the Bloembergen-Pound closed form](figures/radiation-damping-closed-form.png)
 
-The deviation is the integration error of `LG4` at this step; `RKMK-DP8`
+The closed forms lie on top of the simulated curves. The deviation is the integration error of `LG4` at this step; `RKMK-DP8`
 takes it to roundoff. The closed form is exact for a single spin without
 relaxation, and the same code runs unchanged with `L0 = H + 1j * R` of any
 spin system.
