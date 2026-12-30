@@ -1,0 +1,1047 @@
+[
+ {
+  "case": "noesy_strychnine",
+  "arrays": {
+   "fid_cos": {
+    "shapes": {
+     "spinach": [
+      512,
+      512
+     ],
+     "spynach": [
+      512,
+      512
+     ],
+     "spintropy": [
+      512,
+      512
+     ]
+    },
+    "spynach-spinach": {
+     "rel": 2.186879884690997e-12,
+     "max_abs": 3.968179951296946e-16,
+     "at": [
+      0,
+      0
+     ],
+     "scale": 0.00020377788347038575
+    },
+    "spintropy-spinach": {
+     "rel": 2.033867374335161e-06,
+     "max_abs": 1.745803625967984e-10,
+     "at": [
+      30,
+      334
+     ],
+     "scale": 0.00020377788347038575
+    },
+    "spynach-spintropy": {
+     "rel": 2.0338674001425184e-06,
+     "max_abs": 1.7458036272407516e-10,
+     "at": [
+      30,
+      334
+     ],
+     "scale": 0.00020377788377429914
+    }
+   },
+   "fid_sin": {
+    "shapes": {
+     "spinach": [
+      512,
+      512
+     ],
+     "spynach": [
+      512,
+      512
+     ],
+     "spintropy": [
+      512,
+      512
+     ]
+    },
+    "spynach-spinach": {
+     "rel": 2.2673931934837546e-12,
+     "max_abs": 1.6273433920888467e-16,
+     "at": [
+      312,
+      1
+     ],
+     "scale": 0.00019260197931265837
+    },
+    "spintropy-spinach": {
+     "rel": 2.0369984666565563e-06,
+     "max_abs": 1.6187263255151096e-10,
+     "at": [
+      30,
+      333
+     ],
+     "scale": 0.00019260197931265837
+    },
+    "spynach-spintropy": {
+     "rel": 2.0369984929975547e-06,
+     "max_abs": 1.6187263310138253e-10,
+     "at": [
+      30,
+      333
+     ],
+     "scale": 0.0001926019772707813
+    }
+   },
+   "spectrum": {
+    "shapes": {
+     "spinach": [
+      2048,
+      2048
+     ],
+     "spynach": [
+      2048,
+      2048
+     ],
+     "spintropy": [
+      2048,
+      2048
+     ]
+    },
+    "spynach-spinach": {
+     "rel": 1.315926914268026e-12,
+     "max_abs": 1.2680761591078894e-12,
+     "at": [
+      1517,
+      1513
+     ],
+     "scale": 0.5337998692622299
+    },
+    "spintropy-spinach": {
+     "rel": 8.571349271434166e-07,
+     "max_abs": 5.759318077032338e-07,
+     "at": [
+      1702,
+      1709
+     ],
+     "scale": 0.5337998692622299
+    },
+    "spynach-spintropy": {
+     "rel": 8.571349569765715e-07,
+     "max_abs": 5.759318411591871e-07,
+     "at": [
+      1702,
+      1709
+     ],
+     "scale": 0.5337999102844656
+    }
+   }
+  },
+  "spintropy": {
+   "spintropy": "2.13.1",
+   "python": "3.12.5",
+   "numpy": "2.6.0",
+   "scipy": "1.18.1",
+   "created_utc": "2026-12-30T13:01:17Z",
+   "options": {}
+  }
+ },
+ {
+  "case": "zulf_pf6_1d",
+  "arrays": {
+   "coil_x": {
+    "shapes": {
+     "spinach": [
+      16384,
+      1
+     ],
+     "spynach": [
+      16384
+     ],
+     "spintropy": [
+      16384,
+      1
+     ]
+    },
+    "spynach-spinach": {
+     "rel": 0.0,
+     "max_abs": 0.0,
+     "at": [
+      0
+     ],
+     "scale": 0.3535533905932738
+    },
+    "spintropy-spinach": {
+     "rel": 6.72369458051531e-05,
+     "max_abs": 5.912116148523716e-05,
+     "at": [
+      4096,
+      0
+     ],
+     "scale": 0.3535533905932738
+    },
+    "spynach-spintropy": {
+     "rel": 6.723772812291124e-05,
+     "max_abs": 5.912116148523716e-05,
+     "at": [
+      4096
+     ],
+     "scale": 0.3535533905932738
+    }
+   },
+   "coil_z": {
+    "shapes": {
+     "spinach": [
+      16384,
+      1
+     ],
+     "spynach": [
+      16384
+     ],
+     "spintropy": [
+      16384,
+      1
+     ]
+    },
+    "spynach-spinach": {
+     "rel": 0.0,
+     "max_abs": 0.0,
+     "at": [
+      0
+     ],
+     "scale": 0.5
+    },
+    "spintropy-spinach": {
+     "rel": 6.723694580515917e-05,
+     "max_abs": 8.360994839567981e-05,
+     "at": [
+      8192,
+      0
+     ],
+     "scale": 0.5
+    },
+    "spynach-spintropy": {
+     "rel": 6.72377281229173e-05,
+     "max_abs": 8.360994839567981e-05,
+     "at": [
+      8192
+     ],
+     "scale": 0.5
+    }
+   },
+   "fid": {
+    "shapes": {
+     "spinach": [
+      16384,
+      1
+     ],
+     "spynach": [
+      16384
+     ],
+     "spintropy": [
+      16384
+     ]
+    },
+    "spynach-spinach": {
+     "rel": 1.5205116710574192e-12,
+     "max_abs": 1.4456532571100176e-17,
+     "at": [
+      13555
+     ],
+     "scale": 4.738068891838056e-06
+    },
+    "spintropy-spinach": {
+     "rel": 0.00045758986427114304,
+     "max_abs": 6.012939156616451e-09,
+     "at": [
+      16266
+     ],
+     "scale": 4.738068891838056e-06
+    },
+    "spynach-spintropy": {
+     "rel": 0.00045740336460202625,
+     "max_abs": 6.012939143525557e-09,
+     "at": [
+      16266
+     ],
+     "scale": 4.739928709659206e-06
+    }
+   },
+   "rho0": {
+    "shapes": {
+     "spinach": [
+      16384,
+      1
+     ],
+     "spynach": [
+      16384
+     ],
+     "spintropy": [
+      16384,
+      1
+     ]
+    },
+    "spynach-spinach": {
+     "rel": 0.0,
+     "max_abs": 0.0,
+     "at": [
+      0
+     ],
+     "scale": 1.0
+    },
+    "spintropy-spinach": {
+     "rel": 0.0,
+     "max_abs": 0.0,
+     "at": [
+      0,
+      0
+     ],
+     "scale": 1.0
+    },
+    "spynach-spintropy": {
+     "rel": 0.0,
+     "max_abs": 0.0,
+     "at": [
+      0
+     ],
+     "scale": 1.0
+    }
+   },
+   "rho_pulse": {
+    "shapes": {
+     "spinach": [
+      16384,
+      1
+     ],
+     "spynach": [
+      16384
+     ],
+     "spintropy": [
+      16384,
+      1
+     ]
+    },
+    "spynach-spinach": {
+     "rel": 2.4194934185649157e-22,
+     "max_abs": 5.294900309401146e-23,
+     "at": [
+      8320
+     ],
+     "scale": 1.0
+    },
+    "spintropy-spinach": {
+     "rel": 1.94742371835857e-09,
+     "max_abs": 6.372051356519131e-10,
+     "at": [
+      2,
+      0
+     ],
+     "scale": 1.0
+    },
+    "spynach-spintropy": {
+     "rel": 1.947423718358573e-09,
+     "max_abs": 6.372051356519131e-10,
+     "at": [
+      2
+     ],
+     "scale": 1.0
+    }
+   },
+   "spectrum": {
+    "shapes": {
+     "spinach": [
+      16384,
+      1
+     ],
+     "spynach": [
+      16384
+     ],
+     "spintropy": [
+      16384
+     ]
+    },
+    "spynach-spinach": {
+     "rel": 8.075218208154653e-11,
+     "max_abs": 2.0385038038922194e-14,
+     "at": [
+      8190
+     ],
+     "scale": 0.0001576786730994443
+    },
+    "spintropy-spinach": {
+     "rel": 0.014158192770090608,
+     "max_abs": 2.5501648066919245e-06,
+     "at": [
+      5223
+     ],
+     "scale": 0.0001576786730994443
+    },
+    "spynach-spintropy": {
+     "rel": 0.014156249127376808,
+     "max_abs": 2.55016480667408e-06,
+     "at": [
+      11161
+     ],
+     "scale": 0.00015927632565270058
+    }
+   }
+  },
+  "spintropy": {
+   "spintropy": "2.13.1",
+   "python": "3.12.5",
+   "numpy": "2.6.0",
+   "scipy": "1.18.1",
+   "created_utc": "2026-12-30T13:02:24Z",
+   "options": {}
+  }
+ },
+ {
+  "case": "maz_noesy_2",
+  "arrays": {
+   "fid_cos": {
+    "shapes": {
+     "spinach": [
+      256,
+      256
+     ],
+     "spynach": [
+      256,
+      256
+     ],
+     "spintropy": [
+      256,
+      256
+     ]
+    },
+    "spynach-spinach": {
+     "rel": 1.1337953219001728e-13,
+     "max_abs": 4.9085867407251306e-14,
+     "at": [
+      14,
+      14
+     ],
+     "scale": 1.5233475209960927
+    },
+    "spintropy-spinach": {
+     "rel": 5.0234034134633786e-05,
+     "max_abs": 0.00011949229146890339,
+     "at": [
+      0,
+      0
+     ],
+     "scale": 1.5233475209960927
+    },
+    "spynach-spintropy": {
+     "rel": 5.023292421229063e-05,
+     "max_abs": 0.00011949229149910146,
+     "at": [
+      0,
+      0
+     ],
+     "scale": 1.5234670132875616
+    }
+   },
+   "fid_sin": {
+    "shapes": {
+     "spinach": [
+      256,
+      256
+     ],
+     "spynach": [
+      256,
+      256
+     ],
+     "spintropy": [
+      256,
+      256
+     ]
+    },
+    "spynach-spinach": {
+     "rel": 1.2354984092825186e-13,
+     "max_abs": 4.5176761060430575e-14,
+     "at": [
+      14,
+      3
+     ],
+     "scale": 1.0635321378549336
+    },
+    "spintropy-spinach": {
+     "rel": 3.921511062871064e-05,
+     "max_abs": 8.758284213972178e-05,
+     "at": [
+      0,
+      7
+     ],
+     "scale": 1.0635321378549336
+    },
+    "spynach-spintropy": {
+     "rel": 3.921478319005712e-05,
+     "max_abs": 8.758284213891687e-05,
+     "at": [
+      0,
+      7
+     ],
+     "scale": 1.0636003907046392
+    }
+   },
+   "spectrum": {
+    "shapes": {
+     "spinach": [
+      1024,
+      1024
+     ],
+     "spynach": [
+      1024,
+      1024
+     ],
+     "spintropy": [
+      1024,
+      1024
+     ]
+    },
+    "spynach-spinach": {
+     "rel": 1.0976789651779844e-13,
+     "max_abs": 2.849648124786013e-10,
+     "at": [
+      586,
+      587
+     ],
+     "scale": 1321.6172000321876
+    },
+    "spintropy-spinach": {
+     "rel": 4.8778882430421146e-05,
+     "max_abs": 0.04337110768728309,
+     "at": [
+      184,
+      191
+     ],
+     "scale": 1321.6172000321876
+    },
+    "spynach-spintropy": {
+     "rel": 4.8778166589219456e-05,
+     "max_abs": 0.043371107687252386,
+     "at": [
+      184,
+      191
+     ],
+     "scale": 1321.6240546046445
+    }
+   }
+  },
+  "spintropy": {
+   "spintropy": "2.13.1",
+   "python": "3.12.5",
+   "numpy": "2.6.0",
+   "scipy": "1.18.1",
+   "created_utc": "2026-12-30T13:36:38Z",
+   "options": {}
+  }
+ },
+ {
+  "case": "li_exchange_equilibrium",
+  "arrays": {
+   "coh_order": {
+    "shapes": {
+     "spinach": [
+      7,
+      200001
+     ],
+     "spynach": [
+      7,
+      200001
+     ],
+     "spintropy": [
+      7,
+      200001
+     ]
+    },
+    "spynach-spinach": {
+     "rel": 3.894555334315308e-13,
+     "max_abs": 1.0962300403365155e-17,
+     "at": [
+      3,
+      184761
+     ],
+     "scale": 1.0941583182313415e-05
+    },
+    "spintropy-spinach": {
+     "rel": 1.080877921443708e-05,
+     "max_abs": 1.183703008776903e-10,
+     "at": [
+      3,
+      39883
+     ],
+     "scale": 1.0941583182313415e-05
+    },
+    "spynach-spintropy": {
+     "rel": 1.0808896258391461e-05,
+     "max_abs": 1.1837030186024851e-10,
+     "at": [
+      3,
+      39876
+     ],
+     "scale": 1.0941465145476333e-05
+    }
+   },
+   "corr_order": {
+    "shapes": {
+     "spinach": [
+      1,
+      200001
+     ],
+     "spynach": [
+      1,
+      200001
+     ],
+     "spintropy": [
+      1,
+      200001
+     ]
+    },
+    "spynach-spinach": {
+     "rel": 3.894555334315016e-13,
+     "max_abs": 1.0962300403365155e-17,
+     "at": [
+      0,
+      184761
+     ],
+     "scale": 1.0941583182313415e-05
+    },
+    "spintropy-spinach": {
+     "rel": 1.080877921443627e-05,
+     "max_abs": 1.183703008776903e-10,
+     "at": [
+      0,
+      39883
+     ],
+     "scale": 1.0941583182313415e-05
+    },
+    "spynach-spintropy": {
+     "rel": 1.0808896258391461e-05,
+     "max_abs": 1.1837030186024851e-10,
+     "at": [
+      0,
+      39876
+     ],
+     "scale": 1.0941465145476333e-05
+    }
+   },
+   "rho_eq": {
+    "shapes": {
+     "spinach": [
+      31,
+      1
+     ],
+     "spynach": [
+      31
+     ],
+     "spintropy": [
+      31,
+      1
+     ]
+    },
+    "spynach-spinach": {
+     "rel": 1.1978854817791333e-21,
+     "max_abs": 8.470329472543003e-22,
+     "at": [
+      2
+     ],
+     "scale": 1.0
+    },
+    "spintropy-spinach": {
+     "rel": 8.682771569031193e-11,
+     "max_abs": 6.13964665613614e-11,
+     "at": [
+      17,
+      0
+     ],
+     "scale": 1.0
+    },
+    "spynach-spintropy": {
+     "rel": 8.682771569150988e-11,
+     "max_abs": 6.139646656220843e-11,
+     "at": [
+      17
+     ],
+     "scale": 1.0
+    }
+   },
+   "rho_eq_ex": {
+    "shapes": {
+     "spinach": [
+      31,
+      1
+     ],
+     "spynach": [
+      31
+     ],
+     "spintropy": [
+      31,
+      1
+     ]
+    },
+    "spynach-spinach": {
+     "rel": 2.6175762511470618e-18,
+     "max_abs": 2.613943675226771e-18,
+     "at": [
+      17
+     ],
+     "scale": 1.0
+    },
+    "spintropy-spinach": {
+     "rel": 1.1681474430652721e-10,
+     "max_abs": 1.1665328639916283e-10,
+     "at": [
+      17,
+      0
+     ],
+     "scale": 1.0
+    },
+    "spynach-spintropy": {
+     "rel": 1.168147469241036e-10,
+     "max_abs": 1.166532890131065e-10,
+     "at": [
+      17
+     ],
+     "scale": 1.0
+    }
+   },
+   "rho_final": {
+    "shapes": {
+     "spinach": [
+      31,
+      1
+     ],
+     "spynach": [
+      31
+     ],
+     "spintropy": [
+      31
+     ]
+    },
+    "spynach-spinach": {
+     "rel": 9.860748882762091e-18,
+     "max_abs": 9.825582188149884e-18,
+     "at": [
+      17
+     ],
+     "scale": 1.0
+    },
+    "spintropy-spinach": {
+     "rel": 1.1982045269400837e-10,
+     "max_abs": 1.1814041269854578e-10,
+     "at": [
+      17
+     ],
+     "scale": 1.0
+    },
+    "spynach-spintropy": {
+     "rel": 1.1982046231753096e-10,
+     "max_abs": 1.1814042252412797e-10,
+     "at": [
+      17
+     ],
+     "scale": 1.0
+    }
+   },
+   "spin_total": {
+    "shapes": {
+     "spinach": [
+      2,
+      200001
+     ],
+     "spynach": [
+      2,
+      200001
+     ],
+     "spintropy": [
+      2,
+      200001
+     ]
+    },
+    "spynach-spinach": {
+     "rel": 3.894620625864945e-13,
+     "max_abs": 1.0948747876209086e-17,
+     "at": [
+      0,
+      184761
+     ],
+     "scale": 1.0926460048529286e-05
+    },
+    "spintropy-spinach": {
+     "rel": 1.0808779459883032e-05,
+     "max_abs": 1.1820802861805526e-10,
+     "at": [
+      0,
+      39883
+     ],
+     "scale": 1.0926460048529286e-05
+    },
+    "spynach-spintropy": {
+     "rel": 1.0808896503843757e-05,
+     "max_abs": 1.1820802959891942e-10,
+     "at": [
+      0,
+      39880
+     ],
+     "scale": 1.0926342173292887e-05
+    }
+   },
+   "tensors": {
+    "shapes": {
+     "spinach": [
+      3,
+      200001
+     ],
+     "spynach": [
+      3,
+      200001
+     ],
+     "spintropy": [
+      3,
+      200001
+     ]
+    },
+    "spynach-spinach": {
+     "rel": 3.902892034285509e-13,
+     "max_abs": 1.2276895537503829e-17,
+     "at": [
+      0,
+      184760
+     ],
+     "scale": 1.2249993470186753e-05
+    },
+    "spintropy-spinach": {
+     "rel": 1.093711853616901e-05,
+     "max_abs": 1.3252522449966645e-10,
+     "at": [
+      0,
+      39878
+     ],
+     "scale": 1.2249993470186753e-05
+    },
+    "spynach-spintropy": {
+     "rel": 1.0937236963516665e-05,
+     "max_abs": 1.3252522560419742e-10,
+     "at": [
+      0,
+      39877
+     ],
+     "scale": 1.2249861318327505e-05
+    }
+   },
+   "time_eq": {
+    "shapes": {
+     "spinach": [
+      1,
+      200001
+     ],
+     "spynach": [
+      200001
+     ],
+     "spintropy": [
+      200001
+     ]
+    },
+    "spynach-spinach": {
+     "rel": 1.0805933926139116e-16,
+     "max_abs": 1.1102230246251565e-16,
+     "at": [
+      100002
+     ],
+     "scale": 1.0
+    },
+    "spintropy-spinach": {
+     "rel": 1.0805933926139116e-16,
+     "max_abs": 1.1102230246251565e-16,
+     "at": [
+      100002
+     ],
+     "scale": 1.0
+    },
+    "spynach-spintropy": {
+     "rel": 0.0,
+     "max_abs": 0.0,
+     "at": [
+      0
+     ],
+     "scale": 1.0
+    }
+   },
+   "unit_population": {
+    "shapes": {
+     "spinach": [
+      1,
+      1
+     ],
+     "spynach": [],
+     "spintropy": [
+      1,
+      1
+     ]
+    },
+    "spynach-spinach": {
+     "rel": 0.0,
+     "max_abs": 0.0,
+     "at": [],
+     "scale": 1.0
+    },
+    "spintropy-spinach": {
+     "rel": 0.0,
+     "max_abs": 0.0,
+     "at": [
+      0,
+      0
+     ],
+     "scale": 1.0
+    },
+    "spynach-spintropy": {
+     "rel": 0.0,
+     "max_abs": 0.0,
+     "at": [],
+     "scale": 1.0
+    }
+   }
+  },
+  "spintropy": {
+   "spintropy": "2.13.1",
+   "python": "3.12.5",
+   "numpy": "2.6.0",
+   "scipy": "1.18.1",
+   "created_utc": "2026-12-30T13:36:41Z",
+   "options": {}
+  }
+ },
+ {
+  "case": "product_quadratures_2",
+  "arrays": {
+   "bench": {
+    "shapes": {
+     "spinach": [
+      10,
+      7
+     ],
+     "spynach": [
+      10,
+      7
+     ],
+     "spintropy": [
+      10,
+      7
+     ]
+    },
+    "spynach-spinach": {
+     "rel": 0.00022473515614107936,
+     "max_abs": 0.00037885768380407567,
+     "at": [
+      0,
+      3
+     ],
+     "scale": 1.1973445547924417
+    },
+    "spintropy-spinach": {
+     "rel": 0.00022473515614107936,
+     "max_abs": 0.00037885768380407567,
+     "at": [
+      0,
+      3
+     ],
+     "scale": 1.1973445547924417
+    },
+    "spynach-spintropy": {
+     "rel": 0.0,
+     "max_abs": 0.0,
+     "at": [
+      0,
+      0
+     ],
+     "scale": 1.1973445547924688
+    }
+   },
+   "mu_traj": {
+    "shapes": {
+     "spinach": [
+      3,
+      4096
+     ],
+     "spynach": [
+      3,
+      4096
+     ],
+     "spintropy": [
+      3,
+      4096
+     ]
+    },
+    "spynach-spinach": {
+     "rel": 9.153072484646077e-15,
+     "max_abs": 4.829470157119431e-15,
+     "at": [
+      2,
+      784
+     ],
+     "scale": 0.9993908270190958
+    },
+    "spintropy-spinach": {
+     "rel": 9.153072484646077e-15,
+     "max_abs": 4.829470157119431e-15,
+     "at": [
+      2,
+      784
+     ],
+     "scale": 0.9993908270190958
+    },
+    "spynach-spintropy": {
+     "rel": 0.0,
+     "max_abs": 0.0,
+     "at": [
+      0,
+      0
+     ],
+     "scale": 0.9993908270190958
+    }
+   },
+   "np": {
+    "shapes": {
+     "spinach": [
+      1,
+      10
+     ],
+     "spynach": [
+      10
+     ],
+     "spintropy": [
+      10
+     ]
+    },
+    "spynach-spinach": {
+     "rel": 0.0,
+     "max_abs": 0.0,
+     "at": [
+      0
+     ],
+     "scale": 2048.0
+    },
+    "spintropy-spinach": {
+     "rel": 0.0,
+     "max_abs": 0.0,
+     "at": [
+      0
+     ],
+     "scale": 2048.0
+    },
+    "spynach-spintropy": {
+     "rel": 0.0,
+     "max_abs": 0.0,
+     "at": [
+      0
+     ],
+     "scale": 2048.0
+    }
+   }
+  },
+  "spintropy": {
+   "spintropy": "2.13.1",
+   "python": "3.12.5",
+   "numpy": "2.6.0",
+   "scipy": "1.18.1",
+   "created_utc": "2026-12-30T13:37:08Z",
+   "options": {}
+  }
+ }
+]

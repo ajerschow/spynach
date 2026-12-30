@@ -21,6 +21,7 @@ comparison/
   run_spinach.sh                 runs run_comparison.m in MATLAB batch mode
   run_spynach.py               spynach runner: cProfile, dumps, figures (scripts/mac-compare.sh runs it on the host)
   report.py                      builds runs/<run>/report.html from the two sides
+  spintropy/                     a third side, Spintropy, kept apart: see spintropy/README.md and docs/spintropy.md
   runs/<run>/spinach/            MATLAB outputs (git-ignored)
   runs/<run>/spynach/          spynach outputs (git-ignored)
   runs/<run>/report.html         the report

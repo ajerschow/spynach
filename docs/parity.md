@@ -28,7 +28,7 @@ kind of quantity, not the case:
   above gives about 1e-10 x acquisition time in an FID.
 
 The tables below give, for every comparison the suite makes, the tolerance it
-uses and the difference it measured on 2026-12-28. Any relative tolerance that is
+uses and the difference it measured on 2026-12-30. Any relative tolerance that is
 hundreds of times larger than the measured difference is margin for other
 machines, not slack in the port. For checking your own results against a
 Spinach run, see [Checking your own workflow against
@@ -36,7 +36,7 @@ Spinach](coming-from-spinach.md#checking-your-own-workflow-against-spinach).
 
 ## Summary
 
-2420 tests, of which 331 are fixture comparisons over 46 fixture cases.
+2432 tests, of which 332 are fixture comparisons over 46 fixture cases.
 
 | family | fixture cases | tests | comparisons | largest measured difference (at tolerance) |
 |---|---|---|---|---|
@@ -48,7 +48,7 @@ Spinach](coming-from-spinach.md#checking-your-own-workflow-against-spinach).
 | scalar relaxation | 3 | 9 | 17 | 6.8e-14 (1e-09), 2.1e-17 (1e-12) |
 | magic angle spinning | 4 | 16 | 24 | 5.5e-14 (1e-09), 0.0e+00 (1e-12), 0.0e+00 (1e-14) |
 | pulse sequences | 3 | 3 | 26 | 1.0e-13 (1e-09), 1.5e-16 (1e-12), 5.6e-17 (1e-14) |
-| state-dependent integrator | 1 | 8 | 31 | 4.3e-14 (1e-10), 1.3e-15 (1e-12); exact |
+| state-dependent integrator | 1 | 9 | 31 | 1.6e-16 (1e-10), 4.3e-14 (1e-12); exact |
 
 ## Every comparison
 
@@ -2679,13 +2679,13 @@ Relative difference `||actual - expected|| / ||expected||`; `0` is bit-exact. On
 |---|---|---|---|---|---|---|
 | `` | `test_lie_methods_run_the_nonlinear_case_in_liouville_space` | `` | 2x2 | 1e-10 | 1e-13 | 1.4e-16 |
 | `` | `test_lie_methods_run_the_nonlinear_case_in_liouville_space` | `` | 2x2 | 1e-10 | 1e-13 | 1.6e-16 |
-| `` | `test_lie_methods_run_the_nonlinear_case_in_liouville_space` | `` | 2x2 | 1e-10 | 1e-13 | 4.3e-14 |
+| `` | `test_lie_methods_run_the_nonlinear_case_in_liouville_space` | `` | 2x2 | 1e-10 | 1e-13 | 1.6e-16 |
 | `` | `test_lie_methods_run_the_nonlinear_case_in_liouville_space` | `` | 2x2 | 1e-10 | 1e-13 | 1.4e-16 |
 | `` | `test_lie_methods_run_the_nonlinear_case_in_liouville_space` | `` | 2x2 | 1e-10 | 1e-13 | 1.4e-16 |
 | `` | `test_lie_methods_run_the_nonlinear_case_in_liouville_space` | `` | 2x2 | 1e-10 | 1e-13 | 1.4e-16 |
 | `` | `test_lie_methods_run_the_nonlinear_case_in_liouville_space` | `` | 2x2 | 1e-10 | 1e-13 | 7.1e-17 |
 | `` | `test_parity_with_spinach` | `LG2` | 2x2 | 1e-12 | 1e-14 | 4.5e-16 |
-| `` | `test_parity_with_spinach` | `LG4A` | 2x2 | 1e-12 | 1e-14 | 6.6e-20 |
+| `` | `test_parity_with_spinach` | `LG4A` | 2x2 | 1e-12 | 1e-14 | 4.3e-14 |
 | `` | `test_parity_with_spinach` | `PWCL` | 2x2 | 1e-12 | 1e-14 | 1.6e-16 |
 | `` | `test_parity_with_spinach` | `RKMK-DP5` | 2x2 | 1e-12 | 1e-14 | 9.1e-16 |
 | `` | `test_parity_with_spinach` | `RKMK-DP8` | 2x2 | 1e-12 | 1e-14 | 1.0e-15 |

@@ -25,3 +25,8 @@ background-materials/
 
 # Article draft: private until the preprint exists
 paper/
+
+# Spintropy comparison: its own environment, cache and run arrays (timings are not published)
+comparison/spintropy/.venv/
+comparison/spintropy/cache/
+comparison/spintropy/runs/

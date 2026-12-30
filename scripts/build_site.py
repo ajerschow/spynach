@@ -97,7 +97,8 @@ SPINACH_CASES = {
     "theory with scalar relaxation of both kinds, IK-2 basis (19 314 states), 2 s NOESY",
     "product_quadratures_2": "the state-dependent integrator iserstep on a classical magnetisation vector under a "
     "chirped offset, relaxation and radiation damping: a 4096-point RKMK-DP8 reference and seven methods on ten "
-    "grids of 256 to 2048 points",
+    "grids of 256 to 2048 points. The difference is the `LG4A` column alone, where Spynach follows the published "
+    "formula and Spinach 2.13 does not; everything else agrees to 5e-14",
 }
 SOURCE_PACKAGES = ("spynach", "ctps", "easyspyn", "spyndynamica")
 # data files that only one package ships with its sources (the grids of spynach are fetched on demand)

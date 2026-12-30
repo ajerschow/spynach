@@ -55,6 +55,10 @@ case, tolerance and measured difference of the parity suite, written by
 paragraph on the project page; regenerate it after adding fixtures or
 parity tests.
 
+[`spintropy.md`](spintropy.md) is not a guide either: it records a comparison of the five full-size cases with
+Spintropy, an independent Python translation of Spinach, kept apart from the comparison with Spinach. It has no
+notebook, because Spintropy is not a dependency; its scripts are in `comparison/spintropy/`.
+
 [`colab/easyspyn-quick-start.ipynb`](colab/easyspyn-quick-start.ipynb) and
 [`colab/spyndynamica-quick-start.ipynb`](colab/spyndynamica-quick-start.ipynb) are the same kind of
 notebook for EasySpyn and SpynDynamica, installing from PyPI.
