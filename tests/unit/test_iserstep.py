@@ -140,6 +140,46 @@ def test_convergence_orders_on_the_radiation_damping_model():
     assert np.linalg.norm(integrate(spin_system, "RKMK-DP8", grids[-1]) - reference) < 1e-9
 
 
+# ---------------------------------------------------------------------------- a generator curved in time
+# Spin-1 matrices: a Hermitian generator whose time dependence has a second derivative, which the linear chirp of
+# the Bloch-Maxwell model does not have. Spinach 2.13 writes the last line of 'LG4A' as Q1*Q2 - X*Q1 where formula
+# (A.1) of Casas and Iserles has the commutator [Q1, X]; that form is third order here and loses the norm.
+S1X = np.array([[0, 1, 0], [1, 0, 1], [0, 1, 0]]) / np.sqrt(2)
+S1Y = np.array([[0, -1j, 0], [1j, 0, -1j], [0, 1j, 0]]) / np.sqrt(2)
+S1Z = np.diag([1.0, 0.0, -1.0])
+PSI0 = np.array([1.0, 0.0, 0.0], dtype=complex)
+T_CURVED = 2.0
+
+
+def curved_generator(t, psi):
+    return S1Z + np.sin(3 * t) * S1X + t * np.cos(5 * t) * S1Y
+
+
+def test_fourth_order_methods_on_a_generator_curved_in_time():
+    """LG4, LG4A and RKMK4 converge at fourth order and keep the norm under a Hermitian generator (independent of
+    Spinach: the reference is an adaptive Runge-Kutta solution)."""
+    spin_system = spynach.basis(spynach.create({"isotopes": ["1H"], "magnet": 0.0}, {}), LIOUV)
+    reference = solve_ivp(
+        lambda t, psi: -1j * curved_generator(t, psi) @ psi,
+        (0, T_CURVED),
+        PSI0,
+        method="DOP853",
+        rtol=1e-13,
+        atol=1e-15,
+    ).y[:, -1]
+    grids = (50, 100, 200)
+    for method in ("LG4", "LG4A", "RKMK4"):
+        errors = []
+        for n in grids:
+            dt, psi = T_CURVED / n, PSI0
+            for k in range(n):
+                psi = iserstep(spin_system, curved_generator, k * dt, method, psi, dt)
+            errors.append(np.linalg.norm(psi - reference))
+            assert abs(np.linalg.norm(psi) - 1) < 1e-12, (method, n)
+        orders = np.log2(np.array(errors[:-1]) / np.array(errors[1:]))
+        assert np.all(np.abs(orders - 4) < 0.2), (method, orders, errors)
+
+
 def test_input_checks():
     spin_system = one_proton(HILB)
     with pytest.raises(ValueError, match="method"):
@@ -168,6 +208,8 @@ def test_parity_with_spinach(fx):
         if method == "LG4":
             continue  # Hilbert-space Lie quadratures are not ported
         out = iserstep(spin_system, nonlinear_generator, 0.0, method, RHO, DT)
+        # 'LG4A' follows the paper where Spinach does not (see the curved-generator test); over this one short
+        # step the two differ by 4e-14, inside the tolerance
         assert_matches(out, fx[f"/steps/{key}"], rtol=1e-12, atol=1e-14, name=method)
     ref = iserstep(spin_system, nonlinear_generator, 0.0, "RKMK-DP8", RHO, DT / 2)
     ref = iserstep(spin_system, nonlinear_generator, DT / 2, "RKMK-DP8", ref, DT / 2)

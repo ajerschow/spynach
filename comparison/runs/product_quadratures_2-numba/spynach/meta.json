@@ -1,11 +1,11 @@
 {
   "side": "spynach",
   "case": "product_quadratures_2",
-  "created_utc": "2026-12-28T19:40:09Z",
+  "created_utc": "2026-12-30T15:16:00Z",
   "spynach_root": "/Users/alexej/Documents/PROG/spynach",
-  "spynach_commit": "14943161bf868d16b2593af7821ead32b16d3803",
-  "spynach_describe": "easyspyn-v0.9.0-16-g1494316",
-  "spynach_dirty": false,
+  "spynach_commit": "2307fff168b85f58d123f1c9cf5c53ce2b7c57fd",
+  "spynach_describe": "easyspyn-v0.9.0-17-g2307fff-dirty",
+  "spynach_dirty": true,
   "spynach_version": "0.9.0",
   "python_version": "3.12.5",
   "numpy_version": "2.5.4",
@@ -18,9 +18,7 @@
     "numpy": "accelerate",
     "scipy": "Accelerate"
   },
-  "thread_env": {
-    "OPENBLAS_NUM_THREADS": "4"
-  },
+  "thread_env": {},
   "gpu": false,
   "gpu_device": "",
   "options": {}

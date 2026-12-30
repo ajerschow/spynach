@@ -231,7 +231,8 @@ def iserstep(
     Methods: ``'PWCL'`` (the generator at the left edge, first order), ``'LG2'`` (midpoint generator, second
     order), ``'LG4'`` (left, midpoint and estimated right generators through the fourth-order Lie quadrature
     of :func:`step`), ``'LG4A'`` (the explicit fourth-order Lie-group method of Casas and Iserles, J. Phys.
-    A 39, 5445 (2006), Appendix A.1), ``'RKMK4'`` (fourth-order Runge-Kutta-Munthe-Kaas) and the
+    A 39, 5445 (2006), Appendix A.1, as printed there: Spinach 2.13 differs in the last line), ``'RKMK4'``
+    (fourth-order Runge-Kutta-Munthe-Kaas) and the
     Runge-Kutta-Munthe-Kaas schemes with the Dormand-Prince 5(4) and 8(7) and Fehlberg 4(5) tableaux
     (``'RKMK-DP5'``, ``'RKMK-DP8'``, ``'RKMK-RKF45'``), whose stages are corrected by the truncated
     inverse of the differential of the exponential map. Every method exponentiates, so a unitary generator
@@ -293,6 +294,9 @@ def _comm(A: Matrix, B: Matrix) -> Matrix:
 def _lie_group_4a(spin_system: SpinSystem, L, t: float, rho: Matrix, dt: float) -> Matrix:
     """The fourth-order explicit Lie-group method of Casas and Iserles, Appendix A.1 (iserstep.m, case 'LG4A').
 
+    The final exponent is the paper's, with the full commutator; Spinach 2.13 has a different last line, which
+    makes its 'LG4A' third order (see docs/coming-from-spinach.md).
+
     Spinach authors (iserstep.m, case LG4A): Ilya Kuprov, Andrew Graham, Anupama Acharya.
     """
     # Lie algebra elements are exponentiated by step() as exp(-1j * (1j/dt * u) * dt) = exp(u)
@@ -315,7 +319,9 @@ def _lie_group_4a(spin_system: SpinSystem, L, t: float, rho: Matrix, dt: float) 
     u6 = Q1 + Q2 + (2 / 3) * Q3 + (1 / 6) * Q4 - (1 / 6) * _comm(Q1, Q2)
     k6 = h * a_fun(t + h, step(spin_system, scale * u6, rho, dt))
     Q6 = k6 - 2 * k2 + k1
-    v = Q1 + Q2 + (2 / 3) * Q5 + (1 / 6) * Q6 - (1 / 6) * (Q1 @ Q2 - (Q2 - Q3 + Q5 + 0.5 * Q6) @ Q1)
+    # Deliberate difference from Spinach 2.13, whose last line reads Q1*Q2-(Q2-Q3+Q5+0.5*Q6)*Q1: that is not a
+    # commutator, lowers the order to three and breaks unitarity. The line below is formula (A.1) of the paper.
+    v = Q1 + Q2 + (2 / 3) * Q5 + (1 / 6) * Q6 - (1 / 6) * _comm(Q1, Q2 - Q3 + Q5 + 0.5 * Q6)
     return step(spin_system, scale * v, rho, dt)
 
 

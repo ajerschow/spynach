@@ -2,34 +2,34 @@
  "case": "product_quadratures_2",
  "run": "product_quadratures_2",
  "gpu": false,
- "built_utc": "2026-12-28T19:33:10Z",
+ "built_utc": "2026-12-30T15:15:29Z",
  "stages": [
   {
    "label": "reference",
    "spinach": 1.6564917083333333,
-   "spynach": 4.066189749981277
+   "spynach": 3.840295249945484
   },
   {
    "label": "benchmark",
    "spinach": 8.409406708333334,
-   "spynach": 26.45225199998822
+   "spynach": 25.594530374975875
   },
   {
    "label": "plot",
    "spinach": 0.19291870833333333,
-   "spynach": 0.14049908402375877
+   "spynach": 0.21217991597950459
   },
   {
    "label": "total (wall clock)",
    "spinach": 10.480011166666667,
-   "spynach": 30.660749375005253
+   "spynach": 29.65336241701152
   }
  ],
  "arrays": [
   {
    "name": "bench",
-   "rel": 4.994688843774436e-14,
-   "max_abs": 2.708944180085382e-14,
+   "rel": 0.00022473515614107936,
+   "max_abs": 0.00037885768380407567,
    "note": ""
   },
   {
@@ -57,8 +57,8 @@
    "pool_workers": 11
   },
   "spynach": {
-   "created_utc": "2026-12-28T19:33:07Z",
-   "spynach_describe": "easyspyn-v0.9.0-16-g1494316",
+   "created_utc": "2026-12-30T15:15:26Z",
+   "spynach_describe": "easyspyn-v0.9.0-17-g2307fff-dirty",
    "python_version": "3.12.5",
    "numpy_version": "2.5.4",
    "scipy_version": "1.18.1",

@@ -55,7 +55,7 @@ from spynach.propagation import iserstep
 | `'PWCL'` | the generator at the start of the step, kept constant | 1 |
 | `'LG2'` | the generator at a predicted midpoint | 2 |
 | `'LG4'` | generators at the start, the midpoint and a predicted end, combined by the fourth-order Lie quadrature of `step` | 4 |
-| `'LG4A'` | the explicit six-stage Lie-group method of Casas and Iserles (J. Phys. A 39, 5445 (2006), Appendix A.1) | 4 |
+| `'LG4A'` | the explicit six-stage Lie-group method of Casas and Iserles (J. Phys. A 39, 5445 (2006), Appendix A.1), as printed there; see the note below on Spinach | 4 |
 | `'RKMK4'` | fourth-order Runge-Kutta-Munthe-Kaas with explicit commutator corrections | 4 |
 | `'RKMK-DP5'`, `'RKMK-RKF45'`, `'RKMK-DP8'` | Runge-Kutta-Munthe-Kaas with the Dormand-Prince 5(4), Fehlberg 4(5) and Dormand-Prince 8(7) tableaux; every stage is corrected by the truncated inverse of the differential of the exponential map | 5, 5, 8 |
 
@@ -70,6 +70,32 @@ those of `kernel/pulses/iserstep.m`, and `tests/unit/test_iserstep.py`
 repeats Spinach's own checks: a state-independent generator reproduces
 `step` exactly, and the high-order methods agree with a refined DP8
 reference on the nonlinear one-proton problem of Spinach's test suite.
+
+### LG4A and Spinach
+
+`'LG4A'` is the one method whose stage formulas are not those of Spinach
+2.13. Formula (A.1) of Casas and Iserles ends with a commutator,
+
+```
+v = Q1 + Q2 + (2/3) Q5 + (1/6) Q6 - (1/6) [Q1, X],    X = Q2 - Q3 + Q5 + Q6/2
+```
+
+and `iserstep.m` has `Q1*Q2 - X*Q1` in its place, which is not a
+commutator. The two differ by a term that scales with the second time
+derivative of the generator. For a Hermitian generator with a curved time
+dependence the Spinach form converges at third order and loses the norm of
+the state at the size of its error; the printed form converges at fourth
+order and keeps the norm to roundoff. Spynach uses the printed form;
+`tests/unit/test_iserstep.py` checks order and norm against an adaptive
+Runge-Kutta reference, without reference to Spinach.
+
+The difference does not show in the benchmark below as a change of order,
+because the chirp there is linear in time; it shows as a different error
+constant, so the `LG4A` column of `product_quadratures_2` differs from
+Spinach's by 4 to 50%, while the other six methods agree with Spinach to
+roundoff. Spintropy, an independent Python translation of Spinach, also
+uses the printed form, and its `LG4A` column is equal to Spynach's
+([spintropy.md](spintropy.md)).
 
 ## The Bloch-Maxwell test problem
 
@@ -192,7 +218,8 @@ fig
 
 The slopes come out at the nominal orders: 1 for the piecewise-constant
 step, 2 for `LG2`, 4 for `LG4`, `LG4A` and `RKMK4`, 5 for `RKMK-DP5` and 8
-for `RKMK-DP8`, as the MATLAB script prints them.
+for `RKMK-DP8`, as the MATLAB script prints them (in this benchmark; see
+[LG4A and Spinach](#lg4a-and-spinach) for where Spinach's `LG4A` falls to third order).
 
 ## Choosing a method
 
