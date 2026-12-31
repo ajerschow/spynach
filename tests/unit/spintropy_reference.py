@@ -14,9 +14,9 @@ No Spintropy code is in this repository. The problems are defined here once and 
 - ``bloch_maxwell``: the radiation-damped chirped magnetisation of Spinach's ``product_quadratures_2.m``, whose
   generator depends on the state.
 
-The method ``LG4A`` is the reason for this file: Spinach 2.13 has a different last line from formula (A.1) of
-Casas and Iserles (J. Phys. A 39, 5445 (2006)); Spintropy and Spynach both use the printed formula (see
-``docs/spintropy.md``).
+The names are Spintropy's. Its ``LG4A`` ends with the commutator of formula (A.1) of Casas and Iserles (J. Phys. A
+39, 5445 (2006)), where Spinach 2.13 has another last line; in Spynach ``LG4A`` is Spinach's line and the printed
+formula is ``CI4``. ``SPYNACH_NAME`` maps one to the other (see ``docs/spintropy.md``).
 """
 
 from __future__ import annotations
@@ -30,6 +30,7 @@ import numpy as np
 DATA = Path(__file__).parent / "spynach_spintropy.json"
 METHODS = ("LG2", "LG4", "LG4A", "RKMK4", "RKMK-DP5")
 STEPS = (50, 100)
+SPYNACH_NAME = {"LG4A": "CI4"}  # Spintropy's name -> the method of Spynach with the same formula
 
 S1X = np.array([[0, 1, 0], [1, 0, 1], [0, 1, 0]]) / np.sqrt(2)
 S1Y = np.array([[0, -1j, 0], [1j, 0, -1j], [0, 1j, 0]]) / np.sqrt(2)

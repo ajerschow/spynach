@@ -4,281 +4,281 @@
       "function": "run (product_quadratures_2_spynach.py:14)",
       "file": "/Users/alexej/Documents/PROG/spynach/comparison/cases/product_quadratures_2/product_quadratures_2_spynach.py",
       "calls": 1,
-      "total_s": 29.653330042,
-      "self_s": 1.4667e-05
+      "total_s": 30.512853125000003,
+      "self_s": 2.1166e-05
     },
     {
       "function": "simulate (product_quadratures_2.py:92)",
       "file": "/Users/alexej/Documents/PROG/spynach/examples/fundamentals/product_quadratures_2.py",
       "calls": 1,
-      "total_s": 29.436032958000002,
-      "self_s": 0.00053591
+      "total_s": 30.3272215,
+      "self_s": 0.0005967380000000001
     },
     {
       "function": "trajectory (product_quadratures_2.py:80)",
       "file": "/Users/alexej/Documents/PROG/spynach/examples/fundamentals/product_quadratures_2.py",
       "calls": 71,
-      "total_s": 29.433243418000004,
-      "self_s": 0.034963099000000004
+      "total_s": 30.324399628000002,
+      "self_s": 0.037972588
     },
     {
       "function": "iserstep (propagation.py:220)",
       "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/propagation.py",
       "calls": 66647,
-      "total_s": 29.39679323,
-      "self_s": 0.205027899
+      "total_s": 30.284823457,
+      "self_s": 0.210211898
     },
     {
       "function": "step (propagation.py:88)",
       "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/propagation.py",
       "calls": 374931,
-      "total_s": 23.150290954000003,
-      "self_s": 1.610479137
+      "total_s": 23.918071717,
+      "self_s": 1.6284960880000001
     },
     {
       "function": "_reordered_taylor (propagation.py:138)",
       "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/propagation.py",
       "calls": 374931,
-      "total_s": 18.940193017000002,
-      "self_s": 8.557238174
+      "total_s": 19.631947563,
+      "self_s": 8.798997174
     },
     {
-      "function": "_rkmk (propagation.py:416)",
+      "function": "_rkmk (propagation.py:421)",
       "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/propagation.py",
       "calls": 21967,
-      "total_s": 18.649940225,
-      "self_s": 1.4056409410000001
+      "total_s": 19.168348892,
+      "self_s": 1.4298936880000002
     },
     {
       "function": "any (fromnumeric.py:2474)",
       "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/numpy/_core/fromnumeric.py",
       "calls": 4391761,
-      "total_s": 4.850597017,
-      "self_s": 1.232855571
+      "total_s": 5.06647287,
+      "self_s": 1.3614554090000002
     },
     {
       "function": "matmul (utilities.py:84)",
       "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/utilities.py",
       "calls": 3902757,
-      "total_s": 4.527439093,
-      "self_s": 2.797167243
+      "total_s": 4.735754638,
+      "self_s": 2.96355555
     },
     {
-      "function": "_lie_group_4a (propagation.py:293)",
+      "function": "_lie_group_4a (propagation.py:296)",
       "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/propagation.py",
       "calls": 8936,
-      "total_s": 3.8811295550000002,
-      "self_s": 0.188996357
+      "total_s": 4.013025755,
+      "self_s": 0.204715325
     },
     {
       "function": "_wrapreduction_any_all (fromnumeric.py:86)",
       "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/numpy/_core/fromnumeric.py",
       "calls": 4391761,
-      "total_s": 3.617741446,
-      "self_s": 2.027658419
+      "total_s": 3.705017461,
+      "self_s": 2.057866029
     },
     {
-      "function": "_dexpinv (propagation.py:331)",
+      "function": "_dexpinv (propagation.py:336)",
       "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/propagation.py",
       "calls": 209988,
-      "total_s": 2.703017365,
-      "self_s": 0.877022732
+      "total_s": 2.747621193,
+      "self_s": 0.88033527
     },
     {
       "function": "issparse (_sparse.py:10)",
       "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/scipy/_lib/_sparse.py",
       "calls": 4644440,
-      "total_s": 2.1024495510000003,
-      "self_s": 0.486457874
+      "total_s": 2.1514305400000002,
+      "self_s": 0.486619815
     },
     {
-      "function": "_comm (propagation.py:285)",
+      "function": "_comm (propagation.py:288)",
       "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/propagation.py",
-      "calls": 1371620,
-      "total_s": 1.8692855030000002,
-      "self_s": 1.8692855030000002
+      "calls": 1362684,
+      "total_s": 1.897178923,
+      "self_s": 1.897178923
     },
     {
       "function": "<method 'reduce' of 'numpy.ufunc' objects>",
       "file": "~",
       "calls": 5552315,
-      "total_s": 1.763449674,
-      "self_s": 1.763449674
+      "total_s": 1.823859064,
+      "self_s": 1.823859064
     },
     {
       "function": "<built-in method builtins.isinstance>",
       "file": "~",
       "calls": 5562131,
-      "total_s": 1.698194629,
-      "self_s": 0.7818067230000001
+      "total_s": 1.7509033070000002,
+      "self_s": 0.8157884590000001
     },
     {
       "function": "<built-in method builtins.max>",
       "file": "~",
       "calls": 750476,
-      "total_s": 1.6712098700000002,
-      "self_s": 0.18140821000000001
+      "total_s": 1.7125481500000002,
+      "self_s": 0.184439806
     },
     {
       "function": "<genexpr> (propagation.py:111)",
       "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/propagation.py",
       "calls": 767734,
-      "total_s": 1.4895406910000002,
-      "self_s": 0.096915306
+      "total_s": 1.5278420270000002,
+      "self_s": 0.10202699200000001
     },
     {
       "function": "generator (product_quadratures_2.py:62)",
       "file": "/Users/alexej/Documents/PROG/spynach/examples/fundamentals/product_quadratures_2.py",
       "calls": 374931,
-      "total_s": 1.4565057410000002,
-      "self_s": 0.880753195
+      "total_s": 1.4949423720000001,
+      "self_s": 0.8989965750000001
     },
     {
       "function": "norm1 (backend.py:108)",
       "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/backend.py",
       "calls": 392803,
-      "total_s": 1.392625385,
-      "self_s": 0.300065541
+      "total_s": 1.425815035,
+      "self_s": 0.303561436
     },
     {
       "function": "__instancecheck__ (<frozen abc>:117)",
       "file": "<frozen abc>",
       "calls": 4644922,
-      "total_s": 0.916395281,
-      "self_s": 0.47485868900000006
+      "total_s": 0.9351222650000001,
+      "self_s": 0.48397507300000003
     },
     {
       "function": "<built-in method numpy.array>",
       "file": "~",
       "calls": 794082,
-      "total_s": 0.5983932670000001,
-      "self_s": 0.5983932670000001
+      "total_s": 0.618998848,
+      "self_s": 0.618998848
     },
     {
       "function": "max (fromnumeric.py:3049)",
       "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/numpy/_core/fromnumeric.py",
       "calls": 392804,
-      "total_s": 0.541346838,
-      "self_s": 0.159838068
+      "total_s": 0.549277852,
+      "self_s": 0.162153719
     },
     {
       "function": "<built-in method _abc._abc_instancecheck>",
       "file": "~",
       "calls": 4644922,
-      "total_s": 0.441536592,
-      "self_s": 0.441289925
+      "total_s": 0.45114719200000003,
+      "self_s": 0.45088919000000005
     },
     {
       "function": "<method 'sum' of 'numpy.ndarray' objects>",
       "file": "~",
       "calls": 392809,
-      "total_s": 0.40448894500000004,
-      "self_s": 0.08655333700000001
+      "total_s": 0.424687026,
+      "self_s": 0.09012283500000001
     },
     {
       "function": "<method 'items' of 'dict' objects>",
       "file": "~",
       "calls": 4785908,
-      "total_s": 0.38360107400000004,
-      "self_s": 0.38360107400000004
+      "total_s": 0.39830510100000005,
+      "self_s": 0.39830510100000005
     },
     {
       "function": "_wrapreduction (fromnumeric.py:66)",
       "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/numpy/_core/fromnumeric.py",
       "calls": 392808,
-      "total_s": 0.38153522900000003,
-      "self_s": 0.216059212
+      "total_s": 0.387148091,
+      "self_s": 0.218526835
     },
     {
       "function": "dense (backend.py:60)",
       "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/backend.py",
       "calls": 374931,
-      "total_s": 0.354386965,
-      "self_s": 0.11226647000000001
+      "total_s": 0.35778705200000005,
+      "self_s": 0.112217934
     },
     {
       "function": "_sum (_methods.py:47)",
       "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/numpy/_core/_methods.py",
       "calls": 392809,
-      "total_s": 0.31793560800000004,
-      "self_s": 0.053796747000000006
+      "total_s": 0.334564191,
+      "self_s": 0.055850781
     },
     {
       "function": "<built-in method builtins.len>",
       "file": "~",
       "calls": 4945216,
-      "total_s": 0.283207144,
-      "self_s": 0.28318169000000004
+      "total_s": 0.289471303,
+      "self_s": 0.289444352
     },
     {
       "function": "_any_dispatcher (fromnumeric.py:2469)",
       "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/numpy/_core/fromnumeric.py",
       "calls": 4391761,
-      "total_s": 0.260828658,
-      "self_s": 0.260828658
+      "total_s": 0.269215035,
+      "self_s": 0.269215035
     },
     {
       "function": "<method 'max' of 'numpy.ndarray' objects>",
       "file": "~",
       "calls": 374932,
-      "total_s": 0.260064886,
-      "self_s": 0.08240749800000001
+      "total_s": 0.264537995,
+      "self_s": 0.086251821
+    },
+    {
+      "function": "<lambda> (propagation.py:308)",
+      "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/propagation.py",
+      "calls": 53616,
+      "total_s": 0.244656845,
+      "self_s": 0.031197978
     },
     {
       "function": "issparse (backend.py:47)",
       "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/backend.py",
       "calls": 366752,
-      "total_s": 0.240117818,
-      "self_s": 0.062371558
-    },
-    {
-      "function": "<lambda> (propagation.py:303)",
-      "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/propagation.py",
-      "calls": 53616,
-      "total_s": 0.237265195,
-      "self_s": 0.030493963000000002
+      "total_s": 0.24349630000000003,
+      "self_s": 0.062349430000000004
     },
     {
       "function": "__new__ (getlimits.py:169)",
       "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/numpy/_core/getlimits.py",
       "calls": 374931,
-      "total_s": 0.22956023,
-      "self_s": 0.148031245
+      "total_s": 0.237637972,
+      "self_s": 0.15174716000000002
     },
     {
       "function": "plot (product_quadratures_2.py:121)",
       "file": "/Users/alexej/Documents/PROG/spynach/examples/fundamentals/product_quadratures_2.py",
       "calls": 1,
-      "total_s": 0.217280083,
-      "self_s": 4.0414e-05
+      "total_s": 0.18560754200000001,
+      "self_s": 4.3998e-05
     },
     {
       "function": "_amax (_methods.py:39)",
       "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/numpy/_core/_methods.py",
       "calls": 374932,
-      "total_s": 0.177657388,
-      "self_s": 0.050452863
+      "total_s": 0.17828617400000002,
+      "self_s": 0.050763239
     },
     {
       "function": "<built-in method builtins.abs>",
       "file": "~",
       "calls": 767734,
-      "total_s": 0.147678095,
-      "self_s": 0.147678095
+      "total_s": 0.14712940400000002,
+      "self_s": 0.14712940400000002
     },
     {
       "function": "isscalar (numeric.py:1911)",
       "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/numpy/_core/numeric.py",
       "calls": 508315,
-      "total_s": 0.141162436,
-      "self_s": 0.09804523200000001
+      "total_s": 0.146206576,
+      "self_s": 0.10063242800000001
     },
     {
-      "function": "update (basedatatypes.py:5078)",
-      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/plotly/basedatatypes.py",
-      "calls": 5,
-      "total_s": 0.132655459,
-      "self_s": 1.7793e-05
+      "function": "plot_time_series (plotting.py:624)",
+      "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/plotting.py",
+      "calls": 1,
+      "total_s": 0.115621125,
+      "self_s": 2.7583000000000003e-05
     }
   ],
   "by_self": [
@@ -286,281 +286,281 @@
       "function": "_reordered_taylor (propagation.py:138)",
       "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/propagation.py",
       "calls": 374931,
-      "total_s": 18.940193017000002,
-      "self_s": 8.557238174
+      "total_s": 19.631947563,
+      "self_s": 8.798997174
     },
     {
       "function": "matmul (utilities.py:84)",
       "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/utilities.py",
       "calls": 3902757,
-      "total_s": 4.527439093,
-      "self_s": 2.797167243
+      "total_s": 4.735754638,
+      "self_s": 2.96355555
     },
     {
       "function": "_wrapreduction_any_all (fromnumeric.py:86)",
       "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/numpy/_core/fromnumeric.py",
       "calls": 4391761,
-      "total_s": 3.617741446,
-      "self_s": 2.027658419
+      "total_s": 3.705017461,
+      "self_s": 2.057866029
     },
     {
-      "function": "_comm (propagation.py:285)",
+      "function": "_comm (propagation.py:288)",
       "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/propagation.py",
-      "calls": 1371620,
-      "total_s": 1.8692855030000002,
-      "self_s": 1.8692855030000002
+      "calls": 1362684,
+      "total_s": 1.897178923,
+      "self_s": 1.897178923
     },
     {
       "function": "<method 'reduce' of 'numpy.ufunc' objects>",
       "file": "~",
       "calls": 5552315,
-      "total_s": 1.763449674,
-      "self_s": 1.763449674
+      "total_s": 1.823859064,
+      "self_s": 1.823859064
     },
     {
       "function": "step (propagation.py:88)",
       "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/propagation.py",
       "calls": 374931,
-      "total_s": 23.150290954000003,
-      "self_s": 1.610479137
+      "total_s": 23.918071717,
+      "self_s": 1.6284960880000001
     },
     {
-      "function": "_rkmk (propagation.py:416)",
+      "function": "_rkmk (propagation.py:421)",
       "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/propagation.py",
       "calls": 21967,
-      "total_s": 18.649940225,
-      "self_s": 1.4056409410000001
+      "total_s": 19.168348892,
+      "self_s": 1.4298936880000002
     },
     {
       "function": "any (fromnumeric.py:2474)",
       "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/numpy/_core/fromnumeric.py",
       "calls": 4391761,
-      "total_s": 4.850597017,
-      "self_s": 1.232855571
+      "total_s": 5.06647287,
+      "self_s": 1.3614554090000002
     },
     {
       "function": "generator (product_quadratures_2.py:62)",
       "file": "/Users/alexej/Documents/PROG/spynach/examples/fundamentals/product_quadratures_2.py",
       "calls": 374931,
-      "total_s": 1.4565057410000002,
-      "self_s": 0.880753195
+      "total_s": 1.4949423720000001,
+      "self_s": 0.8989965750000001
     },
     {
-      "function": "_dexpinv (propagation.py:331)",
+      "function": "_dexpinv (propagation.py:336)",
       "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/propagation.py",
       "calls": 209988,
-      "total_s": 2.703017365,
-      "self_s": 0.877022732
+      "total_s": 2.747621193,
+      "self_s": 0.88033527
     },
     {
       "function": "<built-in method builtins.isinstance>",
       "file": "~",
       "calls": 5562131,
-      "total_s": 1.698194629,
-      "self_s": 0.7818067230000001
+      "total_s": 1.7509033070000002,
+      "self_s": 0.8157884590000001
     },
     {
       "function": "<built-in method numpy.array>",
       "file": "~",
       "calls": 794082,
-      "total_s": 0.5983932670000001,
-      "self_s": 0.5983932670000001
+      "total_s": 0.618998848,
+      "self_s": 0.618998848
     },
     {
       "function": "issparse (_sparse.py:10)",
       "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/scipy/_lib/_sparse.py",
       "calls": 4644440,
-      "total_s": 2.1024495510000003,
-      "self_s": 0.486457874
+      "total_s": 2.1514305400000002,
+      "self_s": 0.486619815
     },
     {
       "function": "__instancecheck__ (<frozen abc>:117)",
       "file": "<frozen abc>",
       "calls": 4644922,
-      "total_s": 0.916395281,
-      "self_s": 0.47485868900000006
+      "total_s": 0.9351222650000001,
+      "self_s": 0.48397507300000003
     },
     {
       "function": "<built-in method _abc._abc_instancecheck>",
       "file": "~",
       "calls": 4644922,
-      "total_s": 0.441536592,
-      "self_s": 0.441289925
+      "total_s": 0.45114719200000003,
+      "self_s": 0.45088919000000005
     },
     {
       "function": "<method 'items' of 'dict' objects>",
       "file": "~",
       "calls": 4785908,
-      "total_s": 0.38360107400000004,
-      "self_s": 0.38360107400000004
+      "total_s": 0.39830510100000005,
+      "self_s": 0.39830510100000005
     },
     {
       "function": "norm1 (backend.py:108)",
       "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/backend.py",
       "calls": 392803,
-      "total_s": 1.392625385,
-      "self_s": 0.300065541
+      "total_s": 1.425815035,
+      "self_s": 0.303561436
     },
     {
       "function": "<built-in method builtins.len>",
       "file": "~",
       "calls": 4945216,
-      "total_s": 0.283207144,
-      "self_s": 0.28318169000000004
+      "total_s": 0.289471303,
+      "self_s": 0.289444352
     },
     {
       "function": "_any_dispatcher (fromnumeric.py:2469)",
       "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/numpy/_core/fromnumeric.py",
       "calls": 4391761,
-      "total_s": 0.260828658,
-      "self_s": 0.260828658
+      "total_s": 0.269215035,
+      "self_s": 0.269215035
     },
     {
       "function": "_wrapreduction (fromnumeric.py:66)",
       "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/numpy/_core/fromnumeric.py",
       "calls": 392808,
-      "total_s": 0.38153522900000003,
-      "self_s": 0.216059212
+      "total_s": 0.387148091,
+      "self_s": 0.218526835
     },
     {
       "function": "iserstep (propagation.py:220)",
       "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/propagation.py",
       "calls": 66647,
-      "total_s": 29.39679323,
-      "self_s": 0.205027899
+      "total_s": 30.284823457,
+      "self_s": 0.210211898
     },
     {
-      "function": "_lie_group_4a (propagation.py:293)",
+      "function": "_lie_group_4a (propagation.py:296)",
       "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/propagation.py",
       "calls": 8936,
-      "total_s": 3.8811295550000002,
-      "self_s": 0.188996357
+      "total_s": 4.013025755,
+      "self_s": 0.204715325
     },
     {
       "function": "<built-in method builtins.max>",
       "file": "~",
       "calls": 750476,
-      "total_s": 1.6712098700000002,
-      "self_s": 0.18140821000000001
+      "total_s": 1.7125481500000002,
+      "self_s": 0.184439806
     },
     {
       "function": "max (fromnumeric.py:3049)",
       "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/numpy/_core/fromnumeric.py",
       "calls": 392804,
-      "total_s": 0.541346838,
-      "self_s": 0.159838068
+      "total_s": 0.549277852,
+      "self_s": 0.162153719
     },
     {
       "function": "__new__ (getlimits.py:169)",
       "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/numpy/_core/getlimits.py",
       "calls": 374931,
-      "total_s": 0.22956023,
-      "self_s": 0.148031245
+      "total_s": 0.237637972,
+      "self_s": 0.15174716000000002
     },
     {
       "function": "<built-in method builtins.abs>",
       "file": "~",
       "calls": 767734,
-      "total_s": 0.147678095,
-      "self_s": 0.147678095
+      "total_s": 0.14712940400000002,
+      "self_s": 0.14712940400000002
     },
     {
       "function": "dense (backend.py:60)",
       "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/backend.py",
       "calls": 374931,
-      "total_s": 0.354386965,
-      "self_s": 0.11226647000000001
-    },
-    {
-      "function": "isscalar (numeric.py:1911)",
-      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/numpy/_core/numeric.py",
-      "calls": 508315,
-      "total_s": 0.141162436,
-      "self_s": 0.09804523200000001
+      "total_s": 0.35778705200000005,
+      "self_s": 0.112217934
     },
     {
       "function": "<genexpr> (propagation.py:111)",
       "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/propagation.py",
       "calls": 767734,
-      "total_s": 1.4895406910000002,
-      "self_s": 0.096915306
+      "total_s": 1.5278420270000002,
+      "self_s": 0.10202699200000001
+    },
+    {
+      "function": "isscalar (numeric.py:1911)",
+      "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/numpy/_core/numeric.py",
+      "calls": 508315,
+      "total_s": 0.146206576,
+      "self_s": 0.10063242800000001
     },
     {
       "function": "<method 'sum' of 'numpy.ndarray' objects>",
       "file": "~",
       "calls": 392809,
-      "total_s": 0.40448894500000004,
-      "self_s": 0.08655333700000001
+      "total_s": 0.424687026,
+      "self_s": 0.09012283500000001
     },
     {
       "function": "<method 'get' of 'dict' objects>",
       "file": "~",
       "calls": 769826,
-      "total_s": 0.08333418100000001,
-      "self_s": 0.08333418100000001
+      "total_s": 0.087768196,
+      "self_s": 0.087768196
     },
     {
       "function": "<method 'max' of 'numpy.ndarray' objects>",
       "file": "~",
       "calls": 374932,
-      "total_s": 0.260064886,
-      "self_s": 0.08240749800000001
+      "total_s": 0.264537995,
+      "self_s": 0.086251821
     },
     {
-      "function": "_rk_tableau (propagation.py:343)",
+      "function": "_rk_tableau (propagation.py:348)",
       "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/propagation.py",
       "calls": 21967,
-      "total_s": 0.09179835500000001,
-      "self_s": 0.063821245
+      "total_s": 0.093595457,
+      "self_s": 0.06515309200000001
     },
     {
       "function": "issparse (backend.py:47)",
       "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/backend.py",
       "calls": 366752,
-      "total_s": 0.240117818,
-      "self_s": 0.062371558
+      "total_s": 0.24349630000000003,
+      "self_s": 0.062349430000000004
     },
     {
       "function": "_sum (_methods.py:47)",
       "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/numpy/_core/_methods.py",
       "calls": 392809,
-      "total_s": 0.31793560800000004,
-      "self_s": 0.053796747000000006
+      "total_s": 0.334564191,
+      "self_s": 0.055850781
     },
     {
       "function": "<built-in method math.factorial>",
       "file": "~",
       "calls": 786336,
-      "total_s": 0.050499044,
-      "self_s": 0.050499044
+      "total_s": 0.052803982000000006,
+      "self_s": 0.052803982000000006
     },
     {
       "function": "_amax (_methods.py:39)",
       "file": "/Users/alexej/Documents/PROG/spynach/.venv-mac/lib/python3.12/site-packages/numpy/_core/_methods.py",
       "calls": 374932,
-      "total_s": 0.177657388,
-      "self_s": 0.050452863
+      "total_s": 0.17828617400000002,
+      "self_s": 0.050763239
     },
     {
       "function": "<built-in method numpy.asarray>",
       "file": "~",
       "calls": 375078,
-      "total_s": 0.047702771000000005,
-      "self_s": 0.047702771000000005
+      "total_s": 0.047498292000000004,
+      "self_s": 0.047498292000000004
     },
     {
       "function": "to_device (backend.py:65)",
       "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/backend.py",
       "calls": 767734,
-      "total_s": 0.041775355,
-      "self_s": 0.041775355
+      "total_s": 0.04287266,
+      "self_s": 0.04287266
     },
     {
       "function": "get_backend (backend.py:119)",
       "file": "/Users/alexej/Documents/PROG/spynach/src/spynach/backend.py",
       "calls": 749862,
-      "total_s": 0.041078881000000005,
-      "self_s": 0.041078881000000005
+      "total_s": 0.042785539000000004,
+      "self_s": 0.042785539000000004
     }
   ]
 }

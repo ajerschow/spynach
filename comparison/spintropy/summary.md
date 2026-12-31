@@ -55,7 +55,7 @@ Spintropy 2.13.1, Python 3.12.5, NumPy 2.6.0, SciPy 1.18.1; 2026-12-30T13:36:41Z
 
 | Array | Spynach - Spinach | Spintropy - Spinach | Spynach - Spintropy | Note |
 |---|---|---|---|---|
-| `bench` | 2.2e-04 | 2.2e-04 | 0 |  |
+| `bench` | 5.0e-14 | 2.2e-04 | 2.2e-04 |  |
 | `mu_traj` | 9.2e-15 | 9.2e-15 | 0 |  |
 | `np` | 0 | 0 | 0 |  |
 

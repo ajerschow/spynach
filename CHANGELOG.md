@@ -4,11 +4,18 @@ Releases are tagged `vX.Y.Z` on GitHub; the version is `spynach.__version__`.
 
 ## Unreleased
 
+## 0.10.1 - 2026-12-31
+
+Spynach and EasySpyn 0.10.1 (EasySpyn is unchanged and carries the repository's version). 0.10.0 was tagged and not published to PyPI; this release replaces it.
+
+- `iserstep(..., "LG4A")` is the line of Spinach again, and the printed formula is a new method, `"CI4"`. The entry of 0.10.0 below called Spinach's last line of `LG4A` an error and replaced it by the commutator of formula (A.1) of Casas and Iserles. That line is the one of the Spinach 2.13 tag, which Spynach is ported from and compared with, so `LG4A` is restored to it and agrees with Spinach 2.13 to roundoff, as before 0.10.0. (Spinach's development version has the commutator since its commit `b6aff42b` of 14 November 2026; that is `CI4` here.) `CI4` (no Spinach counterpart) is the same six-stage scheme with the last line as printed: fourth order, and unitary for a Hermitian generator. `docs/radiation-damping.md` ("LG4A and CI4") gives what was measured for the two: on Spinach's benchmark `LG4A` has the smaller error on the grids of the example and falls to third order on much finer ones; for Hermitian generators with a curved time dependence or a dependence on the state it is third order and does not keep the norm. Tests hold both behaviours.
+- `docs/spintropy.md` and `comparison/spintropy/`: reworded accordingly; Spintropy's `LG4A` is the printed formula and is compared with `CI4`. New script `lg4a_ci4_benchmark.py`.
+
 ## 0.10.0 - 2026-12-30
 
 Spynach and EasySpyn 0.10.0 (EasySpyn is unchanged and carries the repository's version). SpynDynamica is unchanged in its ported part and stays at 0.1.1.
 
-- Fixed, `iserstep(..., "LG4A")`: the last line of the method is now formula (A.1) of Casas and Iserles (J. Phys. A 39, 5445 (2006)), with the commutator `[Q1, Q2 - Q3 + Q5 + Q6/2]`. Spinach 2.13 has `Q1*Q2 - (Q2 - Q3 + Q5 + Q6/2)*Q1` there, which Spynach had reproduced: that form is third order for a generator with a curved time dependence and does not keep the norm under a Hermitian generator. This is a deliberate difference from Spinach 2.13 (`docs/radiation-damping.md`, "LG4A and Spinach"); results obtained with `LG4A` change, by 4 to 50% in the error column of `product_quadratures_2`, and no other method is affected. A new test checks order and norm on a curved generator without reference to Spinach.
+- (Superseded by 0.10.1, which restores Spinach's line and adds the printed formula as `CI4`.) `iserstep(..., "LG4A")`: the last line of the method is now formula (A.1) of Casas and Iserles (J. Phys. A 39, 5445 (2006)), with the commutator `[Q1, Q2 - Q3 + Q5 + Q6/2]`. Spinach 2.13 has `Q1*Q2 - (Q2 - Q3 + Q5 + Q6/2)*Q1` there, which Spynach had reproduced: that form is third order for a generator with a curved time dependence and does not keep the norm under a Hermitian generator. This is a deliberate difference from Spinach 2.13 (`docs/radiation-damping.md`, "LG4A and Spinach"); results obtained with `LG4A` change, by 4 to 50% in the error column of `product_quadratures_2`, and no other method is affected. A new test checks order and norm on a curved generator without reference to Spinach.
 - Comparison with Spintropy, an independent Python translation of Spinach (A. J. Robertson), kept apart from the comparison with Spinach: the five full-size cases as a third side, in `comparison/spintropy/` with the page `docs/spintropy.md` (run on request; parity only). With the magnetogyric ratios made equal the two ports agree to between 4e-15 and 4e-13 on three cases; Spintropy 2.13.1 carries another isotope table than Spinach 2.13; the comparison is what revealed the `LG4A` line. `tests/unit/test_spintropy_reference.py` compares `iserstep` with vectors stored from Spintropy.
 - Site: the Spinach comparison table gives the product quadrature case after the correction (its difference is the `LG4A` column alone).
 

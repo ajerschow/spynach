@@ -1,8 +1,8 @@
 """``iserstep`` against Spintropy, an independent Python translation of Spinach (A. J. Robertson, MIT licence).
 
 The stored vectors come from Spintropy (``spintropy_reference.py`` says how and defines the two problems); ours are
-computed here. This is a check that does not go through our own reading of ``iserstep.m``; for ``LG4A`` it is also
-a check that does not agree with Spinach 2.13, whose last line differs from the published formula.
+computed here. This is a check that does not go through our own reading of ``iserstep.m``. Spintropy's ``LG4A`` is
+the printed formula of Casas and Iserles, which is ``CI4`` in Spynach; Spynach's ``LG4A`` is the line of Spinach.
 """
 
 import numpy as np
@@ -34,5 +34,5 @@ def test_final_vector_agrees_with_spintropy(one_step, problem, method):
     for nsteps in reference.STEPS:
         entry = STORED["results"][f"{problem}/{method}/{nsteps}"]
         theirs = np.array(entry["real"]) + 1j * np.array(entry["imag"])
-        ours = reference.integrate(one_step, problem, method, nsteps)
+        ours = reference.integrate(one_step, problem, reference.SPYNACH_NAME.get(method, method), nsteps)
         assert np.linalg.norm(ours - theirs) <= 1e-12 * np.linalg.norm(theirs), (problem, method, nsteps)

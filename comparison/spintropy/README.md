@@ -13,7 +13,8 @@ on request only.
 | `run_matched.py`, `gammas_spinach.json` | the same with the magnetogyric ratios of Spinach 2.13 set in Spintropy's table in memory |
 | `compare.py` | the differences of every saved array for the three pairs: `summary.md`, `summary-matched.md` and their `.json` |
 | `run.sh [--matched] [case ...]` | runs and compares |
-| `lg4a_order.py`, `lg4a_order_spinach.m`, `lg4a_order-*` | order and norm conservation of `iserstep`'s `LG4A` in Spynach, Spintropy and Spinach, with the outputs of 30 December 2026 |
+| `lg4a_order.py`, `lg4a_order_spinach.m`, `lg4a_order-*` | order and norm conservation of `iserstep`'s `LG4A` (and Spynach's `CI4`) in Spynach, Spintropy and Spinach on a generator curved in time, with the outputs of 30 December 2026 |
+| `lg4a_ci4_benchmark.py`, `.json` | `LG4A` and `CI4` of Spynach on the model of Spinach's product quadrature benchmark, down to 65 536 steps |
 
 Spintropy goes into an environment of its own, so that Spynach's is not touched:
 

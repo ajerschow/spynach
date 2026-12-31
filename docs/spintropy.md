@@ -20,8 +20,8 @@ both kinds, within limits.
 
 - Where Spynach and Spintropy agree with each other and with Spinach, two independent readings of the
   MATLAB source give the same numbers.
-- Where the two ports agree with each other and not with Spinach, the difference is in something both
-  took from elsewhere than the MATLAB line, as in the `LG4A` case below.
+- Where one port follows a publication and the other the MATLAB line, the difference points at a place
+  where Spinach and the publication part ways, as in the `LG4A` case below.
 - Where one port stands apart, the pairwise differences say which.
 - Neither port is independent of Spinach where both translate the same line as it stands. Checks of that
   kind need a source outside Spinach: an analytical result, a publication, or another program
@@ -48,7 +48,7 @@ As installed, Spintropy differs from Spinach by much more than Spynach does:
 | `li_exchange_equilibrium` | 3.9e-13 | 1.1e-05 |
 
 The cause is the table of magnetogyric ratios. Spintropy 2.13.1 carries other values than the Spinach
-2.13 checkout that Spynach was ported from and is compared with:
+2.13 checkout (commit `03a88b7e`, 22 September 2026) that Spynach was ported from and is compared with:
 
 | Isotope | Spinach 2.13 and Spynach, rad/(s T) | Spintropy 2.13.1, rad/(s T) | Relative difference |
 |---|---|---|---|
@@ -63,8 +63,13 @@ The cause is the table of magnetogyric ratios. Spintropy 2.13.1 carries other va
 | 15N | -2.71261804e7 | -2.71136449e7 | 4.6e-04 |
 | 31P | 1.08394e8 | 1.083294e8 | 6.0e-04 |
 
-This page does not judge which table is closer to the literature; it records that the two differ, and by
-how much. A relative difference of 1e-9 in the proton ratio is enough to move a 500 ms NOESY by 2e-6,
+The difference is one between two states of Spinach. After the 2.13 tag, Spinach replaced the table in
+`spin.m` by a file of literature values (`etc/isotopes.tsv`, commit `9345d6ef` of 3 October 2026), and
+Spintropy follows the new table. According to Spintropy's author, it stores magnetic moments and derives
+the ratios from them with CODATA 2022 constants; the ratios of 1H and the electron are those of CODATA
+2022, the moments of 6Li and 7Li are from Stone (2005), and those of 13C, 14N, 15N, 19F and 31P from
+Makulski's review. Spynach keeps the table of the 2.13 tag, so that it agrees with the stored Spinach
+runs; the newer table is not ported. A relative difference of 1e-9 in the proton ratio is enough to move a 500 ms NOESY by 2e-6,
 because the phase accumulated over the acquisition is thousands of radians.
 
 ## Result 2: with the same ratios, the ports agree
@@ -88,32 +93,54 @@ The full tables, array by array, are
 [`summary.md`](../comparison/spintropy/summary.md) (as installed) and
 [`summary-matched.md`](../comparison/spintropy/summary-matched.md).
 
-## Result 3: `LG4A` in Spinach differs from the published formula
+## Result 3: `LG4A` in Spinach 2.13 is not the published formula
 
 The product quadrature benchmark has no nucleus in it, and six of the seven methods of `iserstep` agreed
 between the three programs to roundoff. The seventh, `LG4A`, differed by 4 to 50% between Spintropy and
 Spinach, with Spynach on Spinach's side. The last line of the method in `iserstep.m` is not the one of
 formula (A.1) of Casas and Iserles, J. Phys. A 39, 5445 (2006): the paper has a commutator `[Q1, X]` where
-Spinach has `Q1*Q2 - X*Q1`. Spintropy has the paper's form.
+Spinach has `Q1*Q2 - X*Q1`. The line is that of the 2.13 tag, which Spynach is ported from. Spinach's repository has the paper's
+commutator since commit `b6aff42b` (14 November 2026), and Spintropy took it over in 2.13.1, in both
+under the name `LG4A`.
 
-On a Hermitian generator with a curved time dependence
-([`lg4a_order.py`](../comparison/spintropy/lg4a_order.py), and
+Spynach keeps both: `LG4A` is Spinach's line, as parity with Spinach requires, and the printed formula
+is a method of its own, `CI4`, which Spinach does not have
+([radiation-damping.md](radiation-damping.md#lg4a-and-ci4)). `CI4` agrees with Spintropy's `LG4A` to
+roundoff; `tests/unit/test_spintropy_reference.py` keeps a few vectors computed by Spintropy and compares
+Spynach with them in every test run.
+
+What the two lines do was measured in two settings. On a Hermitian generator with a curved time
+dependence ([`lg4a_order.py`](../comparison/spintropy/lg4a_order.py), and
 [`lg4a_order_spinach.m`](../comparison/spintropy/lg4a_order_spinach.m) for Spinach's own function):
 
-| Steps | Spinach 2.13 `LG4A` | order | norm error | paper's form (Spintropy, Spynach now) | order | norm error |
+| Steps | Spinach's line (Spinach `LG4A`, Spynach `LG4A`) | order | norm error | printed line (Spintropy `LG4A`, Spynach `CI4`) | order | norm error |
 |---|---|---|---|---|---|---|
 | 100 | 5.0e-06 | 3.00 | 4.2e-06 | 1.1e-07 | 4.00 | 1e-15 |
 | 400 | 7.8e-08 | 3.00 | 6.6e-08 | 4.2e-10 | 4.00 | 3e-15 |
 | 1600 | 1.2e-09 | 3.00 | 1.0e-09 | 1.6e-12 | 4.01 | 8e-15 |
 
-Spynach had reproduced Spinach's line, as the parity tests require, and so had the same third order. It
-now uses the published formula, which is a deliberate difference from Spinach 2.13
-([radiation-damping.md](radiation-damping.md#lg4a-and-spinach)); after that change the benchmark array of
-Spynach is equal to Spintropy's in every digit. `tests/unit/test_spintropy_reference.py` keeps a few
-vectors computed by Spintropy and compares Spynach with them in every test run.
+On Spinach's own benchmark, the chirped magnetisation with radiation damping
+([`lg4a_ci4_benchmark.py`](../comparison/spintropy/lg4a_ci4_benchmark.py)):
 
-This is the kind of error that parity with the original cannot find, and the reason for looking at a
-second port at all.
+| Steps | Spynach `LG4A` | order | Spynach `CI4` | order |
+|---|---|---|---|---|
+| 512 | 5.8e-04 | 3.91 | 6.3e-04 | 3.85 |
+| 2048 | 1.7e-06 | 4.31 | 2.5e-06 | 3.99 |
+| 4096 | 5.5e-08 | 4.94 | 1.6e-07 | 4.00 |
+| 8192 | 4.0e-09 | 3.79 | 9.9e-09 | 4.00 |
+| 16384 | 1.1e-09 | 1.89 | 6.2e-10 | 4.00 |
+| 65536 | 2.4e-11 | 2.86 | 2.9e-12 | 3.73 |
+
+On the grids of the example (up to 2048 points) Spinach's line has the smaller error and an apparent
+order above four; its error changes sign near 8000 steps, and below that step size it falls at third
+order while the printed line stays at fourth. This page records the measurements and takes no view on
+the design of the method.
+
+## What this says about versions
+
+Spynach is a port of the Spinach 2.13 tag and is compared with it. Changes made in Spinach after the tag
+are not ported: the isotope table and the last line of `LG4A` above, and a change to `RKMK4` (commit
+`3b83c655` of 27 December 2026) that has not been examined here.
 
 ## Repeating it
 

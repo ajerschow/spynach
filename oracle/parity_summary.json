@@ -1,8 +1,8 @@
 {
  "generated": "2026-12-30",
  "fixture_tag": "2.13",
- "tests": 2432,
- "parity_tests": 332,
+ "tests": 2435,
+ "parity_tests": 335,
  "fixture_cases": 46,
  "families": [
   {
@@ -150,23 +150,23 @@
   },
   {
    "label": "state-dependent integrator",
-   "tests": 9,
+   "tests": 12,
    "cases": [
     "iserstep_hilb_1spin"
    ],
-   "comparisons": 31,
+   "comparisons": 34,
    "worst_by_rtol": {
-    "1e-10": 1.6142087903275436e-16,
-    "1e-12": 4.32391911148122e-14,
+    "1e-10": 4.321771097587852e-14,
+    "1e-12": 1.3391885469243653e-15,
     "0": 0.0
    }
   }
  ],
  "worst_by_rtol": {
   "1e-09": 8.309655494121884e-11,
-  "1e-10": 1.6142087903275436e-16,
+  "1e-10": 4.321771097587852e-14,
   "1e-11": 2.7002995957436914e-16,
-  "1e-12": 4.32391911148122e-14,
+  "1e-12": 9.212411994253551e-15,
   "1e-13": 3.5797799386903654e-15,
   "1e-14": 4.440892098500627e-16,
   "0": 0.0
@@ -33285,6 +33285,19 @@
    ],
    "rtol": 1e-10,
    "atol": 1e-13,
+   "rel_err": 4.321771097587852e-14
+  },
+  {
+   "family": "state-dependent integrator",
+   "case": "",
+   "test": "test_lie_methods_run_the_nonlinear_case_in_liouville_space",
+   "quantity": "",
+   "shape": [
+    2,
+    2
+   ],
+   "rtol": 1e-10,
+   "atol": 1e-13,
    "rel_err": 1.5515838556322937e-16
   },
   {
@@ -33363,7 +33376,7 @@
    ],
    "rtol": 1e-12,
    "atol": 1e-14,
-   "rel_err": 4.32391911148122e-14
+   "rel_err": 6.573941289238004e-20
   },
   {
    "family": "state-dependent integrator",
@@ -33460,6 +33473,19 @@
    "family": "state-dependent integrator",
    "case": "hilb",
    "test": "test_constant_generator_reduces_to_step[hilb]",
+   "quantity": "constant CI4",
+   "shape": [
+    4,
+    4
+   ],
+   "rtol": 1e-12,
+   "atol": 1e-15,
+   "rel_err": 2.7755575615628907e-17
+  },
+  {
+   "family": "state-dependent integrator",
+   "case": "hilb",
+   "test": "test_constant_generator_reduces_to_step[hilb]",
    "quantity": "constant LG2",
    "shape": [
     4,
@@ -33546,6 +33572,18 @@
    "rtol": 1e-12,
    "atol": 1e-15,
    "rel_err": 1.1102230246251563e-16
+  },
+  {
+   "family": "state-dependent integrator",
+   "case": "liouv",
+   "test": "test_constant_generator_reduces_to_step[liouv]",
+   "quantity": "constant CI4",
+   "shape": [
+    16
+   ],
+   "rtol": 1e-12,
+   "atol": 1e-15,
+   "rel_err": 0.0
   },
   {
    "family": "state-dependent integrator",

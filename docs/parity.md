@@ -36,7 +36,7 @@ Spinach](coming-from-spinach.md#checking-your-own-workflow-against-spinach).
 
 ## Summary
 
-2432 tests, of which 332 are fixture comparisons over 46 fixture cases.
+2435 tests, of which 335 are fixture comparisons over 46 fixture cases.
 
 | family | fixture cases | tests | comparisons | largest measured difference (at tolerance) |
 |---|---|---|---|---|
@@ -48,7 +48,7 @@ Spinach](coming-from-spinach.md#checking-your-own-workflow-against-spinach).
 | scalar relaxation | 3 | 9 | 17 | 6.8e-14 (1e-09), 2.1e-17 (1e-12) |
 | magic angle spinning | 4 | 16 | 24 | 5.5e-14 (1e-09), 0.0e+00 (1e-12), 0.0e+00 (1e-14) |
 | pulse sequences | 3 | 3 | 26 | 1.0e-13 (1e-09), 1.5e-16 (1e-12), 5.6e-17 (1e-14) |
-| state-dependent integrator | 1 | 9 | 31 | 1.6e-16 (1e-10), 4.3e-14 (1e-12); exact |
+| state-dependent integrator | 1 | 12 | 34 | 4.3e-14 (1e-10), 1.3e-15 (1e-12); exact |
 
 ## Every comparison
 
@@ -2673,19 +2673,20 @@ Relative difference `||actual - expected|| / ||expected||`; `0` is bit-exact. On
 
 </details>
 
-<details><summary>state-dependent integrator: 31 comparisons over 1 cases</summary>
+<details><summary>state-dependent integrator: 34 comparisons over 1 cases</summary>
 
 | case | test | quantity | shape | rtol | atol | measured |
 |---|---|---|---|---|---|---|
 | `` | `test_lie_methods_run_the_nonlinear_case_in_liouville_space` | `` | 2x2 | 1e-10 | 1e-13 | 1.4e-16 |
 | `` | `test_lie_methods_run_the_nonlinear_case_in_liouville_space` | `` | 2x2 | 1e-10 | 1e-13 | 1.6e-16 |
+| `` | `test_lie_methods_run_the_nonlinear_case_in_liouville_space` | `` | 2x2 | 1e-10 | 1e-13 | 4.3e-14 |
 | `` | `test_lie_methods_run_the_nonlinear_case_in_liouville_space` | `` | 2x2 | 1e-10 | 1e-13 | 1.6e-16 |
 | `` | `test_lie_methods_run_the_nonlinear_case_in_liouville_space` | `` | 2x2 | 1e-10 | 1e-13 | 1.4e-16 |
 | `` | `test_lie_methods_run_the_nonlinear_case_in_liouville_space` | `` | 2x2 | 1e-10 | 1e-13 | 1.4e-16 |
 | `` | `test_lie_methods_run_the_nonlinear_case_in_liouville_space` | `` | 2x2 | 1e-10 | 1e-13 | 1.4e-16 |
 | `` | `test_lie_methods_run_the_nonlinear_case_in_liouville_space` | `` | 2x2 | 1e-10 | 1e-13 | 7.1e-17 |
 | `` | `test_parity_with_spinach` | `LG2` | 2x2 | 1e-12 | 1e-14 | 4.5e-16 |
-| `` | `test_parity_with_spinach` | `LG4A` | 2x2 | 1e-12 | 1e-14 | 4.3e-14 |
+| `` | `test_parity_with_spinach` | `LG4A` | 2x2 | 1e-12 | 1e-14 | 6.6e-20 |
 | `` | `test_parity_with_spinach` | `PWCL` | 2x2 | 1e-12 | 1e-14 | 1.6e-16 |
 | `` | `test_parity_with_spinach` | `RKMK-DP5` | 2x2 | 1e-12 | 1e-14 | 9.1e-16 |
 | `` | `test_parity_with_spinach` | `RKMK-DP8` | 2x2 | 1e-12 | 1e-14 | 1.0e-15 |
@@ -2693,6 +2694,7 @@ Relative difference `||actual - expected|| / ||expected||`; `0` is bit-exact. On
 | `` | `test_parity_with_spinach` | `RKMK4` | 2x2 | 1e-12 | 1e-14 | 7.1e-16 |
 | `` | `test_parity_with_spinach` | `reference` | 2x2 | 1e-12 | 1e-14 | 8.3e-16 |
 | `` | `test_parity_with_spinach` | `rho` | 2x2 | 0 | 0 | 0.0e+00 |
+| `hilb` | `test_constant_generator_reduces_to_step` | `constant CI4` | 4x4 | 1e-12 | 1e-15 | 2.8e-17 |
 | `hilb` | `test_constant_generator_reduces_to_step` | `constant LG2` | 4x4 | 1e-12 | 1e-15 | 0.0e+00 |
 | `hilb` | `test_constant_generator_reduces_to_step` | `constant LG4A` | 4x4 | 1e-12 | 1e-15 | 2.8e-17 |
 | `hilb` | `test_constant_generator_reduces_to_step` | `constant PWCL` | 4x4 | 1e-12 | 1e-15 | 0.0e+00 |
@@ -2700,6 +2702,7 @@ Relative difference `||actual - expected|| / ||expected||`; `0` is bit-exact. On
 | `hilb` | `test_constant_generator_reduces_to_step` | `constant RKMK-DP8` | 4x4 | 1e-12 | 1e-15 | 1.3e-15 |
 | `hilb` | `test_constant_generator_reduces_to_step` | `constant RKMK-RKF45` | 4x4 | 1e-12 | 1e-15 | 8.7e-16 |
 | `hilb` | `test_constant_generator_reduces_to_step` | `constant RKMK4` | 4x4 | 1e-12 | 1e-15 | 1.1e-16 |
+| `liouv` | `test_constant_generator_reduces_to_step` | `constant CI4` | 16 | 1e-12 | 1e-15 | 0.0e+00 |
 | `liouv` | `test_constant_generator_reduces_to_step` | `constant LG2` | 16 | 1e-12 | 1e-15 | 0.0e+00 |
 | `liouv` | `test_constant_generator_reduces_to_step` | `constant LG4` | 16 | 1e-12 | 1e-15 | 1.1e-16 |
 | `liouv` | `test_constant_generator_reduces_to_step` | `constant LG4A` | 16 | 1e-12 | 1e-15 | 0.0e+00 |

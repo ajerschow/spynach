@@ -7,8 +7,8 @@ dependence: spin-1 matrices, L(t) = Sz + sin(3t) Sx + t cos(5t) Sy, d psi/dt = -
     ... lg4a_order.py forms       the last line of formula (A.1) of Casas and Iserles (2006) and the form
                                   of Spinach 2.13's iserstep.m, written out here with scipy.linalg.expm
 
-Results go to lg4a_order-<side>.json next to this file. Spynach followed the Spinach form up to version 0.9.0
-and follows the paper since."""
+Results go to lg4a_order-<side>.json next to this file. In Spynach 'LG4A' is the form of Spinach and 'CI4' the
+form of the paper; in Spintropy 'LG4A' is the form of the paper."""
 
 import json
 import pathlib
@@ -65,7 +65,7 @@ def main(side):
         )
         columns = {
             m: (lambda method, t, y, h: np.asarray(iserstep(ss, L, t, method, y, h)).ravel())
-            for m in ("LG4A", "RKMK4", "LG4")
+            for m in ("LG4A", "CI4", "RKMK4", "LG4")
         }
         version = spynach.__version__
     elif side == "spintropy":
