@@ -22,7 +22,7 @@ SZ = np.diag([0.5, -0.5])
 RHO = np.array([[0.7, 0.2 + 0.1j], [0.2 - 0.1j, 0.3]])
 H0, H1, H2 = 0.31 * SX + 0.17 * SZ, -0.23 * SY + 0.05 * SX, 0.11 * SX - 0.07 * SZ
 DT = 5e-3
-HIGH_ORDER = {"LG4A": 5e-8, "RKMK4": 5e-8, "RKMK-DP5": 5e-9, "RKMK-DP8": 5e-10, "RKMK-RKF45": 5e-9}
+HIGH_ORDER = {"LG4A": 5e-8, "CI4": 5e-8, "RKMK4": 5e-8, "RKMK-DP5": 5e-9, "RKMK-DP8": 5e-10, "RKMK-RKF45": 5e-9}
 
 
 def nonlinear_generator(t, rho):
@@ -130,7 +130,7 @@ def test_convergence_orders_on_the_radiation_damping_model():
         lambda t, mu: -1j * bloch_maxwell(t, mu) @ mu, (0, T_END), MU0, method="DOP853", rtol=1e-13, atol=1e-15
     ).y[:, -1]
     grids = np.ceil(2.0 ** np.linspace(7, 9.5, 5)).astype(int)
-    nominal = {"PWCL": 1, "LG2": 2, "LG4": 4, "LG4A": 4, "RKMK4": 4, "RKMK-DP5": 5, "RKMK-DP8": 8}
+    nominal = {"PWCL": 1, "LG2": 2, "LG4": 4, "LG4A": 4, "CI4": 4, "RKMK4": 4, "RKMK-DP5": 5, "RKMK-DP8": 8}
     for method, order in nominal.items():
         errors = np.array([np.linalg.norm(integrate(spin_system, method, n) - reference) for n in grids])
         errors /= np.linalg.norm(reference)
@@ -142,8 +142,8 @@ def test_convergence_orders_on_the_radiation_damping_model():
 
 # ---------------------------------------------------------------------------- a generator curved in time
 # Spin-1 matrices: a Hermitian generator whose time dependence has a second derivative, which the linear chirp of
-# the Bloch-Maxwell model does not have. Spinach 2.13 writes the last line of 'LG4A' as Q1*Q2 - X*Q1 where formula
-# (A.1) of Casas and Iserles has the commutator [Q1, X]; that form is third order here and loses the norm.
+# the Bloch-Maxwell model does not have. Here the two last lines of the six-stage scheme part ways: 'CI4', with the
+# commutator [Q1, X] of formula (A.1) of Casas and Iserles, and 'LG4A', with the Q1*Q2 - X*Q1 of Spinach.
 S1X = np.array([[0, 1, 0], [1, 0, 1], [0, 1, 0]]) / np.sqrt(2)
 S1Y = np.array([[0, -1j, 0], [1j, 0, -1j], [0, 1j, 0]]) / np.sqrt(2)
 S1Z = np.diag([1.0, 0.0, -1.0])
@@ -155,9 +155,8 @@ def curved_generator(t, psi):
     return S1Z + np.sin(3 * t) * S1X + t * np.cos(5 * t) * S1Y
 
 
-def test_fourth_order_methods_on_a_generator_curved_in_time():
-    """LG4, LG4A and RKMK4 converge at fourth order and keep the norm under a Hermitian generator (independent of
-    Spinach: the reference is an adaptive Runge-Kutta solution)."""
+def curved_errors(method, grids=(50, 100, 200)):
+    """Errors against an adaptive Runge-Kutta solution (independent of Spinach) and the largest norm deviation."""
     spin_system = spynach.basis(spynach.create({"isotopes": ["1H"], "magnet": 0.0}, {}), LIOUV)
     reference = solve_ivp(
         lambda t, psi: -1j * curved_generator(t, psi) @ psi,
@@ -167,17 +166,34 @@ def test_fourth_order_methods_on_a_generator_curved_in_time():
         rtol=1e-13,
         atol=1e-15,
     ).y[:, -1]
-    grids = (50, 100, 200)
-    for method in ("LG4", "LG4A", "RKMK4"):
-        errors = []
-        for n in grids:
-            dt, psi = T_CURVED / n, PSI0
-            for k in range(n):
-                psi = iserstep(spin_system, curved_generator, k * dt, method, psi, dt)
-            errors.append(np.linalg.norm(psi - reference))
-            assert abs(np.linalg.norm(psi) - 1) < 1e-12, (method, n)
-        orders = np.log2(np.array(errors[:-1]) / np.array(errors[1:]))
-        assert np.all(np.abs(orders - 4) < 0.2), (method, orders, errors)
+    errors, drift = [], 0.0
+    for n in grids:
+        dt, psi = T_CURVED / n, PSI0
+        for k in range(n):
+            psi = iserstep(spin_system, curved_generator, k * dt, method, psi, dt)
+        errors.append(np.linalg.norm(psi - reference))
+        drift = max(drift, abs(np.linalg.norm(psi) - 1))
+    return np.array(errors), drift
+
+
+@pytest.mark.parametrize("method", ["LG4", "CI4", "RKMK4"])
+def test_fourth_order_methods_on_a_generator_curved_in_time(method):
+    """LG4, CI4 and RKMK4 converge at fourth order and keep the norm under a Hermitian generator."""
+    errors, drift = curved_errors(method)
+    orders = np.log2(errors[:-1] / errors[1:])
+    assert np.all(np.abs(orders - 4) < 0.2), (method, orders, errors)
+    assert drift < 1e-12, (method, drift)
+
+
+def test_lg4a_is_the_line_of_spinach_on_a_generator_curved_in_time():
+    """What 'LG4A' does here is recorded, so that a change of its last line cannot pass unnoticed: with Spinach's
+    line the error falls at third order and the norm deviates at the size of the error (docs/radiation-damping.md)."""
+    errors, drift = curved_errors("LG4A")
+    orders = np.log2(errors[:-1] / errors[1:])
+    assert np.all(np.abs(orders - 3) < 0.2), (orders, errors)
+    assert 1e-7 < drift < 1e-3, drift
+    printed, _ = curved_errors("CI4")
+    assert np.all(printed < errors / 10)
 
 
 def test_input_checks():
@@ -205,11 +221,9 @@ def test_parity_with_spinach(fx):
     assert_matches(fx["/inputs/rho"], RHO, rtol=0, atol=0, name="rho")
     for method in ISERSTEP_METHODS:
         key = method.replace("-", "_")
-        if method == "LG4":
-            continue  # Hilbert-space Lie quadratures are not ported
+        if method in ("LG4", "CI4"):
+            continue  # Hilbert-space Lie quadratures are not ported; 'CI4' is not a method of Spinach
         out = iserstep(spin_system, nonlinear_generator, 0.0, method, RHO, DT)
-        # 'LG4A' follows the paper where Spinach does not (see the curved-generator test); over this one short
-        # step the two differ by 4e-14, inside the tolerance
         assert_matches(out, fx[f"/steps/{key}"], rtol=1e-12, atol=1e-14, name=method)
     ref = iserstep(spin_system, nonlinear_generator, 0.0, "RKMK-DP8", RHO, DT / 2)
     ref = iserstep(spin_system, nonlinear_generator, DT / 2, "RKMK-DP8", ref, DT / 2)

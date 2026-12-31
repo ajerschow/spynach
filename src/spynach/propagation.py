@@ -214,7 +214,7 @@ def _commutator_series(H: Matrix, rho: Matrix, t: float, nsteps: int) -> Matrix:
     return scaling * rho
 
 
-ISERSTEP_METHODS = ("PWCL", "LG2", "LG4", "LG4A", "RKMK4", "RKMK-DP5", "RKMK-DP8", "RKMK-RKF45")
+ISERSTEP_METHODS = ("PWCL", "LG2", "LG4", "LG4A", "CI4", "RKMK4", "RKMK-DP5", "RKMK-DP8", "RKMK-RKF45")
 
 
 def iserstep(
@@ -230,14 +230,16 @@ def iserstep(
 
     Methods: ``'PWCL'`` (the generator at the left edge, first order), ``'LG2'`` (midpoint generator, second
     order), ``'LG4'`` (left, midpoint and estimated right generators through the fourth-order Lie quadrature
-    of :func:`step`), ``'LG4A'`` (the explicit fourth-order Lie-group method of Casas and Iserles, J. Phys.
-    A 39, 5445 (2006), Appendix A.1, as printed there: Spinach 2.13 differs in the last line), ``'RKMK4'``
-    (fourth-order Runge-Kutta-Munthe-Kaas) and the
-    Runge-Kutta-Munthe-Kaas schemes with the Dormand-Prince 5(4) and 8(7) and Fehlberg 4(5) tableaux
-    (``'RKMK-DP5'``, ``'RKMK-DP8'``, ``'RKMK-RKF45'``), whose stages are corrected by the truncated
-    inverse of the differential of the exponential map. Every method exponentiates, so a unitary generator
-    gives a unitary step. ``'LG4'`` needs the three-generator :func:`step`, which is Liouville-space only;
-    the other methods work in both formalisms. A zero ``timestep`` returns ``rho``.
+    of :func:`step`), ``'LG4A'`` (Spinach's six-stage explicit Lie-group method, built on the scheme of Casas
+    and Iserles, J. Phys. A 39, 5445 (2006), Appendix A.1, with Spinach's own last line), ``'CI4'`` (the same
+    scheme with the last line as printed in that paper; not in Spinach), ``'RKMK4'`` (fourth-order
+    Runge-Kutta-Munthe-Kaas) and the Runge-Kutta-Munthe-Kaas schemes with the Dormand-Prince 5(4) and 8(7) and
+    Fehlberg 4(5) tableaux (``'RKMK-DP5'``, ``'RKMK-DP8'``, ``'RKMK-RKF45'``), whose stages are corrected by
+    the truncated inverse of the differential of the exponential map. Every method exponentiates; a Hermitian
+    generator gives a unitary step in all of them except ``'LG4A'``, whose exponent is not anti-Hermitian
+    (``docs/radiation-damping.md`` compares ``'LG4A'`` and ``'CI4'``). ``'LG4'`` needs the three-generator
+    :func:`step`, which is Liouville-space only; the other methods work in both formalisms. A zero
+    ``timestep`` returns ``rho``.
 
     Spinach authors (iserstep.m): Ilya Kuprov, Andrew Graham, Anupama Acharya.
     """
@@ -267,8 +269,8 @@ def iserstep(
         LM = L(t + dt / 2, rho_mid)
         rho_b = step(spin_system, LM, rho, dt)
         return step(spin_system, [LL, LM, L(t + dt, rho_b)], rho, dt)
-    if method == "LG4A":
-        return _lie_group_4a(spin_system, L, t, rho, dt)
+    if method in ("LG4A", "CI4"):
+        return _lie_group_4a(spin_system, L, t, rho, dt, printed=method == "CI4")
     if method == "RKMK4":
         LL = L(t, rho)
         rho_mid = step(spin_system, LL, rho, dt / 2)
@@ -291,11 +293,14 @@ def _comm(A: Matrix, B: Matrix) -> Matrix:
     return A @ B - B @ A
 
 
-def _lie_group_4a(spin_system: SpinSystem, L, t: float, rho: Matrix, dt: float) -> Matrix:
-    """The fourth-order explicit Lie-group method of Casas and Iserles, Appendix A.1 (iserstep.m, case 'LG4A').
+def _lie_group_4a(spin_system: SpinSystem, L, t: float, rho: Matrix, dt: float, printed: bool = False) -> Matrix:
+    """The six-stage explicit Lie-group method of iserstep.m, case 'LG4A', and its printed form 'CI4'.
 
-    The final exponent is the paper's, with the full commutator; Spinach 2.13 has a different last line, which
-    makes its 'LG4A' third order (see docs/coming-from-spinach.md).
+    The stages are those of Casas and Iserles, J. Phys. A 39, 5445 (2006), formula (A.1). The final exponent of
+    the paper ends with the commutator ``[Q1, X]``, ``X = Q2 - Q3 + Q5 + Q6/2``; Spinach 2.13 has ``Q1*Q2 - X*Q1``
+    there (Spinach's later development version has the commutator, commit b6aff42b). ``printed=False`` is the
+    line of 2.13 ('LG4A', parity with Spinach 2.13), ``printed=True`` the paper's ('CI4', fourth order and
+    unitary for a Hermitian generator).
 
     Spinach authors (iserstep.m, case LG4A): Ilya Kuprov, Andrew Graham, Anupama Acharya.
     """
@@ -319,9 +324,9 @@ def _lie_group_4a(spin_system: SpinSystem, L, t: float, rho: Matrix, dt: float) 
     u6 = Q1 + Q2 + (2 / 3) * Q3 + (1 / 6) * Q4 - (1 / 6) * _comm(Q1, Q2)
     k6 = h * a_fun(t + h, step(spin_system, scale * u6, rho, dt))
     Q6 = k6 - 2 * k2 + k1
-    # Deliberate difference from Spinach 2.13, whose last line reads Q1*Q2-(Q2-Q3+Q5+0.5*Q6)*Q1: that is not a
-    # commutator, lowers the order to three and breaks unitarity. The line below is formula (A.1) of the paper.
-    v = Q1 + Q2 + (2 / 3) * Q5 + (1 / 6) * Q6 - (1 / 6) * _comm(Q1, Q2 - Q3 + Q5 + 0.5 * Q6)
+    X = Q2 - Q3 + Q5 + 0.5 * Q6
+    last = _comm(Q1, X) if printed else Q1 @ Q2 - X @ Q1  # the paper's commutator, or the line of iserstep.m
+    v = Q1 + Q2 + (2 / 3) * Q5 + (1 / 6) * Q6 - (1 / 6) * last
     return step(spin_system, scale * v, rho, dt)
 
 
